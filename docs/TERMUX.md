@@ -1,142 +1,292 @@
-# OMNI Intelligence X on Android (Termux)
+# Android Setup: Termux from F-Droid
 
-This guide explains how to install and use the OMNI Python CLI on Android through Termux from F-Droid, starting with a clean installation.
+This is the complete first-run guide for a new Android installation where Termux has not been configured yet. It installs the OMNI Python CLI and explains which features can and cannot run on a phone.
 
-> **Compatibility boundary:** Termux support covers the Python CLI, task routing, static source audits, HTTP website audits, and requests to a reachable AI inference endpoint. It does not mean the proposed OMNI Studio, desktop Playwright/Chromium capture, Android SDK builds, or one-click hosting are available on Android.
+## Compatibility
 
-## 1. Requirements
+- Termux with package support requires Android 7.0 or newer.
+- OMNI requires Python 3.10 or newer.
+- No root access is required.
+- The OMNI instruction library, task router, source audit, and basic HTTP website audit do not require an AI API key.
+- Agent requests need either a reachable model server or your own remote-provider credentials.
+- This guide does not install an Android IDE, Ollama, Playwright/Chromium, Android SDK, or the proposed OMNI Studio.
 
-- Android 7.0 or newer for the current F-Droid Termux build.
-- Internet access for setup and cloning.
-- Python 3.10 or newer.
-- A few hundred MB of free space for Termux and Python packages. More is needed for projects and model files.
+## 1. Install Termux using F-Droid
 
-The instruction library and non-AI CLI commands do not need an API key. Agent commands need a reachable model endpoint. Remote providers generally require your own key; a local endpoint does not.
+1. Open the official [Termux F-Droid page](https://f-droid.org/packages/com.termux/).
+2. You do **not** have to install the F-Droid client. You can download the Termux APK directly from the page, or use the F-Droid client if you already use it.
+3. Install the APK. If Android asks, allow the browser or file manager to install unknown apps for this installation.
+4. Open **Termux** from the app drawer.
+5. Keep the screen on while the first bootstrap setup runs. The app extracts its minimal Linux-like environment on first launch. Wait until the shell prompt appears before entering commands.
 
-## 2. Install Termux from F-Droid
+F-Droid builds may receive updates later than GitHub releases. Termux and all its add-ons must come from the **same installation source** because APK signing keys differ. Do not mix F-Droid Termux with GitHub- or Play-signed Termux add-ons.
 
-1. Open the official [Termux F-Droid listing](https://f-droid.org/packages/com.termux/).
-2. Install the F-Droid client if needed, then install **Termux** from its listing. You may also download the APK directly from that listing.
-3. Open Termux and wait for the initial bootstrap setup to finish.
-4. Keep Termux and its add-ons from the same source. F-Droid, GitHub, and other builds use different signing keys; do not mix their APKs or plugins.
+Official references: [Termux installation instructions](https://github.com/termux/termux-app#installation) · [Termux package management](https://github.com/termux/termux-packages/wiki/package-management).
 
-Official references: [Termux installation notes](https://github.com/termux/termux-app#installation) · [Package management](https://github.com/termux/termux-packages/wiki).
+### If the first launch does not finish
 
-## 3. Prepare Termux
+- Check that Android has an active internet connection.
+- Check that the phone has free internal storage. The app, bootstrap, packages, and OMNI checkout need additional space.
+- Close and reopen Termux once if the first bootstrap was interrupted.
+- Update Termux from the same source you originally installed it from.
+- Do not delete Termux app data as a troubleshooting shortcut; that can erase the Termux home directory and installed packages.
 
-Run these commands:
+## 2. Understand the empty terminal
+
+A new Termux session opens at a prompt similar to:
+
+~~~text
+$
+~~~
+
+The prompt means the shell is ready. Commands are entered after $; do not type the $ itself. Termux is a terminal environment, not a normal Android settings page.
+
+Useful controls:
+
+| Action | How |
+|---|---|
+| Show/hide keyboard | Tap the terminal area or Android back control |
+| Open terminal extra keys | Use the keyboard row if available; otherwise configure it below |
+| Ctrl key | Volume Down acts as Ctrl in the default Termux key mapping |
+| Select/copy text | Long-press terminal text |
+| Paste | Long-press the terminal area and choose Paste |
+| Change text size | Pinch in/out on the terminal |
+| New session | Open the navigation drawer and choose New session |
+
+A Bluetooth or USB keyboard also works. Commands are case-sensitive.
+
+## 3. First package update
+
+Copy and run one command at a time. The first update can take several minutes.
+
+~~~bash
+pkg update
+~~~
+
+If asked to continue, type y and press Enter. Then run:
+
+~~~bash
+pkg upgrade
+~~~
+
+Accept the package changes when prompted. Termux is a rolling-release environment; update packages together rather than performing partial upgrades.
+
+Install the basic tools:
+
+~~~bash
+pkg install git python python-pip nano termux-tools
+~~~
+
+If a package confirmation appears, enter y.
+
+Verify the environment:
+
+~~~bash
+whoami
+pwd
+uname -m
+python --version
+python -m pip --version
+git --version
+termux-info
+df -h "$HOME"
+~~~
+
+Check that Python reports **3.10 or newer**. The architecture from uname -m is informational; do not download random architecture-specific binaries for OMNI.
+
+### Fix package mirror errors
+
+If pkg update reports that a repository is unavailable, has no Release file, or cannot be verified:
+
+1. Try:
+
+~~~bash
+termux-change-repo
+~~~
+
+2. Select the **Main repository** and choose a reachable mirror.
+3. If you use optional repositories such as X11, change those mirrors too.
+4. Run:
 
 ~~~bash
 pkg update
 pkg upgrade
-pkg install git python
 ~~~
 
-Verify the tools:
+If termux-change-repo is not found but package access works, try:
 
 ~~~bash
-python --version
-python -m pip --version
-git --version
-uname -m
+pkg install termux-tools
+termux-change-repo
 ~~~
 
-OMNI requires Python 3.10+. If your Python version is older, update Termux packages before continuing.
+If all mirrors fail, check the network and consult the [official package-management troubleshooting guide](https://github.com/termux/termux-packages/wiki/package-management). Do not add unknown repository URLs or disable package signature checks.
 
-Optional editor:
+## 4. Optional Android shared-storage access
 
-~~~bash
-pkg install nano
-~~~
-
-To access Android shared storage such as Downloads, run:
+OMNI works from Termux's private home directory without this permission. Enable shared storage only if you want to access files in Downloads or Documents.
 
 ~~~bash
 termux-setup-storage
 ~~~
 
-Accept Android's permission prompt. Shared storage appears under ~/storage/, including ~/storage/downloads. This permission is optional. For reliability, keep OMNI inside Termux's private home directory.
+Accept the Android permission prompt. Check the available shortcuts:
 
-## 4. Download the repository
+~~~bash
+ls -la ~/storage
+ls -la ~/storage/downloads
+~~~
 
-Fresh installation:
+Typical locations include ~/storage/downloads, ~/storage/documents, and ~/storage/shared.
+
+Keep the Git checkout and Python environment inside $HOME (Termux private storage). Shared Android storage can have different filesystem permissions and is not a good place for editable Python installs or executable project environments.
+
+## 5. Optional terminal appearance
+
+Termux can be used with its default terminal appearance. For an extra-key row, create the settings directory and file:
+
+~~~bash
+mkdir -p ~/.termux
+nano ~/.termux/termux.properties
+~~~
+
+Paste:
+
+~~~text
+extra-keys = [['ESC','/','-','HOME','UP','END','PGUP'], ['TAB','CTRL','ALT','LEFT','DOWN','RIGHT','PGDN']]
+~~~
+
+In nano, save with **Ctrl + O**, press Enter, then exit with **Ctrl + X**. Reload the settings:
+
+~~~bash
+termux-reload-settings
+~~~
+
+If the command is unavailable, install/update termux-tools:
+
+~~~bash
+pkg install termux-tools
+~~~
+
+This configuration is optional. You can remove the extra-keys line later if the row does not fit your keyboard.
+
+## 6. Download OMNI
+
+Move to the Termux home directory:
 
 ~~~bash
 cd ~
-git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git
-cd OMNI-Intelligence-X
 ~~~
 
-If you already cloned the repository:
+Clone the public repository:
+
+~~~bash
+git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git
+~~~
+
+Enter the project:
 
 ~~~bash
 cd ~/OMNI-Intelligence-X
+~~~
+
+Check the downloaded files:
+
+~~~bash
+pwd
+ls -la
+~~~
+
+The root should include README.md, pyproject.toml, omni_cli.py, and omni_runtime.py.
+
+If Git says the folder already exists, do not clone it again. Update the existing checkout instead:
+
+~~~bash
+cd ~/OMNI-Intelligence-X
+git status
 git pull --ff-only
 ~~~
 
-Confirm the files exist:
+If git status shows local edits, inspect them before pulling. Do not use git reset --hard to force an update.
+
+## 7. Install the OMNI command
+
+Make sure you are in the repository root:
 
 ~~~bash
-ls
+cd ~/OMNI-Intelligence-X
 ~~~
 
-You should see README.md, pyproject.toml, and omni_cli.py.
-
-## 5. Install OMNI
-
-From the repository directory:
+Install OMNI in editable mode:
 
 ~~~bash
 python -m pip install -e .
 ~~~
 
-If the build backend reports that setuptools is missing:
+This installs the Python package and registers the omni command. The project has no mandatory third-party runtime dependencies; the provider runtime uses Python's standard library.
 
-~~~bash
-pkg install python-setuptools
-python -m pip install -e .
-~~~
-
-Verify the installation:
+Verify:
 
 ~~~bash
 omni --version
 omni --help
 ~~~
 
-If Termux says omni: command not found, reopen the shell, return to the repository, and reinstall. As a diagnostic fallback, try:
+The version should match the repository release. You can also run the module directly:
 
 ~~~bash
 python -m omni_cli --help
 ~~~
 
-Do not download unofficial installer scripts.
-
-## 6. First commands — no API key required
-
-These commands inspect local files or make ordinary HTTP requests. They do not call an AI model.
+If python -m pip is missing:
 
 ~~~bash
+pkg install python-pip
+python -m pip --version
+python -m pip install -e .
+~~~
+
+If installation reports a missing build backend or setuptools, first update Termux packages. Then retry the install. Do not install packages from random APKs or run an unverified shell installer.
+
+If omni: command not found appears after a successful install, run:
+
+~~~bash
+python -m pip show omni-intelligence-x
+python -m pip install -e .
+echo "$PATH"
+~~~
+
+Open a new Termux session and retry. The fallback python -m omni_cli --help confirms whether the Python module itself is importable.
+
+## 8. First OMNI commands (no AI key)
+
+These commands do not contact an AI model:
+
+~~~bash
+# Show installed version and commands
+omni --version
+omni --help
+
 # Route a task to a domain playbook
 omni route "review the authentication architecture"
 
-# Audit the current repository
+# Inspect the current repository
 omni audit --path .
 
-# Audit one directory or file
-omni audit --path ./src
-omni audit --path ./src/auth.py
+# Inspect a source folder
+omni audit --path ./scripts
 
-# Print JSON or save a report
-omni audit --path . --json
-omni audit --path . --json --out audit-report.json
+# Save a JSON report
+omni audit --path . --json --out omni-report.json
 
-# Inspect a public website
+# Inspect a public website's initial HTTP response
 omni audit --url https://example.com
+
+# Save the website report
 omni audit --url https://example.com --json --out website-report.json
 ~~~
 
-Illustrative terminal output (real findings depend on the project):
+Example terminal session (illustrative; actual findings depend on repository content):
 
 ~~~text
 $ omni --version
@@ -152,18 +302,17 @@ $ omni route "review the authentication architecture"
 
 $ omni audit --path .
 OMNI code-audit · . · REVIEW
-[MEDIUM] code-risk: dynamic code execution
 ~~~
 
-The router is a keyword heuristic, not semantic classification. Static audit checks selected patterns; they are not full SAST, dependency vulnerability analysis, penetration testing, or security certification. A clean report is not proof of security.
+The router uses keyword matching, not semantic classification. The source audit checks selected text patterns; it is not full SAST, dependency scanning, malware detection, penetration testing, or a security certification. The website audit checks the initial HTML response and selected headers; it does not render JavaScript or crawl all routes.
 
-## 7. Configure an AI model
+## 9. Connect an AI model
 
-### Option A — remote provider
+The OMNI CLI does not include model weights or a hosted AI service. Choose one of the following routes only if you want model-backed agent responses.
 
-Use your own provider credentials. Keys are read from the current shell environment and are not written to an OMNI project configuration file.
+### Option A: remote provider (requires your own key)
 
-OpenAI-compatible example:
+OpenAI-compatible endpoint:
 
 ~~~bash
 export OMNI_PROVIDER=openai-compatible
@@ -175,9 +324,9 @@ export OMNI_API_KEY
 omni agent ask "Explain the main reliability risks in this project"
 ~~~
 
-Replace YOUR_MODEL_ID with a model ID enabled for your provider/account. For another compatible gateway, use its documented base URL and model ID. The adapter uses the Chat Completions protocol; proprietary APIs may require a dedicated adapter.
+Replace YOUR_MODEL_ID with a model identifier enabled for your account. For another OpenAI-compatible gateway, use its documented base URL and model ID. The adapter uses the Chat Completions protocol; a provider with a proprietary protocol needs a dedicated adapter.
 
-Anthropic Messages:
+Anthropic:
 
 ~~~bash
 export OMNI_PROVIDER=anthropic
@@ -199,19 +348,19 @@ export GOOGLE_API_KEY
 omni agent ask "Review this design"
 ~~~
 
-The read -s prompt does not echo the key on screen. The variable remains in the current shell session and must be entered again after closing Termux. Never put keys in source files, screenshots, public logs, or Git commits.
+The hidden-input prompt does not echo the key. Credentials stay in the current shell environment; closing the session normally means entering them again. Never place keys in repository files, screenshots, chat logs, or Git commits. Prompts and attached context are sent to the selected provider.
 
-### Option B — local inference without a provider API key
+### Option B: local model server (no remote-provider key)
 
-OMNI's default runtime targets an OpenAI-compatible Ollama endpoint:
+The default runtime expects an OpenAI-compatible local endpoint:
 
 ~~~text
 http://127.0.0.1:11434/v1
 ~~~
 
-This does **not** mean Ollama is automatically installed or natively supported on every Android/Termux device. The default model qwen2.5:7b may be too large for many phones and is text-focused. You must separately run a compatible inference server on the phone or on another machine you control.
+This address is a default, not proof that an inference server is installed. Termux does not automatically install or start Ollama, and a 7B model is too large for many Android phones.
 
-If a compatible server is running on another computer on your Wi-Fi, configure its reachable LAN address (replace the example IP and model):
+If you have a compatible model server running on another computer on the same Wi-Fi network, configure the server's reachable LAN address:
 
 ~~~bash
 export OMNI_PROVIDER=openai-compatible
@@ -221,16 +370,16 @@ unset OMNI_API_KEY
 omni agent ask "Explain this project's architecture"
 ~~~
 
-Use the actual host IP, port, endpoint path, and model name from your server. Both devices must be on a network that permits the connection. Do not expose an unauthenticated model server to the public internet. If the server requires a key, set OMNI_API_KEY as instructed by that server.
+Replace the sample IP, port, and model ID with the actual server settings. The server must listen on a LAN interface and firewall rules must allow your phone to reach it. Do not expose an unauthenticated inference endpoint to the public internet. If the server requires authentication, configure its key as required by the server.
 
-Local inference avoids a hosted API bill but still consumes hardware, RAM, battery, electricity, and storage.
+Local inference avoids a hosted model API charge, but still uses the server machine's hardware, electricity, RAM, and storage. Running a model directly on the Android phone is device- and runtime-dependent and is not covered by this guide.
 
-## 8. Agent workflow commands
+## 10. Agent workflows
 
-After configuring a working model endpoint:
+After a model endpoint is configured and reachable:
 
 ~~~bash
-omni agent ask "Explain the architecture and identify unknowns"
+omni agent ask "Explain the architecture and list unknowns"
 
 omni agent run plan "Plan a small feature with acceptance criteria"
 omni agent run research "Compare two database approaches"
@@ -246,9 +395,7 @@ omni agent run release "Assess release readiness"
 omni agent run verify "Check claims against supplied evidence"
 ~~~
 
-Other supported workflow names include reverse, prompt-crawl, memory, delegate, compact, and docs. Run omni --help for the authoritative list.
-
-Workflows shape the prompt sent to the model. They do not independently edit files, execute shell commands, or launch autonomous agents.
+Additional workflow names are listed in omni --help. Workflows shape the prompt sent to the model. They do not independently edit files, run shell commands, deploy projects, or start autonomous agents.
 
 Attach a text file as context:
 
@@ -257,29 +404,44 @@ omni agent ask "Review this configuration" --file ./config.toml
 omni agent run security "Review this source file" --file ./src/auth.py
 ~~~
 
-## 9. Use files from Android shared storage
+## 11. Use a project from Downloads
 
-After granting storage access:
+Grant shared-storage access first (see section 4), then:
 
 ~~~bash
-termux-setup-storage
 cd ~/storage/downloads
 ls
 ~~~
 
-For best reliability, keep the OMNI clone under ~/OMNI-Intelligence-X. Android shared storage may have filesystem permission and execution limitations; avoid installing Python packages or running development environments directly from /sdcard.
+For an existing project folder:
 
-## 10. Browser screenshot support
+~~~bash
+cd ~/storage/downloads/YourProject
+ls -la
+~~~
 
-The desktop browser workflow depends on Playwright and a compatible Chromium installation. Standard Playwright Chromium installation is not guaranteed to work in Termux/Android.
+You can run OMNI against that folder using its full path:
 
-Use the regular HTTP audit on Termux:
+~~~bash
+omni audit --path "$HOME/storage/downloads/YourProject"
+~~~
+
+If Android shared storage prevents package installation or file operations, copy the project into Termux home:
+
+~~~bash
+cp -r "$HOME/storage/downloads/YourProject" "$HOME/"
+cd "$HOME/YourProject"
+~~~
+
+## 12. What does not work as a guaranteed Android feature
+
+The optional browser audit uses Playwright and Chromium. Standard desktop Chromium installation is not guaranteed in Termux/Android. On a phone, use the HTTP-only audit:
 
 ~~~bash
 omni audit --url https://example.com
 ~~~
 
-Do not assume these desktop commands work on Android:
+The following are desktop-oriented and are **not** part of the supported Termux setup:
 
 ~~~bash
 python -m pip install -e ".[browser]"
@@ -287,31 +449,32 @@ python -m playwright install chromium
 omni audit --url https://example.com --visual
 ~~~
 
-Run browser capture on a supported desktop/Linux environment instead.
+The proposed OMNI Studio, Android APK packaging, and public project hosting are not installed by the CLI setup. Do not interpret a successful CLI installation as support for those features.
 
-## 11. Update OMNI
+## 13. Update OMNI
 
-From the repository directory:
+Open Termux and run:
 
 ~~~bash
 cd ~/OMNI-Intelligence-X
+git status
 git pull --ff-only
 python -m pip install -e .
 omni --version
 ~~~
 
-If Git reports local changes, inspect them first:
+If git status shows modified files, inspect them before pulling. If Git reports a conflict or local changes, stop and resolve them deliberately rather than deleting edits.
+
+Update Termux packages separately when needed:
 
 ~~~bash
-git status
-git diff
+pkg update
+pkg upgrade
 ~~~
 
-Do not discard local edits blindly with git reset --hard.
+## 14. Uninstall OMNI
 
-## 12. Uninstall OMNI
-
-Remove the editable Python package:
+Remove the installed Python package:
 
 ~~~bash
 python -m pip uninstall omni-intelligence-x
@@ -321,46 +484,37 @@ Remove the cloned repository only if you no longer need its files:
 
 ~~~bash
 cd ~
-rm -rf ~/OMNI-Intelligence-X
+rm -rf "$HOME/OMNI-Intelligence-X"
 ~~~
 
-The second command permanently deletes that directory. Check the path before running it. Uninstalling the Python package does not uninstall Termux itself.
+The second command permanently deletes that folder. Check the path before running it. This does not uninstall Termux or remove Android shared-storage files.
 
-## 13. Troubleshooting
+## 15. Troubleshooting
 
-| Problem | What to do |
+| Symptom | Action |
 |---|---|
-| pkg update repository error | Check internet. Run termux-change-repo if available, select a working mirror, then retry pkg update. |
-| python or git not found | Run pkg update && pkg upgrade && pkg install python git. |
-| Python below 3.10 | Update Termux packages; OMNI requires Python 3.10+. |
-| omni: command not found | Run python -m pip install -e . inside the cloned repository, then reopen the shell. |
-| setuptools/build backend error | Run pkg install python-setuptools, then retry the editable install. |
-| Agent connection refused | Confirm a model server is running and reachable at OMNI_BASE_URL; check host, port, endpoint path, and Wi-Fi routing. |
+| Termux opens to a blank/failed bootstrap screen | Check internet and free internal storage; reopen the app and let bootstrap finish. Update from the same source if needed. |
+| pkg update cannot find a Release file | Run termux-change-repo, select a working Main mirror, then run pkg update and pkg upgrade. |
+| termux-change-repo not found | Try pkg install termux-tools if package repositories are reachable, then retry. |
+| python or git not found | Run pkg update && pkg upgrade, then pkg install git python python-pip. |
+| Python is below 3.10 | Update Termux packages; OMNI requires Python 3.10+. |
+| No module named pip | Run pkg install python-pip. |
+| omni: command not found | Return to the repository and rerun python -m pip install -e .; open a new shell session. |
+| Build backend or setuptools error | Update packages and retry the editable install; check the complete pip error before installing extra build tools. |
+| Agent connection refused | Confirm the model server is running and reachable at OMNI_BASE_URL; check IP, port, endpoint path, Wi-Fi, and firewall. |
 | Missing API key | Set the provider-specific key or OMNI_API_KEY in the current shell session. |
-| Unknown model | Use the exact model identifier exposed by the configured provider/server. |
-| Website audit cannot connect | Check URL, DNS, network access, TLS certificate, and whether the site blocks requests. |
-| Playwright/Chromium install fails | This desktop browser feature is not guaranteed on Termux; run it on desktop/Linux. |
-| Android kills a long-running task | Keep Termux in the foreground and review battery optimization settings. Android does not guarantee unlimited background execution. |
+| Unknown model | Use the exact model ID exposed by the configured provider/server. |
+| Website audit cannot connect | Check the URL, DNS, TLS, network access, and whether the site blocks automated requests. |
+| Playwright/Chromium installation fails | Browser capture is not guaranteed on Termux; run it on a supported desktop/Linux environment. |
+| Android stops long-running Termux tasks | Keep Termux in the foreground and review Android battery/background restrictions. Android may still stop background processes. |
 
-For package mirror issues, consult the official [Termux package management guide](https://github.com/termux/termux-packages/wiki).
+## 16. Quick install after Termux is ready
 
-## 14. Security and support boundaries
-
-- No root access is required for the documented CLI workflow.
-- Do not run random shell scripts copied from the internet with elevated privileges.
-- Do not expose a local inference server or development service to an untrusted network.
-- OMNI does not bundle a shared API key or provide free hosted inference.
-- Prompts and attached files are sent to the configured remote provider. Do not submit private material unless its data policy is acceptable.
-- Code and website audits are limited checks, not a replacement for security review.
-- Termux compatibility covers the Python CLI. Desktop browser automation, full visual Studio, Android APK packaging, and one-click public hosting are not promised by this guide.
-
-## Quick installation
-
-For users who have installed and opened Termux from F-Droid:
+Use this only after the first-launch bootstrap and package update have completed:
 
 ~~~bash
 pkg update && pkg upgrade
-pkg install git python
+pkg install git python python-pip
 cd ~
 git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git
 cd OMNI-Intelligence-X
@@ -369,5 +523,3 @@ omni --version
 omni --help
 omni route "plan a small software project"
 ~~~
-
-For a first-time setup, follow the full guide and check the output after each step.
