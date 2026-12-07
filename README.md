@@ -2,11 +2,11 @@
 
 <img src="assets/kaveth-banner.webp" alt="KAVETH" width="100%"/>
 
-[![CI](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/validate.yml) [![CodeQL](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/codeql.yml) [![Version](https://img.shields.io/badge/version-4.3.1-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Specifications](https://img.shields.io/badge/specialist%20specifications-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=for-the-badge)](LICENSE)
+[![CI](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/validate.yml) [![CodeQL](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/codeql.yml) [![Version](https://img.shields.io/badge/version-4.4.0-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Specifications](https://img.shields.io/badge/specialist%20specifications-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=for-the-badge)](LICENSE)
 
 **A modular AI operating library with a local-first developer terminal.**
 
-[Getting Started](#getting-started) · [Android / Termux](#android--termux) · [CLI Guide](#cli-usage) · [AI Providers](#configure-ai-providers) · [Skills & Playbooks](#skills-and-playbooks) · [Documentation](#documentation) · [Contributing](#contributing)
+[Getting Started](docs/GETTING-STARTED.md) · [Android / Termux](#android--termux) · [CLI Guide](#cli-usage) · [AI Providers](#configure-ai-providers) · [Skills & Playbooks](#skills-and-playbooks) · [Documentation](#documentation) · [Contributing](#contributing)
 
 </div>
 
@@ -348,6 +348,7 @@ An instruction or adapter file being present does not mean the external applicat
 
 | Document | What it covers |
 |---|---|
+| [Getting Started](docs/GETTING-STARTED.md) | Cross-platform setup, first commands, agent integration, provider configuration, and updates |
 | [CLI & DevTools guide](integrations/DEVTOOLS.md) | Commands, optional browser setup, provider configuration, and audit boundaries |
 | [Android / Termux guide](docs/TERMUX.md) | F-Droid installation, Android setup, commands, providers, updates, and troubleshooting |
 | [System architecture](docs/ARCHITECTURE.md) | Operating layers, routing, context budget, and trust boundaries |
