@@ -1,6 +1,6 @@
 ---
 name: omni-agent-interop
-description: Adapt OMNI instructions and workflows to coding agents, IDE agents, CLI agents, MCP clients, and agent SDKs. Use when configuring Antigravity, Codex, Cursor, Claude Code, Hermes, OpenAI Agents, or another agent host.
+description: Adapt KAVETH instructions and workflows to coding agents, IDE agents, CLI agents, MCP clients, and agent SDKs. Use when configuring Antigravity, Codex, Cursor, Claude Code, Hermes, OpenAI Agents, or another agent host.
 ---
 
 # Agent Interoperability

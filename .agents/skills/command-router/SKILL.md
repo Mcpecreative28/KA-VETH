@@ -1,6 +1,6 @@
 ---
 name: omni-command-router
-description: Parse slash commands, natural-language task aliases, agent CLI requests, and tool commands into safe, bounded OMNI workflows.
+description: Parse slash commands, natural-language task aliases, agent CLI requests, and tool commands into safe, bounded KAVETH workflows.
 ---
 
 # Command Router
