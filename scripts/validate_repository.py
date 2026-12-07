@@ -86,7 +86,10 @@ def main() -> None:
                      "templates/PROJECT-STATE.template.md", "scripts/route_task.py",
                      "tests/test_router.py", "AGENTS.md", "CLAUDE.md", "GEMINI.md",
                      ".cursor/rules/omni.mdc", "integrations/PLATFORM-MATRIX.md",
-                     "integrations/COMMAND-ROUTER.md"):
+                     "integrations/COMMAND-ROUTER.md",
+                     "integrations/hermes/omni-interop/plugin.yaml",
+                     "integrations/hermes/omni-interop/__init__.py",
+                     "tests/test_hermes_plugin.py"):
         if not (ROOT / required).is_file():
             fail(f"required v3 component missing: {required}")
 
