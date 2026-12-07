@@ -84,7 +84,7 @@ def main():
     p=argparse.ArgumentParser(prog="omni",description="OMNI Intelligence X · CLI / DevTools / Agent"); p.add_argument("--version",action="version",version="4.0.0"); s=p.add_subparsers(dest="cmd",required=True)
     r=s.add_parser("route"); r.add_argument("task")
     a=s.add_parser("audit"); g=a.add_mutually_exclusive_group(required=True); g.add_argument("--path"); g.add_argument("--url"); a.add_argument("--visual",action="store_true"); a.add_argument("--ai",action="store_true"); a.add_argument("--output",default="omni-audit.png"); a.add_argument("--out"); a.add_argument("--json",action="store_true")
-    ag=s.add_parser("agent"); sub=ag.add_subparsers(dest="action",required=True); ask=sub.add_parser("ask"); ask.add_argument("prompt"); ask.add_argument("--file")
+    ag=s.add_parser("agent"); sub=ag.add_subparsers(dest="action",required=True); ask=sub.add_parser("ask"); ask.add_argument("prompt"); ask.add_argument("--file"); job=sub.add_parser("run"); job.add_argument("workflow",choices=["plan","research","build","debug","review","security","design","navigation","system","test","release"]); job.add_argument("task"); job.add_argument("--file")
     return p.parse_args()
 
 def run():
@@ -96,7 +96,11 @@ def run():
         if score==0: slug,title,num="general-intelligence","General Intelligence",1
         print(json.dumps({"domain":title,"playbook":f"PLAYBOOKS/{num:02d}-{slug}.md","basis":"CLI keyword heuristic","ambiguous":score>0 and len(ranked)>1 and score==ranked[1][0]},indent=2)); return 0
     if x.cmd=="agent":
-        prompt=x.prompt+("\n\nContext:\n"+Path(x.file).read_text()[:40000] if x.file else "")
+        if x.action=="ask": prompt=x.prompt
+        else:
+            briefs={"plan":"Create a scoped plan with acceptance criteria, risks, and stop conditions.","research":"Separate sourced facts, hypotheses, and unknowns.","build":"Propose minimal implementation steps and independent tests; do not claim edits were made.","debug":"Identify root causes and reproducible diagnostics.","review":"Review correctness, maintainability, regressions, and test integrity with evidence.","security":"Review trust boundaries, auth, authorization, validation, secrets, and abuse cases defensively.","design":"Review hierarchy, typography, spacing, contrast, responsive behavior, and visual craft.","navigation":"Review information architecture, routes, labels, links, keyboard flow, and dead ends.","system":"Review architecture, data flow, dependencies, reliability, observability, and operations.","test":"Design independent tests, negative cases, regression checks, and acceptance oracles.","release":"Assess release blockers, verification evidence, rollback, and unresolved risks."}
+            prompt=briefs[x.workflow]+"\nTask: "+x.task
+        if x.file: prompt+="\n\nContext:\n"+Path(x.file).read_text()[:40000]
         try: print(ask_agent(prompt)); return 0
         except Exception as e: print("Agent unavailable:",e,file=sys.stderr); return 2
     report=web_audit(x.url) if x.url else code_audit(x.path)
