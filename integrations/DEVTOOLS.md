@@ -2,15 +2,22 @@
 
 ## CLI
 
-```bash
+From the repository root:
+
+~~~bash
 python -m pip install -e .
 omni --help
+omni --version
 omni route "review the authentication architecture"
 omni audit --path .
+omni audit --path ./src
 omni audit --url https://example.com --json --out report.json
-omni audit --url https://example.com --visual --ai
-omni agent ask "Review this API design for failure modes" --file ./docs/architecture.md\nomni agent run design "Audit the homepage screenshot" --file ./audit-notes.md\nomni agent run security "Review auth and session boundaries" --file ./src/auth.ts\nomni agent run navigation "Audit route structure"\nomni agent run verify "Check this release claim against the evidence"
-```
+omni agent ask "Review this API design for failure modes" --file ./docs/architecture.md
+omni agent run design "Review visual hierarchy and responsive behavior"
+omni agent run security "Review auth and session boundaries" --file ./src/auth.ts
+omni agent run navigation "Audit route structure"
+omni agent run verify "Check this release claim against the evidence"
+~~~
 
 ## Browser and model configuration
 
