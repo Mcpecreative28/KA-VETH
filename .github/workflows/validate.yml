@@ -24,7 +24,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Check Python script syntax
-        run: python -m py_compile scripts/validate_repository.py scripts/measure_tokens.py scripts/route_task.py integrations/hermes/omni-interop/__init__.py
+        run: python -m py_compile scripts/validate_repository.py scripts/measure_tokens.py scripts/route_task.py integrations/hermes/omni-interop/__init__.py omni_cli.py
+      - name: Smoke-test CLI interface
+        run: |
+          python -m omni_cli --version
+          python -m omni_cli --help
       - name: Test adaptive router
         run: python -m unittest discover -s tests -v
       - name: Validate skill and playbook catalogue
