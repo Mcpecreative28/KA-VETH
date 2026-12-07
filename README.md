@@ -6,7 +6,7 @@
 
 **A modular AI operating library with a practical developer CLI, evidence-led audits, and interoperable agent workflows.**
 
-[Quick Start](#quick-start) · [CLI & DevTools](integrations/DEVTOOLS.md) · [Agent Integrations](integrations/PLATFORM-MATRIX.md) · [Command Router](integrations/COMMAND-ROUTER.md) · [Adaptive Routing](docs/ADAPTIVE-ROUTING.md) · [Knowledge](docs/PERSISTENT-KNOWLEDGE.md) · [Evaluation](docs/SELF-EVALUATION.md) · [Token Efficiency](docs/CONTEXT-BUDGET.md) · [Examples](examples/)
+[Quick Start](#quick-start) · [Studio Architecture](docs/STUDIO-ARCHITECTURE.md) · [CLI & DevTools](integrations/DEVTOOLS.md) · [Agent Integrations](integrations/PLATFORM-MATRIX.md) · [Command Router](integrations/COMMAND-ROUTER.md) · [Adaptive Routing](docs/ADAPTIVE-ROUTING.md) · [Knowledge](docs/PERSISTENT-KNOWLEDGE.md) · [Evaluation](docs/SELF-EVALUATION.md) · [Token Efficiency](docs/CONTEXT-BUDGET.md) · [Examples](examples/)
 
 </div>
 
@@ -100,7 +100,7 @@ omni agent ask "Review this API design for failure modes"
 
 Static checks are heuristics, not a complete SAST, penetration test, or certification.
 
-## v3.2 agent interoperability
+## OMNI Studio direction\n\nThe next application layer is specified in [Studio Architecture](docs/STUDIO-ARCHITECTURE.md): local-first project workspace, specialist agents, live web preview, Android build workflows, and optional local/LAN/ephemeral sharing. These are product targets, not claims that the Studio UI or APK builder is already implemented.\n\n## v3.2 agent interoperability
 
 - Shared `AGENTS.md`, Antigravity/Gemini, Claude Code, and Cursor project adapters.
 - Portable skills for routing, orchestration, Cognee memory, Superpowers interoperability, authorized reverse engineering, and prompt crawling.
