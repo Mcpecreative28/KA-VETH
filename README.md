@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/kaveth-banner.jpg" alt="KAVETH" width="100%"/>
+<img src="assets/kaveth-banner.webp" alt="KAVETH" width="100%"/>
 
 [![CI](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/validate.yml) [![CodeQL](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/codeql.yml) [![Version](https://img.shields.io/badge/version-4.3.1-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Specifications](https://img.shields.io/badge/specialist%20specifications-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=for-the-badge)](LICENSE)
 
