@@ -70,7 +70,8 @@ def complete(prompt, image=None):
     model=os.getenv("OMNI_MODEL")
     if provider in ("ollama","local"):
         base=os.getenv("OMNI_BASE_URL","http://127.0.0.1:11434/v1")
-        return _openai_compatible(prompt,model or "qwen2.5:7b",base,None,image)
+        key=os.getenv("OMNI_API_KEY") or os.getenv("OPENAI_API_KEY")
+        return _openai_compatible(prompt,model or "qwen2.5:7b",base,key,image)
     if provider in ("openai","openai-compatible","openrouter","together","groq","deepseek","mistral","xai","custom"):
         key=os.getenv("OMNI_API_KEY") or os.getenv("OPENAI_API_KEY")
         if not key:
