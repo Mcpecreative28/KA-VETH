@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ROUTER = ROOT / "scripts" / "route_task.py"
 
+
 class RouterTests(unittest.TestCase):
     def run_router(self, *args):
         result = subprocess.run(
@@ -23,6 +24,17 @@ class RouterTests(unittest.TestCase):
     def test_software_engineering_keyword_route(self):
         result = self.run_router("debug a React API bug")
         self.assertEqual(result["selected"]["domain"], "software-engineering")
+        self.assertIn("react", result["matched_terms"])
+
+    def test_phrase_matching_avoids_substring_false_positives(self):
+        result = self.run_router("simulate fluid dynamics and analyze a flaw")
+        self.assertNotEqual(result["selected"]["domain"], "uiux-design")
+        self.assertNotEqual(result["selected"]["domain"], "law-governance-education")
+
+    def test_close_candidates_are_marked_ambiguous(self):
+        result = self.run_router("research an AI model")
+        self.assertTrue(result["ambiguous"])
+        self.assertEqual(result["top_score_margin"], 0)
 
     def test_no_match_uses_general_fallback(self):
         result = self.run_router("xyzzy quux blorf")
@@ -32,6 +44,11 @@ class RouterTests(unittest.TestCase):
     def test_output_discloses_heuristic_limit(self):
         result = self.run_router("research a new machine learning model")
         self.assertIn("not semantic understanding", result["limitations"])
+
+    def test_json_is_parseable_and_has_loading_plan(self):
+        result = self.run_router("create an animation storyboard")
+        self.assertIsInstance(result["loading_plan"], list)
+
 
 if __name__ == "__main__":
     unittest.main()
