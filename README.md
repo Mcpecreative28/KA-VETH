@@ -2,11 +2,11 @@
 
 <img src="assets/omni-banner.svg" alt="OMNI Intelligence X" width="100%"/>
 
-[![Version](https://img.shields.io/badge/version-2.1.0-6366f1?style=for-the-badge)](CHANGELOG.md) [![Specialist Skills](https://img.shields.io/badge/specialist%20skills-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![Instruction Only](https://img.shields.io/badge/design-instruction--only-0f172a?style=for-the-badge)](MASTER/SKILL.md)
+[![Version](https://img.shields.io/badge/version-3.0.0-6366f1?style=for-the-badge)](CHANGELOG.md) [![Specialist Skills](https://img.shields.io/badge/specialist%20skills-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![Instruction Only](https://img.shields.io/badge/design-instruction--only-0f172a?style=for-the-badge)](MASTER/SKILL.md)
 
 **A modular, evidence-aware instruction system for general-purpose AI work.**
 
-[Quick Start](#quick-start) · [Architecture](docs/ARCHITECTURE.md) · [Examples](examples/) · [Token Efficiency](docs/TOKEN-EFFICIENCY.md) · [Evaluation](EVALUATION/) · [Contributing](CONTRIBUTING.md)
+[Quick Start](#quick-start) · [Adaptive Routing](docs/ADAPTIVE-ROUTING.md) · [Knowledge](docs/PERSISTENT-KNOWLEDGE.md) · [Evaluation](docs/SELF-EVALUATION.md) · [Token Efficiency](docs/CONTEXT-BUDGET.md) · [Examples](examples/)
 
 </div>
 
@@ -78,12 +78,31 @@ OMNI Intelligence X organizes specialist instructions into a master routing laye
 
 </details>
 
-## Visual architecture\n\n![OMNI architecture](assets/omni-architecture.svg)\n\n[Detailed diagrams](docs/ARCHITECTURE-DIAGRAM.md) · [Practical examples](examples/README.md)\n\n## Token efficiency\n\nOMNI uses progressive disclosure: load the master, one relevant playbook, and only the specialists and evidence needed. Stable prompt prefixes, compact task state, and selective tool output can reduce repeated context. Actual savings depend on the model and runtime; see [Token Efficiency](docs/TOKEN-EFFICIENCY.md) and the [token benchmark](EVALUATION/TOKEN-BENCHMARK.md).\n\n## Repository map
+## Visual architecture
+
+![OMNI architecture](assets/omni-architecture.svg)
+
+[Detailed diagrams](docs/ARCHITECTURE-DIAGRAM.md) · [Practical examples](examples/README.md)
+
+## v3 operating systems
+
+- [Adaptive routing](docs/ADAPTIVE-ROUTING.md) with a transparent heuristic CLI.
+- [Persistent knowledge protocol](docs/PERSISTENT-KNOWLEDGE.md) and a reusable [project-state template](templates/PROJECT-STATE.template.md).
+- [Self-evaluation engine](docs/SELF-EVALUATION.md) with explicit BLOCK / REWORK / PASS / NOT VERIFIED decisions.
+- [Context budget policy](docs/CONTEXT-BUDGET.md) for selective retrieval and measured token optimization.
+- [Router tests](EVALUATION/ROUTER-TESTS.md) and [evaluation report example](examples/evaluation-report.md).
+
+## Token efficiency
+
+OMNI uses progressive disclosure: load the master, one relevant playbook, and only the specialists and evidence needed. Stable prompt prefixes, compact task state, and selective tool output can reduce repeated context. Actual savings depend on the model and runtime; see [Token Efficiency](docs/TOKEN-EFFICIENCY.md) and the [token benchmark](EVALUATION/TOKEN-BENCHMARK.md).
+
+## Repository map
 
 - MASTER/ — master routing and governance instructions
 - DIVISIONS/ — 1,000 specialist specifications in 30 packs
 - PLAYBOOKS/ — 30 domain-specific operating workflows
-- EVALUATION/ — rubrics, test cases, regression and token benchmarks\n- examples/ — canonical examples for common task families
+- EVALUATION/ — rubrics, test cases, regression and token benchmarks
+- examples/ — canonical examples for common task families
 - docs/ — architecture and operating model
 - assets/ — repository banner and visual mark
 
@@ -109,7 +128,7 @@ The repository contains an evaluation framework and an initial cross-domain test
 
 ## Versioning
 
-See [CHANGELOG.md](CHANGELOG.md). Version 2.1 adds practical examples, architecture visuals, context/token efficiency guidance, and measurable accuracy and token benchmarks while preserving existing specialist identifiers.
+See [CHANGELOG.md](CHANGELOG.md). Version 3.0 adds adaptive candidate routing, persistent project-state conventions, a self-evaluation protocol, context budgeting, and routing tests. The router is heuristic and the benchmark definitions are not evidence of universal accuracy.
 
 ---
 
