@@ -1,9 +1,9 @@
 # Changelog
 
-## 4.3.0 — 2026-12-07
+## 4.3.1 — 2026-12-07
 
 ### Added
-- Branded interactive OMNI terminal, launched with `omni` or `omni termux`.
+- Branded interactive KAVETH terminal, launched with `omni` or `omni termux`.
 - `omni doctor` environment diagnostics and `omni setup` for Termux dependency installation/repair.
 - Dedicated Termux installer for system dependencies, Python validation, package installation, and post-install verification.
 - Session-only provider configuration from the interactive terminal; API keys are hidden and not persisted.

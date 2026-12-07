@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/omni-banner.svg" alt="OMNI Intelligence X" width="100%"/>
+<img src="assets/omni-banner.svg" alt="KAVETH" width="100%"/>
 
-[![Version](https://img.shields.io/badge/version-4.3.0-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Specifications](https://img.shields.io/badge/specialist%20specifications-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=for-the-badge)](LICENSE)
+[![Version](https://img.shields.io/badge/version-4.3.1-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Specifications](https://img.shields.io/badge/specialist%20specifications-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=for-the-badge)](LICENSE)
 
 **A modular AI operating library with a local-first developer terminal.**
 
@@ -12,13 +12,13 @@
 
 ---
 
-## What is OMNI?
+## What is KAVETH?
 
-OMNI Intelligence X is an open-source collection of structured AI instructions, domain workflows, specialist specifications, evaluation protocols, and a practical Python command-line toolkit.
+KAVETH is an open-source collection of structured AI instructions, domain workflows, specialist specifications, evaluation protocols, and a practical Python command-line toolkit.
 
 It helps an AI agent choose a suitable method, work within explicit boundaries, and verify claims against available evidence.
 
-> OMNI is not a new foundation model and does not train or upgrade the model you connect. Skills are instructions. They do not add model parameters, tools, permissions, private data, or guaranteed accuracy.
+> KAVETH is not a new foundation model and does not train or upgrade the model you connect. Skills are instructions. They do not add model parameters, tools, permissions, private data, or guaranteed accuracy.
 
 ## What is included
 
@@ -49,8 +49,8 @@ The instruction library can be read without installing Python or an AI model.
 ### 1. Get the repository
 
 ~~~bash
-git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git
-cd OMNI-Intelligence-X
+git clone https://github.com/Mcpecreative28/KAVETH-Intelligence-X.git
+cd KAVETH-Intelligence-X
 ~~~
 
 Alternatively, download the repository ZIP from GitHub and extract it.
@@ -70,8 +70,8 @@ python3 -m pip install -e .
 Check the installation:
 
 ~~~bash
-omni --help
-omni --version
+kaveth --help
+kaveth --version
 ~~~
 
 If the <code>omni</code> command is not found, reopen the terminal and check that your Python Scripts directory is on PATH.
@@ -99,42 +99,42 @@ ollama pull qwen2.5:7b
 Try an agent workflow:
 
 ~~~bash
-omni agent ask "Explain the main reliability risks in this project"
-omni agent run review "Review the architecture and list the highest-risk issues"
+kaveth agent ask "Explain the main reliability risks in this project"
+kaveth agent run review "Review the architecture and list the highest-risk issues"
 ~~~
 
 The model is downloaded separately and uses your computer's resources. The default <code>qwen2.5:7b</code> model is text-focused; screenshot/image review requires a vision-capable model supported by your Ollama installation.
 
 ## Android / Termux
 
-OMNI has a dedicated Termux installer and an interactive terminal designed for Android. After installing Termux and waiting for its first-launch setup, run this **single setup sequence** from the empty shell:
+KAVETH has a dedicated Termux installer and an interactive terminal designed for Android. After installing Termux and waiting for its first-launch setup, run this **single setup sequence** from the empty shell:
 
 ~~~bash
-pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git && cd OMNI-Intelligence-X && bash scripts/install-termux.sh
+pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/KAVETH-Intelligence-X.git && cd KAVETH-Intelligence-X && bash scripts/install-termux.sh
 ~~~
 
-The installer updates Termux packages, installs the required system dependencies, checks Python 3.10+, installs OMNI, and verifies the command. No root access, API key, or extra Python runtime package is required for the base CLI.
+The installer updates Termux packages, installs the required system dependencies, checks Python 3.10+, installs KAVETH, and verifies the command. No root access, API key, or extra Python runtime package is required for the base CLI.
 
-Start the OMNI workspace:
+Start the KAVETH workspace:
 
 ~~~bash
 omni
 ~~~
 
-The terminal includes system diagnostics, task routing, project audits, agent prompts, workflow shortcuts, and session-only provider setup. Run `omni doctor` for environment checks, `omni --help` for command reference, or see the **[Termux guide](docs/TERMUX.md)** for first install, updates, troubleshooting, and Android-specific boundaries.
+The terminal includes system diagnostics, task routing, project audits, agent prompts, workflow shortcuts, and session-only provider setup. Run `kaveth doctor` for environment checks, `kaveth --help` for command reference, or see the **[Termux guide](docs/TERMUX.md)** for first install, updates, troubleshooting, and Android-specific boundaries.
 
 Termux support covers the Python CLI and its compatible workflows. It does not imply that desktop Playwright/Chromium, on-device Ollama, Android APK packaging, or the proposed Studio workspace are installed or supported automatically. Agent inference needs a reachable local model endpoint or the user's own remote provider credentials. The terminal never saves API keys to disk.
 
 ## CLI usage
 
-Run <code>omni</code> to open the interactive workspace, or <code>omni --help</code> for direct commands. <code>omni doctor</code> checks the environment; <code>omni setup</code> installs or repairs Termux dependencies from a repository checkout.
+Run <code>omni</code> to open the interactive workspace, or <code>kaveth --help</code> for direct commands. <code>kaveth doctor</code> checks the environment; <code>kaveth setup</code> installs or repairs Termux dependencies from a repository checkout.
 
 ### Task routing
 
 ~~~bash
-omni route "review the authentication architecture"
-omni route "design a responsive settings page"
-omni route "investigate a Python memory leak"
+kaveth route "review the authentication architecture"
+kaveth route "design a responsive settings page"
+kaveth route "investigate a Python memory leak"
 ~~~
 
 The current router is a deterministic keyword heuristic. Treat its result as a starting point, not semantic classification or a confidence score.
@@ -144,11 +144,11 @@ The current router is a deterministic keyword heuristic. Treat its result as a s
 Run built-in static pattern checks on a file or directory:
 
 ~~~bash
-omni audit --path .
-omni audit --path ./src
-omni audit --path ./src/auth.ts
-omni audit --path . --json
-omni audit --path . --json --out audit-report.json
+kaveth audit --path .
+kaveth audit --path ./src
+kaveth audit --path ./src/auth.ts
+kaveth audit --path . --json
+kaveth audit --path . --json --out audit-report.json
 ~~~
 
 Checks include selected patterns such as credential-like literals, dynamic execution, <code>shell=True</code>, disabled TLS verification, wildcard CORS, and unsafe HTML injection.
@@ -156,8 +156,8 @@ Checks include selected patterns such as credential-like literals, dynamic execu
 ### Inspect a website
 
 ~~~bash
-omni audit --url https://example.com
-omni audit --url https://example.com --json --out website-report.json
+kaveth audit --url https://example.com
+kaveth audit --url https://example.com --json --out website-report.json
 ~~~
 
 The basic website audit checks the initial HTML response and selected headers: document title, language, viewport metadata, landmarks, image alt attributes, anchor attributes, HTTPS, and selected security headers.
@@ -174,13 +174,13 @@ python -m playwright install chromium
 Capture a page:
 
 ~~~bash
-omni audit --url https://example.com --visual
+kaveth audit --url https://example.com --visual
 ~~~
 
 The screenshot is saved as <code>omni-audit.png</code> by default. Choose another path with <code>--output</code>:
 
 ~~~bash
-omni audit --url https://example.com --visual --output ./artifacts/homepage.png
+kaveth audit --url https://example.com --visual --output ./artifacts/homepage.png
 ~~~
 
 ### Ask an AI agent to review work
@@ -188,30 +188,30 @@ omni audit --url https://example.com --visual --output ./artifacts/homepage.png
 With a model provider configured:
 
 ~~~bash
-omni agent ask "Review this API design for failure modes"
+kaveth agent ask "Review this API design for failure modes"
 ~~~
 
 Attach a text file as additional context:
 
 ~~~bash
-omni agent ask "Review the authentication flow" --file ./docs/auth-design.md
+kaveth agent ask "Review the authentication flow" --file ./docs/auth-design.md
 ~~~
 
 Run a named workflow:
 
 ~~~bash
-omni agent run plan "Plan a migration from REST to event-driven services"
-omni agent run research "Compare database options for this workload"
-omni agent run build "Propose a minimal implementation for this feature"
-omni agent run debug "Find likely causes of the intermittent timeout"
-omni agent run review "Review this change for regressions"
-omni agent run security "Review the authorization boundaries"
-omni agent run design "Review visual hierarchy and responsive behavior"
-omni agent run navigation "Review routes and navigation labels"
-omni agent run system "Review reliability and system architecture"
-omni agent run test "Design regression tests for this module"
-omni agent run release "Assess release readiness and rollback risks"
-omni agent run verify "Check whether release claims match the evidence"
+kaveth agent run plan "Plan a migration from REST to event-driven services"
+kaveth agent run research "Compare database options for this workload"
+kaveth agent run build "Propose a minimal implementation for this feature"
+kaveth agent run debug "Find likely causes of the intermittent timeout"
+kaveth agent run review "Review this change for regressions"
+kaveth agent run security "Review the authorization boundaries"
+kaveth agent run design "Review visual hierarchy and responsive behavior"
+kaveth agent run navigation "Review routes and navigation labels"
+kaveth agent run system "Review reliability and system architecture"
+kaveth agent run test "Design regression tests for this module"
+kaveth agent run release "Assess release readiness and rollback risks"
+kaveth agent run verify "Check whether release claims match the evidence"
 ~~~
 
 Available workflow names: <code>plan</code>, <code>research</code>, <code>build</code>, <code>debug</code>, <code>review</code>, <code>security</code>, <code>design</code>, <code>navigation</code>, <code>system</code>, <code>test</code>, <code>release</code>, <code>reverse</code>, <code>prompt-crawl</code>, <code>memory</code>, <code>delegate</code>, <code>verify</code>, <code>compact</code>, and <code>docs</code>.
@@ -221,7 +221,7 @@ These workflows shape the prompt sent to the configured model. They do not indep
 ### Combine browser capture and AI review
 
 ~~~bash
-omni audit --url https://example.com --visual --ai
+kaveth audit --url https://example.com --visual --ai
 ~~~
 
 This requires the optional browser installation and a configured vision-capable model. If the selected model cannot accept images, use a compatible vision model or run browser capture without <code>--ai</code>.
@@ -237,7 +237,7 @@ This requires the optional browser installation and a configured vision-capable 
 | Anthropic | <code>OMNI_PROVIDER=anthropic</code>, <code>OMNI_MODEL</code> | Required |
 | Google Gemini | <code>OMNI_PROVIDER=gemini</code>, <code>OMNI_MODEL</code> | Required |
 
-Remote providers are opt-in. OMNI reads credentials from environment variables and does not save them to a project configuration file.
+Remote providers are opt-in. KAVETH reads credentials from environment variables and does not save them to a project configuration file.
 
 ### Ollama (keyless local mode)
 
@@ -260,7 +260,7 @@ export OMNI_PROVIDER=openai-compatible
 export OMNI_API_KEY="your-api-key"
 export OMNI_MODEL="your-model-id"
 export OMNI_BASE_URL="https://api.openai.com/v1"
-omni agent ask "Summarize the main risks in this design"
+kaveth agent ask "Summarize the main risks in this design"
 ~~~
 
 Windows PowerShell:
@@ -270,7 +270,7 @@ $env:OMNI_PROVIDER = "openai-compatible"
 $env:OMNI_API_KEY = "your-api-key"
 $env:OMNI_MODEL = "your-model-id"
 $env:OMNI_BASE_URL = "https://api.openai.com/v1"
-omni agent ask "Summarize the main risks in this design"
+kaveth agent ask "Summarize the main risks in this design"
 ~~~
 
 For another compatible gateway, use the base URL and model ID specified by that provider. Compatibility is limited to the Chat Completions request/response format; proprietary APIs may need a dedicated adapter and are not automatically supported.
@@ -283,7 +283,7 @@ Linux/macOS:
 export OMNI_PROVIDER=anthropic
 export ANTHROPIC_API_KEY="your-anthropic-api-key"
 export OMNI_MODEL="your-anthropic-model-id"
-omni agent ask "Review this design"
+kaveth agent ask "Review this design"
 ~~~
 
 Windows PowerShell:
@@ -292,7 +292,7 @@ Windows PowerShell:
 $env:OMNI_PROVIDER = "anthropic"
 $env:ANTHROPIC_API_KEY = "your-anthropic-api-key"
 $env:OMNI_MODEL = "your-anthropic-model-id"
-omni agent ask "Review this design"
+kaveth agent ask "Review this design"
 ~~~
 
 ### Google Gemini
@@ -303,7 +303,7 @@ Linux/macOS:
 export OMNI_PROVIDER=gemini
 export GOOGLE_API_KEY="your-google-api-key"
 export OMNI_MODEL="your-gemini-model-id"
-omni agent ask "Review this design"
+kaveth agent ask "Review this design"
 ~~~
 
 Windows PowerShell:
@@ -312,7 +312,7 @@ Windows PowerShell:
 $env:OMNI_PROVIDER = "gemini"
 $env:GOOGLE_API_KEY = "your-google-api-key"
 $env:OMNI_MODEL = "your-gemini-model-id"
-omni agent ask "Review this design"
+kaveth agent ask "Review this design"
 ~~~
 
 Use model identifiers currently supported by the provider. Availability, model names, quotas, pricing, and image capabilities can change; check the provider's own documentation.
@@ -321,7 +321,7 @@ Use model identifiers currently supported by the provider. Availability, model n
 
 ## Skills and playbooks
 
-OMNI's instruction library is designed for selective use:
+KAVETH's instruction library is designed for selective use:
 
 1. **Master instructions** — [MASTER/SKILL.md](MASTER/SKILL.md)
 2. **Domain index** — [SKILLS-INDEX.md](SKILLS-INDEX.md)
@@ -365,7 +365,7 @@ An instruction or adapter file being present does not mean the external applicat
 
 ## Current scope and limitations
 
-OMNI is a developer toolkit and instruction library—not yet a complete visual IDE or autonomous software factory.
+KAVETH is a developer toolkit and instruction library—not yet a complete visual IDE or autonomous software factory.
 
 - The interactive terminal is a text-based command menu, not a graphical project editor or live application preview workspace.
 - Agent workflows currently generate model responses; they do not independently apply code changes or orchestrate a multi-agent team.
@@ -403,7 +403,7 @@ Contributions are welcome. Before opening a change:
 
 ## License
 
-OMNI Intelligence X is distributed under the [MIT License](LICENSE). See the license file for the exact terms.
+KAVETH is distributed under the [MIT License](LICENSE). See the license file for the exact terms.
 
 ---
 
@@ -411,6 +411,6 @@ OMNI Intelligence X is distributed under the [MIT License](LICENSE). See the lic
 
 **Think clearly. Work within boundaries. Verify what matters.**
 
-<sub>OMNI Intelligence X · Open-source instruction library and developer toolkit</sub>
+<sub>KAVETH · Open-source instruction library and developer toolkit</sub>
 
 </div>

@@ -3,7 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 
-__version__ = "4.3.0"
+__version__ = "4.3.1"
 
 class Doc(HTMLParser):
     def __init__(self):
@@ -43,7 +43,7 @@ def code_audit(root):
 def web_audit(url):
     out=[]
     try:
-        req=urllib.request.Request(url,headers={"User-Agent":"OMNI-DevTools/4.0","Accept":"text/html,*/*"})
+        req=urllib.request.Request(url,headers={"User-Agent":"KAVETH-DevTools/4.3.1","Accept":"text/html,*/*"})
         with urllib.request.urlopen(req,timeout=20) as r: status,final,headers,body=r.status,r.geturl(),r.headers,r.read(2500000)
     except Exception as e:
         return {"kind":"web-audit","target":url,"findings":[{"severity":"BLOCK","area":"network","message":str(e)}],"status":"BLOCK"}
@@ -71,16 +71,16 @@ def ask_agent(prompt,image=None):
 
 def capture(url,path):
     try: from playwright.sync_api import sync_playwright
-    except ImportError: raise RuntimeError("Install: pip install 'omni-intelligence-x[browser]' && playwright install chromium")
+    except ImportError: raise RuntimeError("Install: pip install 'kaveth[browser]' && playwright install chromium")
     with sync_playwright() as p:
         b=p.chromium.launch(headless=True); page=b.new_page(viewport={"width":1440,"height":1000}); errors=[]
         page.on("pageerror",lambda e:errors.append(str(e))); page.goto(url,wait_until="networkidle",timeout=45000); page.screenshot(path=str(path),full_page=True)
         result={"screenshot":str(path),"title":page.title(),"url":page.url,"document_width":page.locator("body").evaluate("(e)=>e.scrollWidth"),"viewport_width":1440,"page_errors":errors}; b.close(); return result
 
 def main():
-    p=argparse.ArgumentParser(prog="omni",description="OMNI Intelligence X · interactive terminal / CLI / Agent"); p.add_argument("--version",action="version",version=__version__); s=p.add_subparsers(dest="cmd",required=False)
+    p=argparse.ArgumentParser(prog="kaveth",description="KAVETH · local-first AI developer terminal / CLI / Agent"); p.add_argument("--version",action="version",version=__version__); s=p.add_subparsers(dest="cmd",required=False)
     r=s.add_parser("route"); r.add_argument("task")
-    a=s.add_parser("audit"); g=a.add_mutually_exclusive_group(required=True); g.add_argument("--path"); g.add_argument("--url"); a.add_argument("--visual",action="store_true"); a.add_argument("--ai",action="store_true"); a.add_argument("--output",default="omni-audit.png"); a.add_argument("--out"); a.add_argument("--json",action="store_true")
+    a=s.add_parser("audit"); g=a.add_mutually_exclusive_group(required=True); g.add_argument("--path"); g.add_argument("--url"); a.add_argument("--visual",action="store_true"); a.add_argument("--ai",action="store_true"); a.add_argument("--output",default="kaveth-audit.png"); a.add_argument("--out"); a.add_argument("--json",action="store_true")
     ag=s.add_parser("agent"); sub=ag.add_subparsers(dest="action",required=True); ask=sub.add_parser("ask"); ask.add_argument("prompt"); ask.add_argument("--file"); job=sub.add_parser("run"); job.add_argument("workflow",choices=["plan","research","build","debug","review","security","design","navigation","system","test","release","reverse","prompt-crawl","memory","delegate","verify","compact","docs"]); job.add_argument("task"); job.add_argument("--file")
     s.add_parser("termux",aliases=["start"],help="Open the interactive OMNI terminal")
     s.add_parser("doctor",help="Check the Python, Termux, and provider environment")
@@ -133,7 +133,7 @@ def run():
     if x.out: Path(x.out).write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding="utf-8")
     if x.json: print(json.dumps(report,indent=2,ensure_ascii=False))
     else:
-        print(f"OMNI {report['kind']} · {report['target']} · {report['status']}")
+        print(f"KAVETH {report['kind']} · {report['target']} · {report['status']}")
         for f in report.get("findings",[]): print(f"[{f['severity']}] {f['area']}: {f['message']}")
         for n in report.get("notes",[]): print("NOTE:",n)
     return 1 if report["status"]=="BLOCK" else 0

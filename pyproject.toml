@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "omni-intelligence-x"
-version = "4.3.0"
-description = "Evidence-led AI developer toolkit and audit CLI"
+name = "kaveth"
+version = "4.3.1"
+description = "KAVETH local-first AI developer toolkit and terminal"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -15,6 +15,7 @@ dependencies = []
 browser = ["playwright==1.65.3"]
 
 [project.scripts]
+kaveth = "omni_cli:run"
 omni = "omni_cli:run"
 
 [tool.setuptools]

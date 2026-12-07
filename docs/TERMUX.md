@@ -1,13 +1,13 @@
-# OMNI on Android · Termux Edition
+# KAVETH on Android · Termux Edition
 
-OMNI provides a dedicated installer and interactive terminal for Android. The base CLI works without root access, an AI account, or an API key.
+KAVETH provides a dedicated installer and interactive terminal for Android. The base CLI works without root access, an AI account, or an API key.
 
 ## Requirements
 
 - Android 7.0 or newer with a supported Termux build.
 - Internet access for the initial package and repository downloads.
-- Enough free internal storage for Python, Git, the OMNI checkout, and any optional model server.
-- Python 3.10 or newer (installed by the OMNI setup script).
+- Enough free internal storage for Python, Git, the KAVETH checkout, and any optional model server.
+- Python 3.10 or newer (installed by the KAVETH setup script).
 
 Install Termux from [F-Droid](https://f-droid.org/packages/com.termux/) or the official [Termux GitHub releases](https://github.com/termux/termux-app/releases). Keep Termux and its add-ons on the same distribution source; their APK signatures are not interchangeable. Wait for the first-launch bootstrap to finish before running commands. [Official installation details](https://github.com/termux/termux-app#installation).
 
@@ -16,7 +16,7 @@ Install Termux from [F-Droid](https://f-droid.org/packages/com.termux/) or the o
 Paste this entire command into a new Termux session:
 
 ~~~bash
-pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git && cd OMNI-Intelligence-X && bash scripts/install-termux.sh
+pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/KAVETH-Intelligence-X.git && cd KAVETH-Intelligence-X && bash scripts/install-termux.sh
 ~~~
 
 The installer performs the remaining setup:
@@ -24,7 +24,7 @@ The installer performs the remaining setup:
 1. Updates Termux package indexes and installed packages.
 2. Installs Git, Python, pip, nano, curl, and Termux tools.
 3. Checks that Python is 3.10 or newer.
-4. Installs OMNI from the checked-out repository.
+4. Installs KAVETH from the checked-out repository.
 5. Verifies the installed CLI version.
 
 The installer is safe to re-run from the repository root. It does not erase projects, reset Git changes, request root, install a model, or store provider credentials.
@@ -33,10 +33,10 @@ If the command stops during package setup, resolve the package-manager issue fir
 
 ### Existing checkout
 
-If `~/OMNI-Intelligence-X` already exists, do not clone it again:
+If `~/KAVETH-Intelligence-X` already exists, do not clone it again:
 
 ~~~bash
-cd ~/OMNI-Intelligence-X
+cd ~/KAVETH-Intelligence-X
 git status
 git pull --ff-only
 bash scripts/install-termux.sh
@@ -44,10 +44,10 @@ bash scripts/install-termux.sh
 
 Review local changes before pulling. If Git reports modified files or a conflict, stop and resolve them rather than using `git reset --hard`.
 
-## Open the OMNI terminal
+## Open the KAVETH terminal
 
 ~~~bash
-omni
+kaveth
 ~~~
 
 The interactive workspace has the following actions:
@@ -56,22 +56,22 @@ The interactive workspace has the following actions:
 |---|---|
 | System check | Python, Git, pip, project, Termux, and provider configuration |
 | Route a task | Select a domain playbook using the existing keyword router |
-| Audit current folder | Run OMNI's static source-pattern audit |
+| Audit current folder | Run KAVETH's static source-pattern audit |
 | Ask the agent | Send a prompt to the configured model |
 | Agent workflow | Use a named planning, research, build, debug, review, security, design, test, or verification prompt |
-| Configure AI | Select a provider for the current OMNI session |
+| Configure AI | Select a provider for the current KAVETH session |
 | Setup / repair | Re-run the dependency installer |
 
 Direct commands remain available:
 
 ~~~bash
-omni --help
-omni --version
-omni doctor
-omni route "review the authentication architecture"
-omni audit --path .
-omni agent ask "Explain the architecture and list unknowns"
-omni agent run review "Review this repository for regressions"
+kaveth --help
+kaveth --version
+kaveth doctor
+kaveth route "review the authentication architecture"
+kaveth audit --path .
+kaveth agent ask "Explain the architecture and list unknowns"
+kaveth agent run review "Review this repository for regressions"
 ~~~
 
 The menu is a terminal interface, not a graphical IDE. Agent workflows currently generate model responses and proposals; they do not autonomously edit files, run arbitrary shell commands, deploy projects, or create a multi-agent team.
@@ -80,7 +80,7 @@ The menu is a terminal interface, not a graphical IDE. Agent workflows currently
 
 The base terminal, task router, and static audits do not need an AI provider. Agent responses do.
 
-Select **Configure AI** from the menu. Provider settings and keys are held in the current OMNI process only; they are not written to files. When the terminal closes, configure the provider again in the next session.
+Select **Configure AI** from the menu. Provider settings and keys are held in the current KAVETH process only; they are not written to files. When the terminal closes, configure the provider again in the next session.
 
 | Provider | Required values |
 |---|---|
@@ -95,7 +95,7 @@ The adapters support specific protocols: OpenAI-compatible Chat Completions, Ant
 
 ## Projects and Android storage
 
-OMNI works from Termux's private home directory. To access Downloads or Documents, grant Android storage access once:
+KAVETH works from Termux's private home directory. To access Downloads or Documents, grant Android storage access once:
 
 ~~~bash
 termux-setup-storage
@@ -113,13 +113,13 @@ For development, keep Git checkouts and executable project environments inside T
 ~~~bash
 cp -r ~/storage/downloads/YourProject ~/YourProject
 cd ~/YourProject
-omni audit --path .
+kaveth audit --path .
 ~~~
 
-## Update OMNI
+## Update KAVETH
 
 ~~~bash
-cd ~/OMNI-Intelligence-X
+cd ~/KAVETH-Intelligence-X
 git status
 git pull --ff-only
 bash scripts/install-termux.sh
@@ -151,7 +151,7 @@ Optional extra keys can be enabled in `~/.termux/termux.properties`. Optional co
 Run:
 
 ~~~bash
-omni doctor
+kaveth doctor
 termux-info
 df -h "$HOME"
 python --version
@@ -163,38 +163,38 @@ git --version
 | `pkg update` reports missing Release file or unreachable repository | Run `termux-change-repo`, select a reachable Main mirror, then retry `pkg update`. |
 | Git or Python is missing | Run `pkg update && pkg install -y git python python-pip`. |
 | Python is below 3.10 | Update Termux from its original source, then run `pkg upgrade`. |
-| `omni: command not found` | From the repository root, run `bash scripts/install-termux.sh`; then open a new Termux session. |
+| `kaveth: command not found` | From the repository root, run `bash scripts/install-termux.sh`; then open a new Termux session. |
 | Agent says connection refused | Check the selected endpoint, port, model server, Wi-Fi, and firewall. |
-| Provider key is missing | Reopen the OMNI terminal and configure the provider again. Keys are session-only. |
+| Provider key is missing | Reopen the KAVETH terminal and configure the provider again. Keys are session-only. |
 | Playwright or Chromium fails | Use the HTTP-only website audit on Android or run browser capture on a supported desktop environment. |
 
 ## Android support boundaries
 
 | Capability | Termux status |
 |---|---|
-| OMNI Python CLI, terminal menu, diagnostics | Supported by this repository's Python requirements |
+| KAVETH Python CLI, terminal menu, diagnostics | Supported by this repository's Python requirements |
 | Task routing and static source audit | Supported |
 | Basic HTTP website audit | Supported when the site is reachable |
 | Model-backed agent responses | Requires a reachable compatible model endpoint or user-provided remote credentials |
-| Ollama running directly on the phone | Not installed or guaranteed by OMNI |
+| Ollama running directly on the phone | Not installed or guaranteed by KAVETH |
 | Playwright + desktop Chromium | Not guaranteed on Android |
 | Visual Studio workspace, Android APK packaging, public hosting | Not implemented by the current CLI |
 
 The CLI has no mandatory third-party Python runtime dependencies. Optional browser capture is desktop-oriented and is not part of the Termux installer.
 
-## Remove OMNI
+## Remove KAVETH
 
 Uninstall the Python package:
 
 ~~~bash
-python -m pip uninstall omni-intelligence-x
+python -m pip uninstall kaveth-intelligence-x
 ~~~
 
 Remove the repository only if you no longer need its files:
 
 ~~~bash
 cd ~
-rm -rf "$HOME/OMNI-Intelligence-X"
+rm -rf "$HOME/KAVETH-Intelligence-X"
 ~~~
 
 The final command permanently deletes the repository folder. It does not uninstall Termux itself.

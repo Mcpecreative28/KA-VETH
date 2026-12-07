@@ -7,7 +7,7 @@ if ! command -v pkg >/dev/null 2>&1 || [ -z "${PREFIX:-}" ]; then
 fi
 
 if [ ! -f "$PWD/pyproject.toml" ]; then
-  printf '\nRun this installer from the OMNI repository folder.\n' >&2
+  printf '\nRun this installer from the KAVETH repository folder.\n' >&2
   printf 'Expected: %s/pyproject.toml\n' "$PWD" >&2
   exit 1
 fi
@@ -19,7 +19,7 @@ printf '  ██║   ██║██╔████╔██║██╔██�
 printf '  ██║   ██║██║╚██╔╝██║██║╚██╗██║██║\n'
 printf '  ╚██████╔╝██║ ╚═╝ ██║██║ ╚████║██║\n'
 printf '   ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═══╝╚═╝\n'
-printf '  OMNI INTELLIGENCE X · TERMUX INSTALLER\n\n'
+printf '  KAVETH INTELLIGENCE X · TERMUX INSTALLER\n\n'
 
 echo "[1/4] Updating Termux package indexes..."
 pkg update
@@ -28,11 +28,11 @@ echo "[2/4] Installing required system packages..."
 pkg upgrade -y
 pkg install -y git python python-pip nano curl termux-tools
 
-echo "[3/4] Checking Python and installing OMNI..."
+echo "[3/4] Checking Python and installing KAVETH..."
 python - <<'PY'
 import sys
 if sys.version_info < (3, 10):
-    raise SystemExit("OMNI requires Python 3.10 or newer. Update Termux and try again.")
+    raise SystemExit("KAVETH requires Python 3.10 or newer. Update Termux and try again.")
 print("Python", sys.version.split()[0], "OK")
 PY
 
@@ -45,6 +45,6 @@ else
   python -m omni_cli --version
 fi
 
-printf '\nInstallation complete. Start the OMNI terminal with:\n\n'
+printf '\nInstallation complete. Start the KAVETH terminal with:\n\n'
 printf '  omni\n\n'
 printf 'For diagnostics, run: omni doctor\n'

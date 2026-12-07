@@ -1,4 +1,4 @@
-"""Interactive OMNI terminal experience and environment diagnostics."""
+"""Interactive KAVETH terminal experience and environment diagnostics."""
 from __future__ import annotations
 
 import os
@@ -8,9 +8,9 @@ import sys
 from pathlib import Path
 
 
-VERSION = "4.3.0"
+VERSION = "4.3.1"
 RESET = "\033[0m"
-ACCENT = "\033[38;5;44m"
+ACCENT = "\033[38;5;173m"
 MUTED = "\033[38;5;245m"
 BRIGHT = "\033[1m"
 
@@ -27,16 +27,16 @@ def render_banner(stream=sys.stdout) -> None:
     color = _color_enabled(stream)
     logo = (
         "  ██████╗ ███╗   ███╗███╗   ██╗██╗",
-        "  ██╔═══██╗████╗ ████║████╗  ██║██║",
-        "  ██║   ██║██╔████╔██║██╔██╗ ██║██║",
-        "  ██║   ██║██║╚██╔╝██║██║╚██╗██║██║",
-        "  ╚██████╔╝██║ ╚═╝ ██║██║ ╚████║██║",
-        "   ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═══╝╚═╝",
+        "  ██║ ██╔╝ ██╔══██╗ ██║   ██║  ██╔════╝  ╚══██╔══╝  ██║  ██║",
+        "  █████╔╝  ███████║ ██║   ██║  █████╗       ██║     ███████║",
+        "  ██╔═██╗  ██╔══██║ ╚██╗ ██╔╝  ██╔══╝       ██║     ██╔══██║",
+        "  ██║  ██╗ ██║  ██║  ╚████╔╝   ███████╗     ██║     ██║  ██║",
+        "  ╚═╝  ╚═╝ ╚═╝  ╚═╝   ╚═══╝    ╚══════╝     ╚═╝     ╚═╝  ╚═╝",
     )
     for line in logo:
         print(_paint(line, ACCENT, color), file=stream)
-    print(_paint(f"  INTELLIGENCE X  ·  v{VERSION}", BRIGHT, color), file=stream)
-    print(_paint("  LOCAL-FIRST AI TOOLKIT  /  ANDROID TERMINAL", MUTED, color), file=stream)
+    print(_paint(f"  BUILD WITH INTENT  ·  v{VERSION}", BRIGHT, color), file=stream)
+    print(_paint("  LOCAL-FIRST DEVELOPER WORKSPACE  /  TERMUX", MUTED, color), file=stream)
     print(file=stream)
 
 
@@ -155,7 +155,7 @@ def _configure_provider() -> None:
     else:
         print("No provider changed.")
         return
-    print("Provider set for this OMNI session. It is not written to disk.")
+    print("Provider set for this KAVETH session. It is not written to disk.")
 
 
 def _run_command(args: list[str]) -> None:
@@ -179,9 +179,9 @@ def launch() -> None:
         print("  7  Setup / repair Termux dependencies")
         print("  0  Exit")
         print()
-        choice = input("  omni › ").strip().lower()
+        choice = input("  kaveth › ").strip().lower()
         if choice in ("0", "q", "exit"):
-            print("  OMNI session closed.")
+            print("  KAVETH session closed.")
             return
         if choice == "1":
             print_doctor()
