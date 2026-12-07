@@ -89,7 +89,7 @@ def main() -> None:
                      "integrations/COMMAND-ROUTER.md",
                      "integrations/hermes/omni-interop/plugin.yaml",
                      "integrations/hermes/omni-interop/__init__.py",
-                     "tests/test_hermes_plugin.py", "omni_cli.py", "pyproject.toml", "integrations/DEVTOOLS.md"):
+                     "tests/test_hermes_plugin.py", "omni_cli.py", "omni_terminal.py", "pyproject.toml", "scripts/install-termux.sh", "tests/test_termux.py", "integrations/DEVTOOLS.md"):
         if not (ROOT / required).is_file():
             fail(f"required v3 component missing: {required}")
 
