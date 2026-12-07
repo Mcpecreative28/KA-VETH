@@ -1,20 +1,116 @@
-# OMNI Intelligence X
+<div align="center">
 
-A modular, instruction-only skill library for general-purpose AI work.
+<img src="assets/omni-banner.svg" alt="OMNI Intelligence X" width="100%"/>
 
-- **1 master skill**
-- **1,000 specialist skills**
-- **30 knowledge and practice divisions**
-- No mandatory web, GitHub, Vercel, or external account integration
+[![Version](https://img.shields.io/badge/version-2.0.0-6366f1?style=for-the-badge)](CHANGELOG.md) [![Specialist Skills](https://img.shields.io/badge/specialist%20skills-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![Instruction Only](https://img.shields.io/badge/design-instruction--only-0f172a?style=for-the-badge)](MASTER/SKILL.md)
 
-## Structure
-- `MASTER/SKILL.md` — routing, orchestration, precedence, safety, and final quality control.
-- `DIVISIONS/` — 30 Markdown packs containing standalone specialist skill specifications.
-- `SKILLS-INDEX.md` — searchable catalogue and identifiers.
-- `QUALITY-STANDARD.md` — authoring and review contract.
+**A modular, evidence-aware instruction system for general-purpose AI work.**
 
-## Use
-Read the master skill first. Select only the relevant specialists from the index. Do not load all 1,000 skills for every request.
+[Quick Start](#quick-start) · [Architecture](docs/ARCHITECTURE.md) · [Playbooks](PLAYBOOKS/) · [Evaluation](EVALUATION/) · [Contributing](CONTRIBUTING.md)
 
-## Capability limits
-These instructions improve task framing, coverage, and procedural consistency. They do not grant new model parameters, training, tools, permissions, or guaranteed factual accuracy.
+</div>
+
+---
+
+## What is OMNI?
+
+OMNI Intelligence X organizes specialist instructions into a master routing layer, 30 domain operating playbooks, and a catalogue of 1,000 specialist specifications. It helps an AI system select an appropriate method, respect boundaries, and verify its work.
+
+> Skills are instructions, not model upgrades. They do not add training, parameters, tools, permissions, private data, or guaranteed accuracy.
+
+## System at a glance
+
+| Layer | Contents | Purpose |
+|---|---|---|
+| Master | 1 orchestrator | Intent analysis, routing, precedence, safety, verification |
+| Domain playbooks | 30 playbooks | Concrete workflows and quality gates |
+| Specialist library | 1,000 specifications | Narrow activation triggers and task methods |
+| Evaluation | Test protocol and rubric | Quality assessment and regression tracking |
+| Governance | Standards and contribution rules | Consistency, safety, maintainability |
+
+## Quick start
+
+1. Read [MASTER/SKILL.md](MASTER/SKILL.md).
+2. Identify the primary domain in [SKILLS-INDEX.md](SKILLS-INDEX.md).
+3. Load the matching [domain playbook](PLAYBOOKS/README.md).
+4. Select only the narrow specialist sections needed.
+5. Apply the relevant quality gate and report evidence, uncertainty, and limitations.
+
+**Do not load all 1,000 specialists for every request.** Use the smallest sufficient set.
+
+## Domain coverage
+
+<details>
+<summary><strong>30 operating domains</strong></summary>
+
+| # | Domain | Playbook |
+|---:|---|---|
+| 01 | General Intelligence | [Open](PLAYBOOKS/01-general-intelligence.md) |
+| 02 | Advanced Reasoning | [Open](PLAYBOOKS/02-advanced-reasoning.md) |
+| 03 | Critical Thinking | [Open](PLAYBOOKS/03-critical-thinking.md) |
+| 04 | Human Psychology | [Open](PLAYBOOKS/04-human-psychology.md) |
+| 05 | Mathematics | [Open](PLAYBOOKS/05-mathematics.md) |
+| 06 | Physics & Astronomy | [Open](PLAYBOOKS/06-physics-astronomy.md) |
+| 07 | Chemistry | [Open](PLAYBOOKS/07-chemistry.md) |
+| 08 | Biology & Life Science | [Open](PLAYBOOKS/08-biology-life-science.md) |
+| 09 | Medicine & Health Education | [Open](PLAYBOOKS/09-medicine-health-education.md) |
+| 10 | Computer Science | [Open](PLAYBOOKS/10-computer-science.md) |
+| 11 | Software Engineering | [Open](PLAYBOOKS/11-software-engineering.md) |
+| 12 | Systems Engineering | [Open](PLAYBOOKS/12-systems-engineering.md) |
+| 13 | Cybersecurity | [Open](PLAYBOOKS/13-cybersecurity.md) |
+| 14 | AI & Machine Learning | [Open](PLAYBOOKS/14-ai-machine-learning.md) |
+| 15 | Agent Intelligence | [Open](PLAYBOOKS/15-agent-intelligence.md) |
+| 16 | Data Intelligence | [Open](PLAYBOOKS/16-data-intelligence.md) |
+| 17 | UI/UX & Design | [Open](PLAYBOOKS/17-uiux-design.md) |
+| 18 | Creative Intelligence | [Open](PLAYBOOKS/18-creative-intelligence.md) |
+| 19 | Image & Visual Arts | [Open](PLAYBOOKS/19-image-visual-arts.md) |
+| 20 | Video & Animation | [Open](PLAYBOOKS/20-video-animation.md) |
+| 21 | Audio & Music | [Open](PLAYBOOKS/21-audio-music.md) |
+| 22 | Language Intelligence | [Open](PLAYBOOKS/22-language-intelligence.md) |
+| 23 | Writing & Literature | [Open](PLAYBOOKS/23-writing-literature.md) |
+| 24 | Education & Teaching | [Open](PLAYBOOKS/24-education-teaching.md) |
+| 25 | Research & Discovery | [Open](PLAYBOOKS/25-research-discovery.md) |
+| 26 | Business & Economics | [Open](PLAYBOOKS/26-business-economics.md) |
+| 27 | Law & Governance Education | [Open](PLAYBOOKS/27-law-governance-education.md) |
+| 28 | Engineering & Manufacturing | [Open](PLAYBOOKS/28-engineering-manufacturing.md) |
+| 29 | Social Science & Humanities | [Open](PLAYBOOKS/29-social-science-humanities.md) |
+| 30 | Meta Intelligence | [Open](PLAYBOOKS/30-meta-intelligence.md) |
+
+</details>
+
+## Repository map
+
+- MASTER/ — master routing and governance instructions
+- DIVISIONS/ — 1,000 specialist specifications in 30 packs
+- PLAYBOOKS/ — 30 domain-specific operating workflows
+- EVALUATION/ — rubrics, test cases, and regression protocol
+- docs/ — architecture and operating model
+- assets/ — repository banner and visual mark
+
+## Design principles
+
+- **Selective activation:** load only the methods relevant to the task.
+- **Evidence before confidence:** distinguish observations, sources, inference, and unknowns.
+- **Domain specificity:** use a domain playbook before generic reasoning patterns.
+- **Bounded autonomy:** tools and consequential actions require real authorization.
+- **Verifiable output:** define acceptance criteria before execution.
+- **Capability honesty:** never claim access, execution, testing, or certainty without evidence.
+- **Safety by precedence:** specialist instructions never override higher-priority rules.
+
+## Evaluation status
+
+The repository contains an evaluation framework and an initial cross-domain test set. These are test definitions, not proof that all 1,000 specialists have passed. See [Evaluation](EVALUATION/README.md).
+
+## Versioning
+
+See [CHANGELOG.md](CHANGELOG.md). Version 2.0 adds domain playbooks, clearer routing, visual identity assets, and stronger operating guidance while preserving existing specialist identifiers.
+
+---
+
+<div align="center">
+
+**Think clearly. Work within boundaries. Verify what matters.**
+
+<sub>OMNI Intelligence X · Open instruction library</sub>
+
+</div>
