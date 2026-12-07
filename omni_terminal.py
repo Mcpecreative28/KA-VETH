@@ -57,7 +57,7 @@ def doctor_report() -> list[tuple[str, bool, str]]:
     model = os.environ.get("OMNI_MODEL") or ("qwen2.5:7b" if provider in ("ollama", "local") else "")
     rows = [
         ("Platform", True, f"{platform.system()} {platform.release()} · {platform.machine()}"),
-        ("Termux", is_termux(), "Detected" if is_termux() else "Not detected (desktop mode)"),
+        ("Termux", True, "Detected" if is_termux() else "Desktop environment"),
         ("Python", python_ok, platform.python_version() + (" · supported" if python_ok else " · requires 3.10+")),
         ("Git", shutil.which("git") is not None, shutil.which("git") or "Not found"),
         ("Pip", shutil.which("pip") is not None or shutil.which("pip3") is not None, "Available" if shutil.which("pip") or shutil.which("pip3") else "Not found"),
