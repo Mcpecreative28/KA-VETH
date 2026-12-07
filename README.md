@@ -2,7 +2,7 @@
 
 <img src="assets/omni-banner.svg" alt="OMNI Intelligence X" width="100%"/>
 
-[![Version](https://img.shields.io/badge/version-4.0.0-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Skills](https://img.shields.io/badge/specialist%20skills-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![Instruction Only](https://img.shields.io/badge/design-instruction--only-0f172a?style=for-the-badge)](MASTER/SKILL.md)
+[![Version](https://img.shields.io/badge/version-4.1.0-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Skills](https://img.shields.io/badge/specialist%20skills-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![Instruction Only](https://img.shields.io/badge/design-instruction--only-0f172a?style=for-the-badge)](MASTER/SKILL.md)
 
 **A modular AI operating library with a practical developer CLI, evidence-led audits, and interoperable agent workflows.**
 
@@ -84,12 +84,13 @@ OMNI Intelligence X organizes specialist instructions into a master routing laye
 
 [Detailed diagrams](docs/ARCHITECTURE-DIAGRAM.md) · [Practical examples](examples/README.md)
 
-## v4.0 Developer CLI & DevTools
+## v4.1 Keyless local AI + v4.0 Developer CLI & DevTools
 
-OMNI now includes a Python CLI for task routing, local code-risk inspection, website structure/security-header checks, optional Playwright screenshot capture, and model-backed agent review through an OpenAI-compatible endpoint. See [CLI & DevTools](integrations/DEVTOOLS.md).
+OMNI now defaults to local Ollama inference, so agent commands need no API key when a local model is installed. Remote providers remain optional. OMNI also includes a Python CLI for task routing, local code-risk inspection, website structure/security-header checks, optional Playwright screenshot capture, and model-backed agent review through an OpenAI-compatible endpoint. See [CLI & DevTools](integrations/DEVTOOLS.md).
 
 ```bash
 python -m pip install -e .
+ollama pull qwen2.5:7b
 omni --help
 omni route "review the authentication architecture"
 omni audit --path .
