@@ -6,7 +6,7 @@
 
 **A modular AI operating library with a local-first developer terminal.**
 
-[Getting Started](#getting-started) · [Android / Termux](#android--termux-f-droid) · [CLI Guide](#cli-usage) · [AI Providers](#configure-ai-providers) · [Skills & Playbooks](#skills-and-playbooks) · [Documentation](#documentation) · [Contributing](#contributing)
+[Getting Started](#getting-started) · [Android / Termux](#android--termux) · [CLI Guide](#cli-usage) · [AI Providers](#configure-ai-providers) · [Skills & Playbooks](#skills-and-playbooks) · [Documentation](#documentation) · [Contributing](#contributing)
 
 </div>
 
