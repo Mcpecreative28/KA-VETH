@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.1.0 — 2026-12-07
+
+### Changed
+- Agent inference defaults to local Ollama at `127.0.0.1:11434`; no API key is required for local inference.
+- Remote OpenAI-compatible providers remain optional and require a key when configured.
+- Default local model: `qwen2.5:7b`, downloaded separately by the user.
+
+
 ## 4.0.0 — 2026-12-07
 
 ### Added
