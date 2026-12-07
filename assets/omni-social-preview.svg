@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">OMNI Intelligence X — Open skill architecture</title><desc id="desc">A modular intelligence skill library with 30 domain playbooks and 1,000 specialist specifications.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050914"/><stop offset=".55" stop-color="#0b1730"/><stop offset="1" stop-color="#160e2d"/></linearGradient>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#22d3ee"/><stop offset=".5" stop-color="#7285ff"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+ <radialGradient id="r"><stop stop-color="#2563eb" stop-opacity=".32"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></radialGradient>
+ <pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#93c5fd" opacity=".3"/></pattern>
+</defs>
+<rect width="1200" height="630" rx="28" fill="url(#bg)"/><rect width="1200" height="630" rx="28" fill="url(#p)"/>
+<ellipse cx="850" cy="320" rx="440" ry="360" fill="url(#r)"/>
+<g fill="none" stroke="url(#g)" opacity=".55"><circle cx="890" cy="310" r="220" stroke-width="2"/><circle cx="890" cy="310" r="180" stroke-dasharray="5 12"/><path d="M610 110 L1150 530 M1150 110 L610 530" stroke-width="1.5"/></g>
+<g stroke="url(#g)" stroke-width="3" fill="none"><path d="M760 190 L890 430 L1020 190"/><path d="M815 290 H965"/></g>
+<text x="82" y="210" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="6" fill="#7dd3fc">OPEN INSTRUCTION ARCHITECTURE</text>
+<text x="78" y="310" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="76" font-weight="800" letter-spacing="-2" fill="#f8fafc">OMNI</text>
+<text x="78" y="392" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="76" font-weight="800" letter-spacing="-2" fill="url(#g)">INTELLIGENCE X</text>
+<text x="84" y="452" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" fill="#c5d5eb">30 domain playbooks · 1,000 specialist specifications</text>
+<rect x="82" y="500" width="420" height="58" rx="29" fill="#0a1b34" stroke="url(#g)" stroke-width="2"/>
+<text x="292" y="537" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="2" fill="#eff6ff">EVIDENCE • METHOD • VERIFICATION</text>
+</svg>
