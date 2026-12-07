@@ -31,7 +31,7 @@ DOMAINS = (
     Domain(11, "software-engineering", "Software Engineering", ("software", "debug", "bug", "code", "api", "next.js", "react", "testing", "refactor")),
     Domain(12, "systems-engineering", "Systems Engineering", ("systems engineering", "distributed system", "architecture", "reliability", "scalability")),
     Domain(13, "cybersecurity", "Cybersecurity", ("security", "vulnerability", "penetration test", "threat", "authentication", "authorization", "reverse engineering", "binary analysis", "protocol analysis", "firmware analysis")),
-    Domain(14, "ai-machine-learning", "AI & Machine Learning", ("artificial intelligence", "machine learning", "llm", "model", "prompt", "embedding", "prompt crawler", "prompt corpus", "prompt evaluation")),
+    Domain(14, "ai-machine-learning", "AI & Machine Learning", ("artificial intelligence", "machine learning", "llm", "model", "prompt", "embedding", "prompt evaluation")),
     Domain(15, "agent-intelligence", "Agent Intelligence", ("agent", "tool calling", "orchestration", "multi-agent", "autonomous workflow", "antigravity", "codex", "cursor", "claude code", "hermes agent", "cognee", "superpowers", "mcp server", "slash command", "agent skills", "plugin adapter", "agent interoperability")),
     Domain(16, "data-intelligence", "Data Intelligence", ("data analysis", "dataset", "sql", "database", "analytics", "visualization")),
     Domain(17, "uiux-design", "UI/UX & Design", ("ui", "ux", "interface", "user experience", "wireframe", "accessibility")),
