@@ -10,6 +10,12 @@ class ProviderRoutingTests(unittest.TestCase):
         self.assertEqual(omni_runtime.complete("hello"),"local response")
         self.assertEqual(call.call_args.args[1:4],("local-test","http://127.0.0.1:11434/v1",None))
 
+    @patch.dict("os.environ", {"OMNI_PROVIDER":"ollama","OMNI_API_KEY":"local-token","OMNI_MODEL":"local-test"}, clear=True)
+    @patch("omni_runtime._openai_compatible", return_value="local response")
+    def test_local_compatible_endpoint_accepts_optional_key(self, call):
+        self.assertEqual(omni_runtime.complete("hello"),"local response")
+        self.assertEqual(call.call_args.args[3],"local-token")
+
     @patch.dict("os.environ", {"OMNI_PROVIDER":"anthropic","ANTHROPIC_API_KEY":"test-key","OMNI_MODEL":"test-model"}, clear=True)
     @patch("omni_runtime._anthropic", return_value="anthropic response")
     def test_anthropic_adapter(self, call):
