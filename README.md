@@ -87,6 +87,12 @@ OMNI Intelligence X organizes specialist instructions into a master routing laye
 - docs/ — architecture and operating model
 - assets/ — repository banner and visual mark
 
+## Visual identity
+
+- [Main repository banner](assets/omni-banner.svg)
+- [OMNI X mark](assets/omni-mark.svg)
+- [Social preview composition](assets/omni-social-preview.svg)
+
 ## Design principles
 
 - **Selective activation:** load only the methods relevant to the task.
