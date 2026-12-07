@@ -35,7 +35,7 @@ def render_banner(stream=sys.stdout) -> None:
     )
     for line in logo:
         print(_paint(line, ACCENT, color), file=stream)
-    print(_paint(f"  BUILD WITH INTENT  ·  v{VERSION}", BRIGHT, color), file=stream)
+    print(_paint(f"  KAVETH  ·  BUILD WITH INTENT  ·  v{VERSION}", BRIGHT, color), file=stream)
     print(_paint("  LOCAL-FIRST DEVELOPER WORKSPACE  /  TERMUX", MUTED, color), file=stream)
     print(file=stream)
 

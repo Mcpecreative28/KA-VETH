@@ -9,7 +9,7 @@
 - Updated the README, Android/Termux guide, DevTools guide, and agent entry points.
 
 
-## 4.3.1 — 2026-12-07
+## 4.3.0 — 2026-12-07
 
 ### Added
 - Branded interactive KAVETH terminal, launched with `omni` or `omni termux`.
