@@ -6,7 +6,7 @@
 
 **A modular, evidence-aware instruction system for general-purpose AI work.**
 
-[Quick Start](#quick-start) · [Adaptive Routing](docs/ADAPTIVE-ROUTING.md) · [Knowledge](docs/PERSISTENT-KNOWLEDGE.md) · [Evaluation](docs/SELF-EVALUATION.md) · [Token Efficiency](docs/CONTEXT-BUDGET.md) · [Examples](examples/)
+[Quick Start](#quick-start) · [Agent Integrations](integrations/PLATFORM-MATRIX.md) · [Command Router](integrations/COMMAND-ROUTER.md) · [Adaptive Routing](docs/ADAPTIVE-ROUTING.md) · [Knowledge](docs/PERSISTENT-KNOWLEDGE.md) · [Evaluation](docs/SELF-EVALUATION.md) · [Token Efficiency](docs/CONTEXT-BUDGET.md) · [Examples](examples/)
 
 </div>
 
@@ -91,7 +91,7 @@ OMNI Intelligence X organizes specialist instructions into a master routing laye
 - Agent/platform compatibility matrix and a host-neutral command intent catalogue.
 - Router vocabulary extended for agent platforms, MCP, reverse engineering, and prompt corpus workflows.
 
-See [Platform Matrix](integrations/PLATFORM-MATRIX.md), [Command Router](integrations/COMMAND-ROUTER.md), and [portable skills](.agents/skills/). These adapters are format-level integrations; runtime behavior must be verified on each host/version.
+See [Platform Matrix](integrations/PLATFORM-MATRIX.md), [Command Router](integrations/COMMAND-ROUTER.md), [Hermes plugin](integrations/hermes/README.md), [Cognee memory](integrations/cognee/README.md), and [portable skills](.agents/skills/). These adapters are format-level integrations; runtime behavior must be verified on each host/version.
 
 ## v3.1 reliability update
 
