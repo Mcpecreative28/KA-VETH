@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.4.0 — 2026-12-08
+
+### Changed
+- Replaced the README banner with the supplied 1536 × 576 KAVETH artwork, encoded as high-quality WebP.
+- Added a cross-platform Getting Started guide for isolated installation, first tasks, agent setup, optional model providers, browser extras, updates, and verification.
+- Tightened canonical agent instructions and portable skill guidance around scoped work, independent verification, capability claims, and bounded delegation.
+- Synchronized release metadata across the Python package and README badge.
+
+### Preserved
+- Existing 30 divisions, 30 playbooks, 1,000 specialist identifiers, CLI behavior, and the legacy `omni` compatibility command.
+
+# Changelog
+
 ## 4.3.1 — 2026-12-07
 
 ### Rebrand

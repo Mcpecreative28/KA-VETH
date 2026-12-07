@@ -1,20 +1,26 @@
 ---
 name: omni-anti-slop-ponytail
-description: Apply anti-slop engineering, Ponytail/STS boundary checks, root-cause discipline, test integrity, and evidence-based delivery.
+description: Apply anti-slop engineering, root-cause discipline, independent test-oracle integrity, and evidence-based delivery.
 ---
 
 # Anti-Slop Engineering and Ponytail Interoperability
 
-Use the repository's own engineering standards and the separately installed anti-slop-engineering toolkit when available. Ponytail / Stop-That-Shit (STS) is treated as a method name and external ecosystem reference, not a bundled runtime or guaranteed command provider.
+Use repository engineering standards and the separately installed anti-slop-engineering toolkit when available. Ponytail / Stop-That-Shit (STS) is an external method reference, not a bundled runtime or guaranteed command provider.
 
-## Gates
-1. **Scope:** reject unrequested expansion; state explicit files and behavior.
-2. **Hypothetical hardening:** do not add defenses for imagined threats without a concrete threat model.
-3. **Intent:** preserve the user's requested outcome and existing contracts.
-4. **Thrashing:** avoid repeated agents, circular reviews, and duplicate validation.
-5. **Root cause:** trace the owner of the invariant before patching downstream symptoms.
-6. **Test integrity:** never weaken, delete, skip, or rewrite an independent test just to make CI green.
-7. **Evidence:** distinguish direct observations, inference, test output, and unknowns.
-8. **SRE:** keep complexity bounded, use idempotency, bounded concurrency, and exponential backoff with jitter where retries are needed.
+## Operating gates
+1. **Scope:** define requested behavior, non-goals, affected files, and acceptance criteria. Reject unrelated expansion.
+2. **Evidence:** establish a baseline from source, tests, manifests, CI, and reproducible observations. Label unknowns.
+3. **Root cause:** trace the owner of the invariant before changing downstream consumers.
+4. **Intent:** preserve existing contracts unless a change is explicitly authorized.
+5. **Test integrity:** keep expected outcomes independent from implementation. Never weaken, delete, skip, or rewrite tests just to make CI green.
+6. **Complexity:** prefer existing platform and standard-library facilities. Add dependencies and abstractions only for demonstrated needs.
+7. **Security:** use least privilege, validate untrusted inputs at boundaries, protect secrets, and require approval for destructive or externally visible actions.
+8. **Reliability:** bound concurrency and retries; use exponential backoff with full jitter where retries are appropriate; make state-changing operations idempotent.
+9. **Review:** inspect the complete diff, documentation, compatibility, negative paths, and nearby regressions.
+10. **Honesty:** distinguish implemented, documented, tested, and unverified behavior. Do not fabricate benchmarks or test results.
 
-If the external toolkit is unavailable, apply these principles manually and report that no external Ponytail command was executed.
+## Runtime and language decisions
+Do not introduce Rust, Go, a framework, database, or service because it is fashionable. Profile the actual bottleneck, define a baseline, prototype a narrow component, and compare correctness, latency, memory, portability, and maintenance cost before recommending migration.
+
+## Completion report
+State outcome, scope, behavior changed or preserved, exact checks and results, remaining risks, and anything not verified. If the external toolkit is unavailable, apply these principles manually and do not claim its commands were run.

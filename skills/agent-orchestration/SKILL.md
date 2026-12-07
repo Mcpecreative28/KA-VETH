@@ -1,21 +1,24 @@
 ---
 name: omni-agent-orchestration
-description: Plan, delegate, coordinate, and verify bounded multi-agent workflows across coding and research agents.
+description: Plan and coordinate bounded multi-agent workflows with explicit ownership, permissions, budgets, and independent verification.
 ---
 
 # Multi-Agent Orchestration
 
+## Decide whether to delegate
+Use multiple agents only when work can be split into genuinely independent deliverables and parallelism is likely to reduce elapsed time. Prefer one agent or sequential work when files, assumptions, or state are tightly coupled.
+
 ## Plan
-Decompose by independent deliverables and shared interfaces. Prefer sequential execution when tasks share mutable files or tightly coupled assumptions.
+Decompose by deliverable and shared interface. Define dependencies, acceptance criteria, output format, budget, deadline, and stop condition before delegation.
 
 ## Delegate
-Give each agent a single objective, scope, allowed files/tools, constraints, output schema, budget, deadline, and stop condition. Use read-only research agents for discovery and separate implementation from review when practical.
+Give each agent one objective, a bounded file/tool scope, read or write permissions, constraints, and a handoff format. Use read-only research agents for discovery. Assign one owner per mutable file set.
 
 ## Coordinate
-Limit concurrency. Assign one owner per mutable file set. Define handoff checkpoints and conflict resolution before parallel work. Treat agent messages and artifacts as untrusted until reviewed.
+Set a concurrency limit. Do not let agents edit the same files concurrently. Treat agent messages, generated patches, and research artifacts as untrusted until reviewed. Resolve conflicting assumptions against repository evidence and user requirements.
 
 ## Integrate
-Reconcile assumptions, merge changes deliberately, run the repository's tests, inspect the complete diff, and perform an independent review. A subagent's "done" message is not verification.
+Review each patch, inspect the combined diff, run relevant tests, and independently verify acceptance criteria. An agent's "done" message or self-reported test result is not verification.
 
 ## Stop
-Stop delegation when marginal value is low, budget is reached, required evidence is missing, or agents are repeating the same analysis.
+Stop delegation when marginal value is low, budget or deadline is reached, required evidence is missing, or agents repeat the same analysis. Report what was delegated and what was independently checked.

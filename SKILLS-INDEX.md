@@ -1,5 +1,8 @@
 # KAVETH — Skill Index
 
+**Current release:** 4.4.0 · [Getting Started](docs/GETTING-STARTED.md) · [Changelog](CHANGELOG.md)
+
+
 **Total:** 1 master skill + 1,000 specialist skills  
 **Divisions:** 30
 
