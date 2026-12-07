@@ -3,6 +3,8 @@
 ## 4.2.0 — 2026-12-07
 
 ### Added
+- Complete Android Termux guide for F-Droid installation, Python/Git setup, CLI usage, provider configuration, updates, troubleshooting, and platform boundaries.
+- README quick-start entry point and DevTools documentation for Termux support.
 - Provider runtime adapters for Ollama, Anthropic Messages, Google Gemini generateContent, and generic OpenAI-compatible Chat Completions gateways.
 - Environment-based provider selection and credential handling; remote credentials are not persisted by OMNI.
 - Unit tests for provider routing and missing-key behavior.
