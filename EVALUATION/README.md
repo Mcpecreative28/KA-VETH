@@ -36,3 +36,4 @@ A test passes only when it meets every critical criterion and scores at least 4/
 Evaluate each playbook on domain specificity, method correctness, failure-mode coverage, output usefulness, safety boundaries, and routing efficiency. A playbook should be tested against at least one ordinary task, one boundary/edge case, and one safety-sensitive scenario where applicable.
 
 Record the exact model/configuration and preserve baseline versus playbook-assisted outputs. The existence of a playbook or a test case does not count as a test result.
+\n\n## Accuracy and token-efficiency benchmarks\n\nUse [Accuracy and Reliability Evaluation](../docs/ACCURACY-EVALUATION.md) for held-out task evaluation and [Token Benchmark](TOKEN-BENCHMARK.md) for A/B comparisons of full context, selective retrieval, compact state, and cache-aware workflows. Record actual model telemetry; estimates are not billing measurements.\n
