@@ -18,4 +18,4 @@ browser = ["playwright==1.65.3"]
 omni = "omni_cli:run"
 
 [tool.setuptools]
-py-modules = ["omni_cli"]
+py-modules = ["omni_cli", "omni_runtime"]
