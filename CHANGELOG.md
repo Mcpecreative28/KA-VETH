@@ -1,5 +1,23 @@
 # Changelog
 
+## 4.3.0 — 2026-12-07
+
+### Added
+- Branded interactive OMNI terminal, launched with `omni` or `omni termux`.
+- `omni doctor` environment diagnostics and `omni setup` for Termux dependency installation/repair.
+- Dedicated Termux installer for system dependencies, Python validation, package installation, and post-install verification.
+- Session-only provider configuration from the interactive terminal; API keys are hidden and not persisted.
+- Tests for terminal identity and credential-safe diagnostics.
+
+### Changed
+- Replaced the multi-stage Termux walkthrough with a single guided setup sequence and a dedicated Android edition.
+- Updated README onboarding and CLI entry points.
+
+### Boundaries
+- The terminal is a text-based workspace, not a graphical IDE or autonomous code execution environment.
+- Android browser automation, on-device Ollama, APK packaging, and Studio remain unsupported or unimplemented by this CLI.
+
+
 ## 4.2.0 — 2026-12-07
 
 ### Added
