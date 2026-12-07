@@ -89,7 +89,7 @@ def main() -> None:
                      "integrations/COMMAND-ROUTER.md",
                      "integrations/hermes/omni-interop/plugin.yaml",
                      "integrations/hermes/omni-interop/__init__.py",
-                     "tests/test_hermes_plugin.py"):
+                     "tests/test_hermes_plugin.py", "omni_cli.py", "pyproject.toml", "integrations/DEVTOOLS.md"):
         if not (ROOT / required).is_file():
             fail(f"required v3 component missing: {required}")
 
@@ -109,7 +109,7 @@ def main() -> None:
                 fail(f"invalid skill frontmatter: {path.relative_to(ROOT)}")
 
     print("PASS: v3 routing, knowledge, evaluation, and context components exist")
-    print("PASS: cross-agent adapters and portable/native skills exist")
+    print("PASS: cross-agent adapters and portable/native skills exist")\n    print("PASS: CLI package and DevTools documentation exist")
 
 if __name__ == "__main__":
     main()
