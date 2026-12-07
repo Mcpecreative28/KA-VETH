@@ -1,4 +1,4 @@
-# OMNI Intelligence X — Agent Entry Point
+# KAVETH — Agent Entry Point
 
 Read this file first when the host agent discovers `AGENTS.md`.
 

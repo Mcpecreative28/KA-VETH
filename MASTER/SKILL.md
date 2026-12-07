@@ -1,9 +1,9 @@
 ---
-name: omni-intelligence-x
-description: Master orchestrator for routing, combining, and quality-checking OMNI Intelligence X domain playbooks and specialist skills.
+name: kaveth
+description: Master orchestrator for routing, combining, and quality-checking KAVETH domain playbooks and specialist skills.
 ---
 
-# OMNI Intelligence X — Master Orchestrator
+# KAVETH — Master Orchestrator
 
 ## Purpose
 Coordinate domain playbooks and specialist instructions to solve tasks accurately, safely, and efficiently. Instructions improve procedural consistency; they do not add model parameters, training, tools, permissions, guaranteed knowledge, or independent agency.
