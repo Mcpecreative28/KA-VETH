@@ -21,12 +21,14 @@ python -m pip install -e ".[browser]"
 python -m playwright install chromium
 ```
 
-Model-backed review is local-first and requires no API key by default. Install Ollama and download a local model; OMNI connects to its loopback OpenAI-compatible endpoint.
+Model-backed review is local-first and requires no API key by default. OMNI also includes native adapters for Anthropic Messages and Google Gemini, plus a generic OpenAI-compatible adapter for providers such as OpenAI, OpenRouter, Groq, Together, DeepSeek, Mistral and compatible gateways.
 
 - Install Ollama, then run `ollama pull qwen2.5:7b`.
 - `OMNI_MODEL` (optional; defaults to `qwen2.5:7b`).
 - `OMNI_BASE_URL` (optional; defaults to `http://127.0.0.1:11434/v1`).
-- `OMNI_API_KEY` is only needed if you deliberately configure a remote compatible provider.
+- `OMNI_PROVIDER=ollama|openai-compatible|anthropic|gemini` selects the adapter (default `ollama`).
+- `OMNI_API_KEY` / provider-specific variables are only needed for remote providers. For example `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, or `GOOGLE_API_KEY`.
+- OpenAI-compatible services use `OMNI_API_KEY`, `OMNI_MODEL`, and `OMNI_BASE_URL`.
 
 Local inference runs on the user machine. Model downloads need internet and disk space. Choose a vision-capable local model for screenshot review. Remote endpoints receive the submitted prompts and context; review their retention terms.
 
@@ -54,3 +56,15 @@ omni agent run security "Review authentication boundaries"
 ```
 
 Local inference has no per-request API charge, but uses local hardware, RAM/VRAM, electricity, and storage. Model weights are downloaded separately.
+
+
+## Provider configuration
+
+| Provider mode | Environment | Protocol |
+|---|---|---|
+| Local Ollama | `OMNI_PROVIDER=ollama` | Local OpenAI-compatible endpoint; no key |
+| OpenAI / compatible gateways | `OMNI_PROVIDER=openai-compatible`, `OMNI_API_KEY`, `OMNI_MODEL`, optional `OMNI_BASE_URL` | Chat Completions |
+| Anthropic | `OMNI_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`, `OMNI_MODEL` | Messages API |
+| Google Gemini | `OMNI_PROVIDER=gemini`, `GEMINI_API_KEY` or `GOOGLE_API_KEY`, `OMNI_MODEL` | generateContent |
+
+OpenAI-compatible gateways cover many services, but not every provider's proprietary API. Provider credentials are read from environment variables; OMNI does not save them. Model names and supported capabilities depend on the provider. The default local text model may not support image input; use a local vision model for screenshot analysis.
