@@ -2,9 +2,9 @@
 
 <img src="assets/omni-banner.svg" alt="OMNI Intelligence X" width="100%"/>
 
-[![Version](https://img.shields.io/badge/version-4.2.0-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Specifications](https://img.shields.io/badge/specialist%20specifications-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=for-the-badge)](LICENSE)
+[![Version](https://img.shields.io/badge/version-4.3.0-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Specifications](https://img.shields.io/badge/specialist%20specifications-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=for-the-badge)](LICENSE)
 
-**A modular AI operating library and local-first developer toolkit.**
+**A modular AI operating library with a local-first developer terminal.**
 
 [Getting Started](#getting-started) · [Android / Termux](#android--termux-f-droid) · [CLI Guide](#cli-usage) · [AI Providers](#configure-ai-providers) · [Skills & Playbooks](#skills-and-playbooks) · [Documentation](#documentation) · [Contributing](#contributing)
 
@@ -27,7 +27,7 @@ It helps an AI agent choose a suitable method, work within explicit boundaries, 
 | Master operating instructions | Task interpretation, routing, precedence, safety, and verification |
 | 30 domain playbooks | Repeatable workflows, failure modes, and quality gates |
 | 1,000 specialist specifications | Narrow task methods grouped into 30 domain packs |
-| Python CLI | Task routing, source-pattern checks, website checks, agent prompts |
+| Interactive terminal + Python CLI | Guided workspace, diagnostics, task routing, source-pattern checks, website checks, agent prompts |
 | Local-first model runtime | Ollama by default; remote providers are optional |
 | Provider adapters | Ollama, Anthropic Messages, Google Gemini, and OpenAI-compatible Chat Completions |
 | Agent integrations | Shared instructions and adapters for selected coding-agent environments |
@@ -105,29 +105,29 @@ omni agent run review "Review the architecture and list the highest-risk issues"
 
 The model is downloaded separately and uses your computer's resources. The default <code>qwen2.5:7b</code> model is text-focused; screenshot/image review requires a vision-capable model supported by your Ollama installation.
 
-## Android / Termux (F-Droid)
+## Android / Termux
 
-OMNI's Python CLI can run on Android inside Termux. Install Termux from [F-Droid](https://f-droid.org/packages/com.termux/), finish its first-launch bootstrap, update package mirrors if needed, and then follow the complete **[Android & Termux installation guide](docs/TERMUX.md)**. It covers setup from a clean install, package installation, Git clone, Python installation, CLI commands, provider configuration, updates, troubleshooting, and security boundaries.
-
-Quick start after installing and opening Termux:
+OMNI has a dedicated Termux installer and an interactive terminal designed for Android. After installing Termux and waiting for its first-launch setup, run this **single setup sequence** from the empty shell:
 
 ~~~bash
-pkg update
-pkg upgrade
-pkg install git python python-pip termux-tools
-cd ~
-git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git
-cd OMNI-Intelligence-X
-python -m pip install -e .
-omni --version
-omni --help
+pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git && cd OMNI-Intelligence-X && bash scripts/install-termux.sh
 ~~~
 
-Termux support covers the Python CLI and its compatible workflows. It does not imply that desktop Playwright/Chromium, the proposed Studio workspace, or Android APK packaging are available on Android. Local model inference requires a separately running compatible endpoint; a remote provider generally requires your own API key. See the [Termux guide](docs/TERMUX.md) for the exact setup and limitations.
+The installer updates Termux packages, installs the required system dependencies, checks Python 3.10+, installs OMNI, and verifies the command. No root access, API key, or extra Python runtime package is required for the base CLI.
+
+Start the OMNI workspace:
+
+~~~bash
+omni
+~~~
+
+The terminal includes system diagnostics, task routing, project audits, agent prompts, workflow shortcuts, and session-only provider setup. Run `omni doctor` for environment checks, `omni --help` for command reference, or see the **[Termux guide](docs/TERMUX.md)** for first install, updates, troubleshooting, and Android-specific boundaries.
+
+Termux support covers the Python CLI and its compatible workflows. It does not imply that desktop Playwright/Chromium, on-device Ollama, Android APK packaging, or the proposed Studio workspace are installed or supported automatically. Agent inference needs a reachable local model endpoint or the user's own remote provider credentials. The terminal never saves API keys to disk.
 
 ## CLI usage
 
-Run <code>omni --help</code> for the command list. Examples below assume the repository is your current working directory.
+Run <code>omni</code> to open the interactive workspace, or <code>omni --help</code> for direct commands. <code>omni doctor</code> checks the environment; <code>omni setup</code> installs or repairs Termux dependencies from a repository checkout.
 
 ### Task routing
 
@@ -367,7 +367,7 @@ An instruction or adapter file being present does not mean the external applicat
 
 OMNI is a developer toolkit and instruction library—not yet a complete visual IDE or autonomous software factory.
 
-- The CLI does not provide a graphical project editor, integrated terminal UI, or live application preview workspace.
+- The interactive terminal is a text-based command menu, not a graphical project editor or live application preview workspace.
 - Agent workflows currently generate model responses; they do not independently apply code changes or orchestrate a multi-agent team.
 - Static code checks are heuristics, not full SAST, dependency vulnerability scanning, penetration testing, or security certification.
 - Website checks inspect the initial HTTP response and HTML; they do not crawl every route, sign in, test authorization, or exercise all client-side interactions.
