@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.0.0 — 2026-12-07
+
+### Added
+- Transparent heuristic domain router and adaptive routing protocol.
+- Persistent knowledge protocol and project-state template with evidence labels and privacy boundaries.
+- Self-evaluation protocol with explicit release decisions and independent-oracle guidance.
+- Context budget policy, router test cases, and evaluation report example.
+
+### Changed
+- Master orchestrator now defines routing, knowledge continuity, and evaluation as explicit operating layers.
+- README navigation and release metadata updated to 3.0.0.
+
+### Limitations
+- Routing is keyword-based and advisory, not semantic AI or calibrated confidence.
+- No benchmark has established a universal 99% accuracy rate; tests must be run on representative tasks and runtimes.
+- Token reductions require provider telemetry and quality comparison; static instructions alone do not guarantee savings.
+
+
 ## 2.0.0 — 2026-12-07
 
 ### Added
