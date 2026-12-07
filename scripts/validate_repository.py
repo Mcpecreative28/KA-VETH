@@ -84,7 +84,9 @@ def main() -> None:
     for required in ("docs/ADAPTIVE-ROUTING.md", "docs/PERSISTENT-KNOWLEDGE.md",
                      "docs/SELF-EVALUATION.md", "docs/CONTEXT-BUDGET.md",
                      "templates/PROJECT-STATE.template.md", "scripts/route_task.py",
-                     "tests/test_router.py"):
+                     "tests/test_router.py", "AGENTS.md", "CLAUDE.md", "GEMINI.md",
+                     ".cursor/rules/omni.mdc", "integrations/PLATFORM-MATRIX.md",
+                     "integrations/COMMAND-ROUTER.md"):
         if not (ROOT / required).is_file():
             fail(f"required v3 component missing: {required}")
 
@@ -92,7 +94,19 @@ def main() -> None:
     print("PASS: 1,000 unique specialist IDs, each with all required fields")
     print("PASS: index exactly matches specialist IDs")
     print("PASS: all playbooks satisfy the required section contract")
+    for skill in ("agent-interop", "command-router", "reverse-engineering",
+                  "prompt-crawler", "cognee-memory", "agent-orchestration",
+                  "superpowers-interop", "anti-slop-ponytail"):
+        for root in (".agents/skills", ".claude/skills"):
+            path = ROOT / root / skill / "SKILL.md"
+            if not path.is_file():
+                fail(f"missing {root} adapter skill: {skill}")
+            body = path.read_text(encoding="utf-8")
+            if not body.startswith("---\\n") or "name:" not in body.split("---", 2)[1]:
+                fail(f"invalid skill frontmatter: {path.relative_to(ROOT)}")
+
     print("PASS: v3 routing, knowledge, evaluation, and context components exist")
+    print("PASS: cross-agent adapters and portable/native skills exist")
 
 if __name__ == "__main__":
     main()
