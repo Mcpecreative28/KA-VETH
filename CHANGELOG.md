@@ -2,6 +2,15 @@
 
 ## 4.3.1 — 2026-12-07
 
+### Rebrand
+- Introduced KAVETH as the project identity, with a new wordmark, terminal banner, icon, social preview, and architecture artwork.
+- Renamed the Python distribution and primary executable to `kaveth`.
+- Kept `omni` as a compatibility command and retained `OMNI_*` environment variable names so existing configurations are not silently broken.
+- Updated the README, Android/Termux guide, DevTools guide, and agent entry points.
+
+
+## 4.3.1 — 2026-12-07
+
 ### Added
 - Branded interactive KAVETH terminal, launched with `omni` or `omni termux`.
 - `omni doctor` environment diagnostics and `omni setup` for Termux dependency installation/repair.

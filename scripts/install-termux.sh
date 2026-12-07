@@ -49,4 +49,4 @@ fi
 
 printf '\nInstallation complete. Start the KAVETH terminal with:\n\n'
 printf '  kaveth\n\n'
-printf 'For diagnostics, run: omni doctor\n'
+printf 'For diagnostics, run: kaveth doctor\n'
