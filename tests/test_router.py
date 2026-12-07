@@ -1,0 +1,37 @@
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ROUTER = ROOT / "scripts" / "route_task.py"
+
+class RouterTests(unittest.TestCase):
+    def run_router(self, *args):
+        result = subprocess.run(
+            [sys.executable, str(ROUTER), *args, "--json"],
+            check=True, capture_output=True, text=True,
+        )
+        return json.loads(result.stdout)
+
+    def test_explicit_domain_override(self):
+        result = self.run_router("debug a React API bug", "--domain", "cybersecurity")
+        self.assertEqual(result["selected"]["domain"], "cybersecurity")
+        self.assertEqual(result["basis"], "explicit human override")
+
+    def test_software_engineering_keyword_route(self):
+        result = self.run_router("debug a React API bug")
+        self.assertEqual(result["selected"]["domain"], "software-engineering")
+
+    def test_no_match_uses_general_fallback(self):
+        result = self.run_router("xyzzy quux blorf")
+        self.assertEqual(result["selected"]["domain"], "general-intelligence")
+        self.assertEqual(result["basis"], "no matching terms; general fallback")
+
+    def test_output_discloses_heuristic_limit(self):
+        result = self.run_router("research a new machine learning model")
+        self.assertIn("not semantic understanding", result["limitations"])
+
+if __name__ == "__main__":
+    unittest.main()
