@@ -2,11 +2,11 @@
 
 <img src="assets/omni-banner.svg" alt="OMNI Intelligence X" width="100%"/>
 
-[![Version](https://img.shields.io/badge/version-3.2.0-6366f1?style=for-the-badge)](CHANGELOG.md) [![Specialist Skills](https://img.shields.io/badge/specialist%20skills-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![Instruction Only](https://img.shields.io/badge/design-instruction--only-0f172a?style=for-the-badge)](MASTER/SKILL.md)
+[![Version](https://img.shields.io/badge/version-4.0.0-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Skills](https://img.shields.io/badge/specialist%20skills-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![Instruction Only](https://img.shields.io/badge/design-instruction--only-0f172a?style=for-the-badge)](MASTER/SKILL.md)
 
-**A modular, evidence-aware instruction system for general-purpose AI work.**
+**A modular AI operating library with a practical developer CLI, evidence-led audits, and interoperable agent workflows.**
 
-[Quick Start](#quick-start) · [Agent Integrations](integrations/PLATFORM-MATRIX.md) · [Command Router](integrations/COMMAND-ROUTER.md) · [Adaptive Routing](docs/ADAPTIVE-ROUTING.md) · [Knowledge](docs/PERSISTENT-KNOWLEDGE.md) · [Evaluation](docs/SELF-EVALUATION.md) · [Token Efficiency](docs/CONTEXT-BUDGET.md) · [Examples](examples/)
+[Quick Start](#quick-start) · [CLI & DevTools](integrations/DEVTOOLS.md) · [Agent Integrations](integrations/PLATFORM-MATRIX.md) · [Command Router](integrations/COMMAND-ROUTER.md) · [Adaptive Routing](docs/ADAPTIVE-ROUTING.md) · [Knowledge](docs/PERSISTENT-KNOWLEDGE.md) · [Evaluation](docs/SELF-EVALUATION.md) · [Token Efficiency](docs/CONTEXT-BUDGET.md) · [Examples](examples/)
 
 </div>
 
@@ -84,6 +84,21 @@ OMNI Intelligence X organizes specialist instructions into a master routing laye
 
 [Detailed diagrams](docs/ARCHITECTURE-DIAGRAM.md) · [Practical examples](examples/README.md)
 
+## v4.0 Developer CLI & DevTools
+
+OMNI now includes a Python CLI for task routing, local code-risk inspection, website structure/security-header checks, optional Playwright screenshot capture, and model-backed agent review through an OpenAI-compatible endpoint. See [CLI & DevTools](integrations/DEVTOOLS.md).
+
+```bash
+python -m pip install -e .
+omni --help
+omni route "review the authentication architecture"
+omni audit --path .
+omni audit --url https://example.com --visual --ai
+omni agent ask "Review this API design for failure modes"
+```
+
+Static checks are heuristics, not a complete SAST, penetration test, or certification.
+
 ## v3.2 agent interoperability
 
 - Shared `AGENTS.md`, Antigravity/Gemini, Claude Code, and Cursor project adapters.
@@ -122,7 +137,9 @@ OMNI uses progressive disclosure: load the master, one relevant playbook, and on
 - integrations/ — host compatibility and command routing
 - .agents/skills/ — portable agent skills
 - .claude/skills/ — Claude Code native skill adapters
-- assets/ — repository banner and visual mark
+- omni_cli.py / pyproject.toml — CLI and package entry point
+- integrations/ — host compatibility, command routing, and DevTools
+- assets/ — editorial engineering banner and architecture map
 
 ## Visual identity
 
@@ -146,7 +163,7 @@ The repository contains an evaluation framework and an initial cross-domain test
 
 ## Versioning
 
-See [CHANGELOG.md](CHANGELOG.md). Version 3.2 adds cross-agent adapters and authorized reverse-engineering/prompt-crawling skills. Version 3.0 added adaptive candidate routing, persistent project-state conventions, a self-evaluation protocol, context budgeting, and routing tests. The router is heuristic and the benchmark definitions are not evidence of universal accuracy.
+See [CHANGELOG.md](CHANGELOG.md). Version 4.0 adds a CLI, website/code audit primitives, optional browser capture, and provider-configurable agent review. Version 3.2 adds cross-agent adapters and authorized reverse-engineering/prompt-crawling skills. Version 3.0 added adaptive candidate routing, persistent project-state conventions, a self-evaluation protocol, context budgeting, and routing tests. The router is heuristic and the benchmark definitions are not evidence of universal accuracy.
 
 ---
 
