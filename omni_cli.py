@@ -90,10 +90,11 @@ def main():
 def run():
     x=main()
     if x.cmd=="route":
-        sys.path.insert(0,str(Path(__file__).resolve().parent))
-        from scripts.route_task import DOMAINS,score_domain
-        ranked=sorted(((score_domain(x.task,d),d) for d in DOMAINS),key=lambda z:(-z[0],z[1].number)); score,d=ranked[0]
-        print(json.dumps({"domain":d.title,"playbook":f"PLAYBOOKS/{d.number:02d}-{d.slug}.md","basis":"keyword heuristic","ambiguous":score>0 and score-ranked[1][0]<2},indent=2)); return 0
+        domains=[("software-engineering","Software Engineering",11,("code","debug","bug","api","react","next.js","testing")),("cybersecurity","Cybersecurity",13,("security","vulnerability","auth","penetration test")),("uiux-design","UI/UX & Design",17,("design","visual","layout","interface","accessibility")),("agent-intelligence","Agent Intelligence",15,("agent","orchestration","mcp","codex","claude","cursor","hermes")),("research-discovery","Research & Discovery",25,("research","audit","investigation","prompt crawler")),("systems-engineering","Systems Engineering",12,("architecture","system","reliability","scalability"))]
+        ranked=sorted(((sum(1 for term in terms if term in x.task.lower()),slug,title,num) for slug,title,num,terms in domains),key=lambda z:(-z[0],z[3]))
+        score,slug,title,num=ranked[0]
+        if score==0: slug,title,num="general-intelligence","General Intelligence",1
+        print(json.dumps({"domain":title,"playbook":f"PLAYBOOKS/{num:02d}-{slug}.md","basis":"CLI keyword heuristic","ambiguous":score>0 and len(ranked)>1 and score==ranked[1][0]},indent=2)); return 0
     if x.cmd=="agent":
         prompt=x.prompt+("\n\nContext:\n"+Path(x.file).read_text()[:40000] if x.file else "")
         try: print(ask_agent(prompt)); return 0
