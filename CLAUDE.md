@@ -1,4 +1,4 @@
 @AGENTS.md
 
-## Claude Code notes
-Use native project skills in `.claude/skills/<name>/SKILL.md` for reusable workflows. Keep project invariants in this file or `AGENTS.md`; keep long procedures out of always-loaded instructions.
+## Claude Code
+Use native project skills in `.claude/skills/<name>/SKILL.md` for focused procedures. Keep project invariants in `AGENTS.md`; do not duplicate the specialist catalogue into always-loaded instructions. Verify tool permissions before writes or external actions.
