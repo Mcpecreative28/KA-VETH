@@ -54,7 +54,9 @@ def doctor_report() -> list[tuple[str, bool, str]]:
         "gemini": ("GOOGLE_API_KEY", "GEMINI_API_KEY", "OMNI_API_KEY"),
     }
     has_key = any(os.environ.get(name) for name in key_names.get(provider, ()))
-    model = os.environ.get("OMNI_MODEL") or ("qwen2.5:7b" if provider in ("ollama", "local") else "")
+    model_override = os.environ.get("OMNI_MODEL")
+    model = model_override or ("qwen2.5:7b" if provider in ("ollama", "local") else "")
+    model_detail = f"Selected: {model}" if model_override else (f"Runtime default: {model} · availability not checked" if model else "Not configured")
     rows = [
         ("Platform", True, f"{platform.system()} {platform.release()} · {platform.machine()}"),
         ("Termux", True, "Detected" if is_termux() else "Desktop environment"),
@@ -63,7 +65,7 @@ def doctor_report() -> list[tuple[str, bool, str]]:
         ("Pip", shutil.which("pip") is not None or shutil.which("pip3") is not None, "Available" if shutil.which("pip") or shutil.which("pip3") else "Not found"),
         ("Project", Path.cwd().joinpath("pyproject.toml").is_file(), str(Path.cwd())),
         ("AI provider", True, provider),
-        ("Model", bool(model), model or "Not configured"),
+        ("Model setting", bool(model), model_detail),
         ("Provider key", provider in ("ollama", "local") or has_key, "Not required for local" if provider in ("ollama", "local") else ("Configured · hidden" if has_key else "Not configured")),
     ]
     return rows
@@ -90,7 +92,7 @@ def _configure_provider() -> None:
     import getpass
 
     print("\nAI provider · credentials stay in this process only.")
-    print("1  Local / Ollama (no API key)")
+    print("1  Local / Ollama-compatible endpoint (no API key)")
     print("2  OpenAI-compatible endpoint")
     print("3  Anthropic")
     print("4  Google Gemini")
@@ -108,17 +110,29 @@ def _configure_provider() -> None:
         os.environ["OMNI_PROVIDER"] = "openai-compatible"
         os.environ["OMNI_BASE_URL"] = input("Base URL: ").strip()
         os.environ["OMNI_MODEL"] = input("Model ID: ").strip()
-        key = getpass.getpass("API key (blank if local endpoint has no auth): ")
-        if key:
-            os.environ["OMNI_API_KEY"] = key
+        key = getpass.getpass("API key: ")
+        if not key:
+            print("This provider mode requires a key. Choose Local / Ollama for a keyless compatible endpoint.")
+            return
+        os.environ["OMNI_API_KEY"] = key
     elif choice == "3":
         os.environ["OMNI_PROVIDER"] = "anthropic"
-        os.environ["OMNI_MODEL"] = input("Anthropic model ID: ").strip()
-        os.environ["ANTHROPIC_API_KEY"] = getpass.getpass("Anthropic API key: ")
+        model = input("Anthropic model ID: ").strip()
+        key = getpass.getpass("Anthropic API key: ")
+        if not model or not key:
+            print("Anthropic model ID and API key are required.")
+            return
+        os.environ["OMNI_MODEL"] = model
+        os.environ["ANTHROPIC_API_KEY"] = key
     elif choice == "4":
         os.environ["OMNI_PROVIDER"] = "gemini"
-        os.environ["OMNI_MODEL"] = input("Gemini model ID: ").strip()
-        os.environ["GOOGLE_API_KEY"] = getpass.getpass("Google API key: ")
+        model = input("Gemini model ID: ").strip()
+        key = getpass.getpass("Google API key: ")
+        if not model or not key:
+            print("Gemini model ID and Google API key are required.")
+            return
+        os.environ["OMNI_MODEL"] = model
+        os.environ["GOOGLE_API_KEY"] = key
     else:
         print("No provider changed.")
         return
@@ -160,12 +174,26 @@ def launch() -> None:
         elif choice == "4":
             prompt = input("\n  What should the agent do? ").strip()
             if prompt:
-                _run_command(["agent", "ask", prompt])
+                args = ["agent", "ask", prompt]
+                context = input("  Context file path (optional): ").strip()
+                if context:
+                    if Path(context).is_file():
+                        args.extend(["--file", context])
+                    else:
+                        print("  File not found; continuing without extra context.")
+                _run_command(args)
         elif choice == "5":
             workflow = input("\n  Workflow (plan/research/build/debug/review/security/design/test/verify): ").strip().lower()
             task = input("  Task: ").strip()
             if workflow and task:
-                _run_command(["agent", "run", workflow, task])
+                args = ["agent", "run", workflow, task]
+                context = input("  Context file path (optional): ").strip()
+                if context:
+                    if Path(context).is_file():
+                        args.extend(["--file", context])
+                    else:
+                        print("  File not found; continuing without extra context.")
+                _run_command(args)
         elif choice == "6":
             _configure_provider()
         elif choice == "7":
