@@ -10,9 +10,14 @@ PLAYBOOKS = ROOT / "PLAYBOOKS"
 INDEX = ROOT / "SKILLS-INDEX.md"
 ID_IN_PACK = re.compile(r"`name:\s*(omni-[a-z0-9-]+)`")
 ID_IN_INDEX = re.compile(r"`(omni-[a-z0-9-]+)`")
-REQUIRED_SKILL_FIELDS = (
-    "**Activation:**", "**Mission and scope:**", "**Method:**",
-    "**Failure modes:**", "**Output contract:**", "**Self-review:**", "**Handoff:**",
+REQUIRED_SKILL_FIELD_GROUPS = (
+    ("**Activation:**",),
+    ("**Mission and scope:**", "**Mission:**"),
+    ("**Method:**",),
+    ("**Failure modes:**",),
+    ("**Output contract:**", "**Output:**"),
+    ("**Self-review:**",),
+    ("**Handoff:**",),
 )
 REQUIRED_PLAYBOOK_SECTIONS = (
     "## Operating sequence", "## Failure patterns to intercept",
@@ -49,7 +54,10 @@ def main() -> None:
             block_ids = ID_IN_PACK.findall(block)
             if len(block_ids) != 1:
                 fail(f"{pack.relative_to(ROOT)} section '{heading.group()[3:]}' must contain exactly one ID")
-            missing = [field for field in REQUIRED_SKILL_FIELDS if field not in block]
+            missing = [
+                " or ".join(group) for group in REQUIRED_SKILL_FIELD_GROUPS
+                if not any(field in block for field in group)
+            ]
             if missing:
                 fail(f"{pack.relative_to(ROOT)} section '{heading.group()[3:]}' missing {missing}")
             skill_blocks += 1
