@@ -1,6 +1,6 @@
 ---
 name: omni-superpowers-interop
-description: Combine OMNI with the external Superpowers agentic development skills without duplicating workflows or assuming installation.
+description: Combine KAVETH with the external Superpowers agentic development skills without duplicating workflows or assuming installation.
 ---
 
 # Superpowers Interoperability
@@ -11,6 +11,6 @@ Before combining workflows:
 - Inspect which Superpowers skills and hooks are actually installed.
 - Reuse one authoritative brainstorming/specification and planning flow.
 - Reuse one authoritative TDD/debugging/review flow; avoid duplicate loops.
-- Keep OMNI responsible for cross-domain routing, evidence, security boundaries, memory policy, and final verification.
+- Keep KAVETH responsible for cross-domain routing, evidence, security boundaries, memory policy, and final verification.
 - Record upstream version and license when vendoring is explicitly authorized.
 - Never infer successful installation from a README or marketplace listing.
