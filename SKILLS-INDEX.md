@@ -7,6 +7,15 @@
 - [Master Skill](MASTER/SKILL.md)
 - [Quality Standard](QUALITY-STANDARD.md)
 
+## v2 Domain Operating Playbooks
+
+Load the primary domain playbook before selecting narrow specialists. These playbooks add domain-specific workflows and quality gates; they do not replace the specialist catalogue.
+
+- [Playbook directory](PLAYBOOKS/README.md)
+- [Architecture and routing model](docs/ARCHITECTURE.md)
+- [Reliability and evidence protocol](docs/RELIABILITY-AND-EVIDENCE.md)
+- [Tool and autonomy boundaries](docs/TOOL-AND-AUTONOMY-BOUNDARIES.md)
+
 ## Divisions
 | ID | Division | Pack |
 |---|---|---|
