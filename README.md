@@ -2,7 +2,7 @@
 
 <img src="assets/omni-banner.svg" alt="OMNI Intelligence X" width="100%"/>
 
-[![Version](https://img.shields.io/badge/version-3.1.0-6366f1?style=for-the-badge)](CHANGELOG.md) [![Specialist Skills](https://img.shields.io/badge/specialist%20skills-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![Instruction Only](https://img.shields.io/badge/design-instruction--only-0f172a?style=for-the-badge)](MASTER/SKILL.md)
+[![Version](https://img.shields.io/badge/version-3.2.0-6366f1?style=for-the-badge)](CHANGELOG.md) [![Specialist Skills](https://img.shields.io/badge/specialist%20skills-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![Instruction Only](https://img.shields.io/badge/design-instruction--only-0f172a?style=for-the-badge)](MASTER/SKILL.md)
 
 **A modular, evidence-aware instruction system for general-purpose AI work.**
 
@@ -84,6 +84,15 @@ OMNI Intelligence X organizes specialist instructions into a master routing laye
 
 [Detailed diagrams](docs/ARCHITECTURE-DIAGRAM.md) · [Practical examples](examples/README.md)
 
+## v3.2 agent interoperability
+
+- Shared `AGENTS.md`, Antigravity/Gemini, Claude Code, and Cursor project adapters.
+- Portable skills for routing, orchestration, Cognee memory, Superpowers interoperability, authorized reverse engineering, and prompt crawling.
+- Agent/platform compatibility matrix and a host-neutral command intent catalogue.
+- Router vocabulary extended for agent platforms, MCP, reverse engineering, and prompt corpus workflows.
+
+See [Platform Matrix](integrations/PLATFORM-MATRIX.md), [Command Router](integrations/COMMAND-ROUTER.md), and [portable skills](.agents/skills/). These adapters are format-level integrations; runtime behavior must be verified on each host/version.
+
 ## v3.1 reliability update
 
 - Router now matches complete words and phrases instead of unsafe substrings.
@@ -110,6 +119,9 @@ OMNI uses progressive disclosure: load the master, one relevant playbook, and on
 - EVALUATION/ — rubrics, test cases, regression and token benchmarks
 - examples/ — canonical examples for common task families
 - docs/ — architecture and operating model
+- integrations/ — host compatibility and command routing
+- .agents/skills/ — portable agent skills
+- .claude/skills/ — Claude Code native skill adapters
 - assets/ — repository banner and visual mark
 
 ## Visual identity
@@ -134,7 +146,7 @@ The repository contains an evaluation framework and an initial cross-domain test
 
 ## Versioning
 
-See [CHANGELOG.md](CHANGELOG.md). Version 3.0 adds adaptive candidate routing, persistent project-state conventions, a self-evaluation protocol, context budgeting, and routing tests. The router is heuristic and the benchmark definitions are not evidence of universal accuracy.
+See [CHANGELOG.md](CHANGELOG.md). Version 3.2 adds cross-agent adapters and authorized reverse-engineering/prompt-crawling skills. Version 3.0 added adaptive candidate routing, persistent project-state conventions, a self-evaluation protocol, context budgeting, and routing tests. The router is heuristic and the benchmark definitions are not evidence of universal accuracy.
 
 ---
 
