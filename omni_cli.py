@@ -64,13 +64,23 @@ def web_audit(url):
     return {"kind":"web-audit","target":final,"http_status":status,"title":" ".join(doc.title_text),"counts":{"links":len(doc.links),"images":len(doc.images)},"findings":out,"status":"BLOCK" if any(x["severity"]=="HIGH" for x in out) else "REVIEW" if out else "NO_STATIC_FINDINGS","limitations":["Initial HTML and response headers only; no route crawling, login, JS interaction, or layout measurement."]}
 
 def ask_agent(prompt,image=None):
-    key=os.getenv("OMNI_API_KEY") or os.getenv("OPENAI_API_KEY"); model=os.getenv("OMNI_MODEL"); base=os.getenv("OMNI_BASE_URL","https://api.openai.com/v1").rstrip("/")
-    if not key or not model: raise RuntimeError("Set OMNI_API_KEY and OMNI_MODEL; OMNI_BASE_URL is optional.")
+    # Local-first: Ollama loopback API is keyless.
+    base=os.getenv("OMNI_BASE_URL","http://127.0.0.1:11434/v1").rstrip("/")
+    model=os.getenv("OMNI_MODEL","qwen2.5:7b")
+    key=os.getenv("OMNI_API_KEY") or os.getenv("OPENAI_API_KEY")
+    remote=not (base.startswith("http://127.0.0.1") or base.startswith("http://localhost"))
+    if remote and not key: raise RuntimeError("Remote model endpoints require OMNI_API_KEY. Use local Ollama for keyless mode.")
     content=[{"type":"text","text":prompt}]
     if image: content.append({"type":"image_url","image_url":{"url":"data:image/png;base64,"+base64.b64encode(Path(image).read_bytes()).decode()}})
     payload=json.dumps({"model":model,"messages":[{"role":"system","content":"You are OMNI, an evidence-led software and product audit agent. Separate observation from inference; never invent test results."},{"role":"user","content":content}]}).encode()
-    req=urllib.request.Request(base+"/chat/completions",data=payload,headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
-    with urllib.request.urlopen(req,timeout=90) as r: return json.loads(r.read())["choices"][0]["message"]["content"]
+    headers={"Content-Type":"application/json"}
+    if key: headers["Authorization"]="Bearer "+key
+    req=urllib.request.Request(base+"/chat/completions",data=payload,headers=headers)
+    try:
+        with urllib.request.urlopen(req,timeout=180) as r: return json.loads(r.read())["choices"][0]["message"]["content"]
+    except urllib.error.URLError as e:
+        if not remote: raise RuntimeError("Local Ollama unavailable. Install Ollama, pull the configured model, then retry. Details: "+str(e))
+        raise
 
 def capture(url,path):
     try: from playwright.sync_api import sync_playwright
@@ -81,7 +91,7 @@ def capture(url,path):
         result={"screenshot":str(path),"title":page.title(),"url":page.url,"document_width":page.locator("body").evaluate("(e)=>e.scrollWidth"),"viewport_width":1440,"page_errors":errors}; b.close(); return result
 
 def main():
-    p=argparse.ArgumentParser(prog="omni",description="OMNI Intelligence X · CLI / DevTools / Agent"); p.add_argument("--version",action="version",version="4.0.0"); s=p.add_subparsers(dest="cmd",required=True)
+    p=argparse.ArgumentParser(prog="omni",description="OMNI Intelligence X · CLI / DevTools / Agent"); p.add_argument("--version",action="version",version="4.1.0"); s=p.add_subparsers(dest="cmd",required=True)
     r=s.add_parser("route"); r.add_argument("task")
     a=s.add_parser("audit"); g=a.add_mutually_exclusive_group(required=True); g.add_argument("--path"); g.add_argument("--url"); a.add_argument("--visual",action="store_true"); a.add_argument("--ai",action="store_true"); a.add_argument("--output",default="omni-audit.png"); a.add_argument("--out"); a.add_argument("--json",action="store_true")
     ag=s.add_parser("agent"); sub=ag.add_subparsers(dest="action",required=True); ask=sub.add_parser("ask"); ask.add_argument("prompt"); ask.add_argument("--file"); job=sub.add_parser("run"); job.add_argument("workflow",choices=["plan","research","build","debug","review","security","design","navigation","system","test","release","reverse","prompt-crawl","memory","delegate","verify","compact","docs"]); job.add_argument("task"); job.add_argument("--file")
