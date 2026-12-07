@@ -52,3 +52,16 @@ For each host/version, record:
 6. A minimal regression test and evidence link.
 
 Never use the word "supported" to mean "a Markdown file might be readable." Distinguish **format-compatible**, **adapter-present**, **runtime-tested**, and **certified**.
+
+## Documentation references
+
+- [Antigravity rules and workflows](https://antigravity.google/docs/rules-workflows/)
+- [Antigravity Agent Skills](https://antigravity.google/docs/skills)
+- [OpenAI Codex CLI / skill installation reference](https://developers.openai.com/api/reference/cli)
+- [OpenAI Agent Skills guide](https://developers.openai.com/api/docs/guides/tools-skills)
+- [Claude Code skills](https://code.claude.com/docs/en/skills)
+- [Superpowers upstream repository and host installation notes](https://github.com/obra/superpowers)
+- [Hermes Agent plugins](https://hermes-agent.nousresearch.com/docs/user-guide/features/plugins)
+- [Cognee MCP memory](https://www.cognee.ai/mcp)
+
+Cursor's rule and skill discovery paths change with releases. Verify against the current Cursor documentation and the installed build before treating a path or command as certified.
