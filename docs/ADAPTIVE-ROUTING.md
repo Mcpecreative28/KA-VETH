@@ -30,3 +30,9 @@ The CLI reports a heuristic score and margin, not calibrated probability. A high
 ## Routing output contract
 
 Return the selected domain, playbook path, ranked alternatives, routing basis, and context-loading plan. Preserve the original user request; routing must not silently narrow or rewrite it.
+
+## Matching semantics
+
+The CLI tokenizes text into word sequences and matches complete terms or phrases. It does not use arbitrary substring matches, which avoids false positives such as matching `ui` inside `build` or `fluid`. Each configured term contributes a fixed two-point heuristic score. The output lists matched terms so a reviewer can inspect why a route ranked highly.
+
+Scores are not probabilities. A tie or a margin below two points is marked ambiguous. The keyword list is intentionally small and should be expanded only when a test case demonstrates a useful coverage gap.
