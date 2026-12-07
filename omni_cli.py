@@ -106,7 +106,7 @@ def run():
         if not script.is_file():
             print("Termux installer not found in this repository checkout.",file=sys.stderr)
             return 2
-        return subprocess.run(["bash",str(script)],check=False).returncode
+        return subprocess.run(["bash",str(script)],cwd=Path(__file__).resolve().parent,check=False).returncode
     if x.cmd=="route":
         domains=[("software-engineering","Software Engineering",11,("code","debug","bug","api","react","next.js","testing")),("cybersecurity","Cybersecurity",13,("security","vulnerability","auth","penetration test")),("uiux-design","UI/UX & Design",17,("design","visual","layout","interface","accessibility")),("agent-intelligence","Agent Intelligence",15,("agent","orchestration","mcp","codex","claude","cursor","hermes")),("research-discovery","Research & Discovery",25,("research","audit","investigation","prompt crawler")),("systems-engineering","Systems Engineering",12,("architecture","system","reliability","scalability"))]
         ranked=sorted(((sum(1 for term in terms if term in x.task.lower()),slug,title,num) for slug,title,num,terms in domains),key=lambda z:(-z[0],z[3]))
