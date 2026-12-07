@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.1.0 — 2026-12-07
+
+### Fixed
+- Replaced substring-based route matching with complete token and phrase matching to reduce accidental domain hits.
+- Added matched-term explanations to router output.
+
+### Added
+- Regression tests for substring false positives, ambiguous routes, explicit overrides, fallback behavior, and JSON output.
+- Routing diagnostics example and matching-semantics documentation.
+- Expanded cache-aware context guidance: stable prefixes, volatile suffixes, tool-definition stability, and telemetry-based verification.
+
+### Limitations
+- Router remains a deterministic keyword heuristic, not semantic classification or calibrated confidence.
+- No universal accuracy or token-savings percentage is claimed; validate on the target model, task distribution, and runtime.
+
+
 ## 3.0.0 — 2026-12-07
 
 ### Added
