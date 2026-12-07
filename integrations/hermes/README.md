@@ -33,4 +33,6 @@ The plugin intentionally has no shell, network, filesystem-write, or memory-writ
 
 ## Compatibility
 
+The plugin is included in the OMNI repository at `integrations/hermes/omni-interop/`. The adapter registers `/omni` and a structured `omni_command` tool using Hermes's public plugin interfaces.
+
 The adapter uses the documented Hermes `register(ctx)`, `ctx.register_tool()`, and `ctx.register_command()` plugin interfaces. This repository's CI can syntax-check and unit-test the adapter contract, but runtime compatibility must still be checked against the exact installed Hermes release.
