@@ -2,11 +2,11 @@
 
 <img src="assets/omni-banner.svg" alt="OMNI Intelligence X" width="100%"/>
 
-[![Version](https://img.shields.io/badge/version-4.2.0-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Skills](https://img.shields.io/badge/specialist%20skills-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![Instruction Only](https://img.shields.io/badge/design-instruction--only-0f172a?style=for-the-badge)](MASTER/SKILL.md)
+[![Version](https://img.shields.io/badge/version-4.2.0-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Specifications](https://img.shields.io/badge/specialist%20specifications-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=for-the-badge)](LICENSE)
 
-**A modular AI operating library with a practical developer CLI, evidence-led audits, and interoperable agent workflows.**
+**A modular AI operating library and local-first developer toolkit.**
 
-[Quick Start](#quick-start) · [Studio Architecture](docs/STUDIO-ARCHITECTURE.md) · [CLI & DevTools](integrations/DEVTOOLS.md) · [Agent Integrations](integrations/PLATFORM-MATRIX.md) · [Command Router](integrations/COMMAND-ROUTER.md) · [Adaptive Routing](docs/ADAPTIVE-ROUTING.md) · [Knowledge](docs/PERSISTENT-KNOWLEDGE.md) · [Evaluation](docs/SELF-EVALUATION.md) · [Token Efficiency](docs/CONTEXT-BUDGET.md) · [Examples](examples/)
+[Getting Started](#getting-started) · [CLI Guide](#cli-usage) · [AI Providers](#configure-ai-providers) · [Skills & Playbooks](#skills-and-playbooks) · [Documentation](#documentation) · [Contributing](#contributing)
 
 </div>
 
@@ -14,157 +14,375 @@
 
 ## What is OMNI?
 
-OMNI Intelligence X organizes specialist instructions into a master routing layer, 30 domain operating playbooks, and a catalogue of 1,000 specialist specifications. It helps an AI system select an appropriate method, respect boundaries, and verify its work.
+OMNI Intelligence X is an open-source collection of structured AI instructions, domain workflows, specialist specifications, evaluation protocols, and a practical Python command-line toolkit.
 
-> Skills are instructions, not model upgrades. They do not add training, parameters, tools, permissions, private data, or guaranteed accuracy.
+It helps an AI agent choose a suitable method, work within explicit boundaries, and verify claims against available evidence.
 
-## System at a glance
+> OMNI is not a new foundation model and does not train or upgrade the model you connect. Skills are instructions. They do not add model parameters, tools, permissions, private data, or guaranteed accuracy.
 
-| Layer | Contents | Purpose |
-|---|---|---|
-| Master | 1 orchestrator | Intent analysis, routing, precedence, safety, verification |
-| Domain playbooks | 30 playbooks | Concrete workflows and quality gates |
-| Specialist library | 1,000 specifications | Narrow activation triggers and task methods |
-| Evaluation | Test protocol and rubric | Quality assessment and regression tracking |
-| Governance | Standards and contribution rules | Consistency, safety, maintainability |
+## What is included
 
-## Quick start
+| Component | Included capability |
+|---|---|
+| Master operating instructions | Task interpretation, routing, precedence, safety, and verification |
+| 30 domain playbooks | Repeatable workflows, failure modes, and quality gates |
+| 1,000 specialist specifications | Narrow task methods grouped into 30 domain packs |
+| Python CLI | Task routing, source-pattern checks, website checks, agent prompts |
+| Local-first model runtime | Ollama by default; remote providers are optional |
+| Provider adapters | Ollama, Anthropic Messages, Google Gemini, and OpenAI-compatible Chat Completions |
+| Agent integrations | Shared instructions and adapters for selected coding-agent environments |
+| Evaluation resources | Rubrics, regression cases, evidence templates, and token-efficiency guidance |
+
+The 1,000 entries are specialist specifications—not 1,000 independently trained models or individually certified agents.
+
+## Getting started
+
+### Requirements
+
+- Python 3.10 or newer.
+- Git, if you want to clone the repository.
+- For local AI responses: [Ollama](https://ollama.com/) and enough RAM/VRAM and disk space for your chosen model.
+- Internet access for installation, model downloads, and optional remote providers.
+
+The instruction library can be read without installing Python or an AI model.
+
+### 1. Get the repository
+
+~~~bash
+git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git
+cd OMNI-Intelligence-X
+~~~
+
+Alternatively, download the repository ZIP from GitHub and extract it.
+
+### 2. Install the CLI
+
+~~~bash
+python -m pip install -e .
+~~~
+
+If your system uses <code>python3</code>:
+
+~~~bash
+python3 -m pip install -e .
+~~~
+
+Check the installation:
+
+~~~bash
+omni --help
+omni --version
+~~~
+
+If the <code>omni</code> command is not found, reopen the terminal and check that your Python Scripts directory is on PATH.
+
+### 3. Start with the instruction library
 
 1. Read [MASTER/SKILL.md](MASTER/SKILL.md).
-2. Identify the primary domain in [SKILLS-INDEX.md](SKILLS-INDEX.md).
-3. Load the matching [domain playbook](PLAYBOOKS/README.md).
-4. Select only the narrow specialist sections needed.
-5. Apply the relevant quality gate and report evidence, uncertainty, and limitations.
+2. Find a relevant domain in [SKILLS-INDEX.md](SKILLS-INDEX.md).
+3. Open its playbook in [PLAYBOOKS/](PLAYBOOKS/).
+4. Load only the specialist sections needed.
+5. Define acceptance criteria and verify the result.
 
-**Do not load all 1,000 specialists for every request.** Use the smallest sufficient set.
+Do not load all 1,000 specifications for every task. Progressive disclosure keeps context focused.
 
-## Domain coverage
+### 4. Enable local AI (optional)
 
-<details>
-<summary><strong>30 operating domains</strong></summary>
+The CLI defaults to local Ollama. This mode does not require an API key or a paid hosted inference account.
 
-| # | Domain | Playbook |
-|---:|---|---|
-| 01 | General Intelligence | [Open](PLAYBOOKS/01-general-intelligence.md) |
-| 02 | Advanced Reasoning | [Open](PLAYBOOKS/02-advanced-reasoning.md) |
-| 03 | Critical Thinking | [Open](PLAYBOOKS/03-critical-thinking.md) |
-| 04 | Human Psychology | [Open](PLAYBOOKS/04-human-psychology.md) |
-| 05 | Mathematics | [Open](PLAYBOOKS/05-mathematics.md) |
-| 06 | Physics & Astronomy | [Open](PLAYBOOKS/06-physics-astronomy.md) |
-| 07 | Chemistry | [Open](PLAYBOOKS/07-chemistry.md) |
-| 08 | Biology & Life Science | [Open](PLAYBOOKS/08-biology-life-science.md) |
-| 09 | Medicine & Health Education | [Open](PLAYBOOKS/09-medicine-health-education.md) |
-| 10 | Computer Science | [Open](PLAYBOOKS/10-computer-science.md) |
-| 11 | Software Engineering | [Open](PLAYBOOKS/11-software-engineering.md) |
-| 12 | Systems Engineering | [Open](PLAYBOOKS/12-systems-engineering.md) |
-| 13 | Cybersecurity | [Open](PLAYBOOKS/13-cybersecurity.md) |
-| 14 | AI & Machine Learning | [Open](PLAYBOOKS/14-ai-machine-learning.md) |
-| 15 | Agent Intelligence | [Open](PLAYBOOKS/15-agent-intelligence.md) |
-| 16 | Data Intelligence | [Open](PLAYBOOKS/16-data-intelligence.md) |
-| 17 | UI/UX & Design | [Open](PLAYBOOKS/17-uiux-design.md) |
-| 18 | Creative Intelligence | [Open](PLAYBOOKS/18-creative-intelligence.md) |
-| 19 | Image & Visual Arts | [Open](PLAYBOOKS/19-image-visual-arts.md) |
-| 20 | Video & Animation | [Open](PLAYBOOKS/20-video-animation.md) |
-| 21 | Audio & Music | [Open](PLAYBOOKS/21-audio-music.md) |
-| 22 | Language Intelligence | [Open](PLAYBOOKS/22-language-intelligence.md) |
-| 23 | Writing & Literature | [Open](PLAYBOOKS/23-writing-literature.md) |
-| 24 | Education & Teaching | [Open](PLAYBOOKS/24-education-teaching.md) |
-| 25 | Research & Discovery | [Open](PLAYBOOKS/25-research-discovery.md) |
-| 26 | Business & Economics | [Open](PLAYBOOKS/26-business-economics.md) |
-| 27 | Law & Governance Education | [Open](PLAYBOOKS/27-law-governance-education.md) |
-| 28 | Engineering & Manufacturing | [Open](PLAYBOOKS/28-engineering-manufacturing.md) |
-| 29 | Social Science & Humanities | [Open](PLAYBOOKS/29-social-science-humanities.md) |
-| 30 | Meta Intelligence | [Open](PLAYBOOKS/30-meta-intelligence.md) |
+Install [Ollama](https://ollama.com/), make sure its local service is running, then download the default model:
 
-</details>
-
-## Visual architecture
-
-![OMNI architecture](assets/omni-architecture.svg)
-
-[Detailed diagrams](docs/ARCHITECTURE-DIAGRAM.md) · [Practical examples](examples/README.md)
-
-## v4.2 Multi-provider runtime + v4.1 Keyless local AI
-
-OMNI now defaults to local Ollama inference and includes provider adapters for Anthropic, Google Gemini, and OpenAI-compatible gateways. Remote provider keys are optional; the default local mode does not need one. OMNI also includes a Python CLI for task routing, local code-risk inspection, website structure/security-header checks, optional Playwright screenshot capture, and model-backed agent review through an OpenAI-compatible endpoint. See [CLI & DevTools](integrations/DEVTOOLS.md).
-
-```bash
-python -m pip install -e .
+~~~bash
 ollama pull qwen2.5:7b
-omni --help
+~~~
+
+Try an agent workflow:
+
+~~~bash
+omni agent ask "Explain the main reliability risks in this project"
+omni agent run review "Review the architecture and list the highest-risk issues"
+~~~
+
+The model is downloaded separately and uses your computer's resources. The default <code>qwen2.5:7b</code> model is text-focused; screenshot/image review requires a vision-capable model supported by your Ollama installation.
+
+## CLI usage
+
+Run <code>omni --help</code> for the command list. Examples below assume the repository is your current working directory.
+
+### Task routing
+
+~~~bash
 omni route "review the authentication architecture"
+omni route "design a responsive settings page"
+omni route "investigate a Python memory leak"
+~~~
+
+The current router is a deterministic keyword heuristic. Treat its result as a starting point, not semantic classification or a confidence score.
+
+### Inspect source code
+
+Run built-in static pattern checks on a file or directory:
+
+~~~bash
 omni audit --path .
-omni audit --url https://example.com --visual --ai
+omni audit --path ./src
+omni audit --path ./src/auth.ts
+omni audit --path . --json
+omni audit --path . --json --out audit-report.json
+~~~
+
+Checks include selected patterns such as credential-like literals, dynamic execution, <code>shell=True</code>, disabled TLS verification, wildcard CORS, and unsafe HTML injection.
+
+### Inspect a website
+
+~~~bash
+omni audit --url https://example.com
+omni audit --url https://example.com --json --out website-report.json
+~~~
+
+The basic website audit checks the initial HTML response and selected headers: document title, language, viewport metadata, landmarks, image alt attributes, anchor attributes, HTTPS, and selected security headers.
+
+### Capture a browser screenshot
+
+Install the optional browser dependency and Chromium:
+
+~~~bash
+python -m pip install -e ".[browser]"
+python -m playwright install chromium
+~~~
+
+Capture a page:
+
+~~~bash
+omni audit --url https://example.com --visual
+~~~
+
+The screenshot is saved as <code>omni-audit.png</code> by default. Choose another path with <code>--output</code>:
+
+~~~bash
+omni audit --url https://example.com --visual --output ./artifacts/homepage.png
+~~~
+
+### Ask an AI agent to review work
+
+With a model provider configured:
+
+~~~bash
 omni agent ask "Review this API design for failure modes"
-```
+~~~
 
-Static checks are heuristics, not a complete SAST, penetration test, or certification.
+Attach a text file as additional context:
 
-## OMNI Studio direction\n\nThe next application layer is specified in [Studio Architecture](docs/STUDIO-ARCHITECTURE.md): local-first project workspace, specialist agents, live web preview, Android build workflows, and optional local/LAN/ephemeral sharing. These are product targets, not claims that the Studio UI or APK builder is already implemented.\n\n## v3.2 agent interoperability
+~~~bash
+omni agent ask "Review the authentication flow" --file ./docs/auth-design.md
+~~~
 
-- Shared `AGENTS.md`, Antigravity/Gemini, Claude Code, and Cursor project adapters.
-- Portable skills for routing, orchestration, Cognee memory, Superpowers interoperability, authorized reverse engineering, and prompt crawling.
-- Agent/platform compatibility matrix and a host-neutral command intent catalogue.
-- Router vocabulary extended for agent platforms, MCP, reverse engineering, and prompt corpus workflows.
+Run a named workflow:
 
-See [Platform Matrix](integrations/PLATFORM-MATRIX.md), [Command Router](integrations/COMMAND-ROUTER.md), [Hermes plugin](integrations/hermes/README.md), [Cognee memory](integrations/cognee/README.md), and [portable skills](.agents/skills/). These adapters are format-level integrations; runtime behavior must be verified on each host/version.
+~~~bash
+omni agent run plan "Plan a migration from REST to event-driven services"
+omni agent run research "Compare database options for this workload"
+omni agent run build "Propose a minimal implementation for this feature"
+omni agent run debug "Find likely causes of the intermittent timeout"
+omni agent run review "Review this change for regressions"
+omni agent run security "Review the authorization boundaries"
+omni agent run design "Review visual hierarchy and responsive behavior"
+omni agent run navigation "Review routes and navigation labels"
+omni agent run system "Review reliability and system architecture"
+omni agent run test "Design regression tests for this module"
+omni agent run release "Assess release readiness and rollback risks"
+omni agent run verify "Check whether release claims match the evidence"
+~~~
 
-## v3.1 reliability update
+Available workflow names: <code>plan</code>, <code>research</code>, <code>build</code>, <code>debug</code>, <code>review</code>, <code>security</code>, <code>design</code>, <code>navigation</code>, <code>system</code>, <code>test</code>, <code>release</code>, <code>reverse</code>, <code>prompt-crawl</code>, <code>memory</code>, <code>delegate</code>, <code>verify</code>, <code>compact</code>, and <code>docs</code>.
 
-- Router now matches complete words and phrases instead of unsafe substrings.
-- Route output includes matched terms for explainability.
-- Expanded regression tests cover false positives, ambiguous candidates, explicit overrides, and fallback behavior.
+These workflows shape the prompt sent to the configured model. They do not independently edit files, run shell commands, deploy applications, or create agents. Review and apply proposed changes using your normal development tools.
 
-## v3 operating systems
+### Combine browser capture and AI review
 
-- [Adaptive routing](docs/ADAPTIVE-ROUTING.md) with a transparent heuristic CLI.
-- [Persistent knowledge protocol](docs/PERSISTENT-KNOWLEDGE.md) and a reusable [project-state template](templates/PROJECT-STATE.template.md).
-- [Self-evaluation engine](docs/SELF-EVALUATION.md) with explicit BLOCK / REWORK / PASS / NOT VERIFIED decisions.
-- [Context budget policy](docs/CONTEXT-BUDGET.md) for selective retrieval and measured token optimization.
-- [Router tests](EVALUATION/ROUTER-TESTS.md) and [evaluation report example](examples/evaluation-report.md).
+~~~bash
+omni audit --url https://example.com --visual --ai
+~~~
 
-## Token efficiency
+This requires the optional browser installation and a configured vision-capable model. If the selected model cannot accept images, use a compatible vision model or run browser capture without <code>--ai</code>.
 
-OMNI uses progressive disclosure: load the master, one relevant playbook, and only the specialists and evidence needed. Stable prompt prefixes, compact task state, and selective tool output can reduce repeated context. Actual savings depend on the model and runtime; see [Token Efficiency](docs/TOKEN-EFFICIENCY.md) and the [token benchmark](EVALUATION/TOKEN-BENCHMARK.md).
+## Configure AI providers
 
-## Repository map
+### Provider overview
 
-- MASTER/ — master routing and governance instructions
-- DIVISIONS/ — 1,000 specialist specifications in 30 packs
-- PLAYBOOKS/ — 30 domain-specific operating workflows
-- EVALUATION/ — rubrics, test cases, regression and token benchmarks
-- examples/ — canonical examples for common task families
-- docs/ — architecture and operating model
-- integrations/ — host compatibility and command routing
-- .agents/skills/ — portable agent skills
-- .claude/skills/ — Claude Code native skill adapters
-- omni_cli.py / pyproject.toml — CLI and package entry point
-- integrations/ — host compatibility, command routing, and DevTools
-- assets/ — editorial engineering banner and architecture map
+| Provider mode | Required configuration | API key |
+|---|---|---|
+| Ollama (default) | Optional <code>OMNI_MODEL</code>, <code>OMNI_BASE_URL</code> | Not required |
+| OpenAI-compatible | <code>OMNI_PROVIDER</code>, <code>OMNI_MODEL</code>, optional <code>OMNI_BASE_URL</code> | Usually required |
+| Anthropic | <code>OMNI_PROVIDER=anthropic</code>, <code>OMNI_MODEL</code> | Required |
+| Google Gemini | <code>OMNI_PROVIDER=gemini</code>, <code>OMNI_MODEL</code> | Required |
 
-## Visual identity
+Remote providers are opt-in. OMNI reads credentials from environment variables and does not save them to a project configuration file.
 
-- [Main repository banner](assets/omni-banner.svg)
-- [OMNI X mark](assets/omni-mark.svg)
-- [Social preview composition](assets/omni-social-preview.svg)
+### Ollama (keyless local mode)
 
-## Design principles
+Defaults:
 
-- **Selective activation:** load only the methods relevant to the task.
-- **Evidence before confidence:** distinguish observations, sources, inference, and unknowns.
-- **Domain specificity:** use a domain playbook before generic reasoning patterns.
-- **Bounded autonomy:** tools and consequential actions require real authorization.
-- **Verifiable output:** define acceptance criteria before execution.
-- **Capability honesty:** never claim access, execution, testing, or certainty without evidence.
-- **Safety by precedence:** specialist instructions never override higher-priority rules.
+- <code>OMNI_PROVIDER=ollama</code>
+- <code>OMNI_BASE_URL=http://127.0.0.1:11434/v1</code>
+- <code>OMNI_MODEL=qwen2.5:7b</code>
 
-## Evaluation status
+Override the model or endpoint with environment variables. The selected model must already be available in Ollama.
 
-The repository contains an evaluation framework and an initial cross-domain test set. These are test definitions, not proof that all 1,000 specialists have passed. See [Evaluation](EVALUATION/README.md).
+### OpenAI-compatible endpoint
 
-## Versioning
+Set the provider mode, API key, model identifier, and—when needed—the provider's documented API base URL.
 
-See [CHANGELOG.md](CHANGELOG.md). Version 4.0 adds a CLI, website/code audit primitives, optional browser capture, and provider-configurable agent review. Version 3.2 adds cross-agent adapters and authorized reverse-engineering/prompt-crawling skills. Version 3.0 added adaptive candidate routing, persistent project-state conventions, a self-evaluation protocol, context budgeting, and routing tests. The router is heuristic and the benchmark definitions are not evidence of universal accuracy.
+Linux/macOS:
+
+~~~bash
+export OMNI_PROVIDER=openai-compatible
+export OMNI_API_KEY="your-api-key"
+export OMNI_MODEL="your-model-id"
+export OMNI_BASE_URL="https://api.openai.com/v1"
+omni agent ask "Summarize the main risks in this design"
+~~~
+
+Windows PowerShell:
+
+~~~powershell
+$env:OMNI_PROVIDER = "openai-compatible"
+$env:OMNI_API_KEY = "your-api-key"
+$env:OMNI_MODEL = "your-model-id"
+$env:OMNI_BASE_URL = "https://api.openai.com/v1"
+omni agent ask "Summarize the main risks in this design"
+~~~
+
+For another compatible gateway, use the base URL and model ID specified by that provider. Compatibility is limited to the Chat Completions request/response format; proprietary APIs may need a dedicated adapter and are not automatically supported.
+
+### Anthropic
+
+Linux/macOS:
+
+~~~bash
+export OMNI_PROVIDER=anthropic
+export ANTHROPIC_API_KEY="your-anthropic-api-key"
+export OMNI_MODEL="your-anthropic-model-id"
+omni agent ask "Review this design"
+~~~
+
+Windows PowerShell:
+
+~~~powershell
+$env:OMNI_PROVIDER = "anthropic"
+$env:ANTHROPIC_API_KEY = "your-anthropic-api-key"
+$env:OMNI_MODEL = "your-anthropic-model-id"
+omni agent ask "Review this design"
+~~~
+
+### Google Gemini
+
+Linux/macOS:
+
+~~~bash
+export OMNI_PROVIDER=gemini
+export GOOGLE_API_KEY="your-google-api-key"
+export OMNI_MODEL="your-gemini-model-id"
+omni agent ask "Review this design"
+~~~
+
+Windows PowerShell:
+
+~~~powershell
+$env:OMNI_PROVIDER = "gemini"
+$env:GOOGLE_API_KEY = "your-google-api-key"
+$env:OMNI_MODEL = "your-gemini-model-id"
+omni agent ask "Review this design"
+~~~
+
+Use model identifiers currently supported by the provider. Availability, model names, quotas, pricing, and image capabilities can change; check the provider's own documentation.
+
+**Credential safety:** never commit API keys, paste them into issue reports, or place them in source files. Terminal environment variables are generally scoped to that session. Remote providers receive the prompts and context you submit; review their data-handling terms before sending private code or documents.
+
+## Skills and playbooks
+
+OMNI's instruction library is designed for selective use:
+
+1. **Master instructions** — [MASTER/SKILL.md](MASTER/SKILL.md)
+2. **Domain index** — [SKILLS-INDEX.md](SKILLS-INDEX.md)
+3. **Domain playbooks** — [PLAYBOOKS/](PLAYBOOKS/)
+4. **Specialist packs** — [DIVISIONS/](DIVISIONS/)
+5. **Quality standard** — [QUALITY-STANDARD.md](QUALITY-STANDARD.md)
+
+The 30 domains cover general and advanced reasoning, critical thinking, mathematics, natural sciences, health education, computer science, software and systems engineering, cybersecurity, AI/ML, agent systems, data, design, creative work, language, education, research, business, governance education, manufacturing, humanities, and meta-intelligence.
+
+## Agent and tool integrations
+
+Start with:
+
+- [Platform compatibility matrix](integrations/PLATFORM-MATRIX.md)
+- [Command router](integrations/COMMAND-ROUTER.md)
+- [Portable agent skills](.agents/skills/)
+- [Claude Code adapters](.claude/skills/)
+- [Hermes adapter notes](integrations/hermes/README.md)
+- [Cognee integration notes](integrations/cognee/README.md)
+
+An instruction or adapter file being present does not mean the external application is installed or that the integration has been runtime-tested on every version. Some integrations require separate software, services, or credentials.
+
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [CLI & DevTools guide](integrations/DEVTOOLS.md) | Commands, optional browser setup, provider configuration, and audit boundaries |
+| [System architecture](docs/ARCHITECTURE.md) | Operating layers, routing, context budget, and trust boundaries |
+| [Studio architecture](docs/STUDIO-ARCHITECTURE.md) | Proposed direction for a future local-first development workspace |
+| [Reliability & evidence](docs/RELIABILITY-AND-EVIDENCE.md) | Evidence classes, verification, freshness, and stop conditions |
+| [Tool & autonomy boundaries](docs/TOOL-AND-AUTONOMY-BOUNDARIES.md) | Permission and action boundaries |
+| [Adaptive routing](docs/ADAPTIVE-ROUTING.md) | Routing method and limitations |
+| [Persistent knowledge](docs/PERSISTENT-KNOWLEDGE.md) | Project-state and memory conventions |
+| [Self-evaluation](docs/SELF-EVALUATION.md) | Evaluation decisions and quality gates |
+| [Context budget](docs/CONTEXT-BUDGET.md) | Progressive disclosure and context management |
+| [Token efficiency](docs/TOKEN-EFFICIENCY.md) | Token-efficiency guidance |
+| [Evaluation library](EVALUATION/README.md) | Rubrics, test cases, and benchmark definitions |
+| [Examples](examples/README.md) | Example workflows and reports |
+| [Changelog](CHANGELOG.md) | Version history |
+
+## Current scope and limitations
+
+OMNI is a developer toolkit and instruction library—not yet a complete visual IDE or autonomous software factory.
+
+- The CLI does not provide a graphical project editor, integrated terminal UI, or live application preview workspace.
+- Agent workflows currently generate model responses; they do not independently apply code changes or orchestrate a multi-agent team.
+- Static code checks are heuristics, not full SAST, dependency vulnerability scanning, penetration testing, or security certification.
+- Website checks inspect the initial HTTP response and HTML; they do not crawl every route, sign in, test authorization, or exercise all client-side interactions.
+- Browser capture uses a fixed desktop viewport and does not prove responsive correctness across devices.
+- Local inference has no per-request hosted API charge, but model downloads and inference consume storage, memory, compute, electricity, and time.
+- Remote AI providers may charge for usage and require user-managed credentials.
+- Android packaging, public project hosting, and one-click deployment are not implemented by the current CLI.
+
+The [Studio architecture document](docs/STUDIO-ARCHITECTURE.md) describes a possible future application layer. It is a design specification, not a feature checklist claiming those capabilities already exist.
+
+## Development and tests
+
+Install the package in editable mode, then run:
+
+~~~bash
+python -m pip install -e .
+python -m unittest discover -s tests -v
+python -m py_compile omni_cli.py omni_runtime.py
+~~~
+
+Browser-related work may also require a working Chromium installation.
+
+## Contributing
+
+Contributions are welcome. Before opening a change:
+
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [QUALITY-STANDARD.md](QUALITY-STANDARD.md).
+2. Keep changes scoped and preserve stable specialist identifiers.
+3. Add regression tests for behavior changes.
+4. Keep test oracles independent from the implementation where practical.
+5. Document limitations and distinguish tested behavior from assumptions.
+6. Never add real API keys, credentials, private user data, or unlicensed assets.
+
+## License
+
+OMNI Intelligence X is distributed under the [MIT License](LICENSE). See the license file for the exact terms.
 
 ---
 
@@ -172,6 +390,6 @@ See [CHANGELOG.md](CHANGELOG.md). Version 4.0 adds a CLI, website/code audit pri
 
 **Think clearly. Work within boundaries. Verify what matters.**
 
-<sub>OMNI Intelligence X · Open instruction library</sub>
+<sub>OMNI Intelligence X · Open-source instruction library and developer toolkit</sub>
 
 </div>
