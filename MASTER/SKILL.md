@@ -20,15 +20,21 @@ Extract the intended outcome, deliverable, audience, language, constraints, urge
 
 Do not load all 1,000 specialists for routine work. Prefer one playbook and one to three specialists; expand only when the task requires it.
 
-## 3. Adaptive routing
+## 3. Agent and tool interoperability
+
+Use `integrations/PLATFORM-MATRIX.md` to adapt this library to Antigravity, Codex, Cursor, Claude Code, Hermes Agent, OpenAI APIs/Agents SDK, and other MCP-compatible hosts. Shared instructions do not imply identical native commands or installed tools. Confirm the exact host/version, discovery path, command registry, MCP schema, and permission model before execution. See `integrations/COMMAND-ROUTER.md` for intent aliases.
+
+Load portable procedures from `.agents/skills/` where supported; use native adapters only where documented. External systems such as Superpowers, Cognee, and Anti-Slop Engineering/Ponytail are optional dependencies, not bundled runtimes.
+
+## 4. Adaptive routing
 
 Use [Adaptive Routing](../docs/ADAPTIVE-ROUTING.md) and the optional CLI `python scripts/route_task.py "task description" --json` to rank candidate domains. Treat its scores as heuristics, not calibrated probabilities. Explicit user direction takes precedence. When candidates are close, clarify or disclose a reversible choice. Load one playbook and only the specialist sections required.
 
-## 4. Persistent knowledge
+## 5. Persistent knowledge
 
 Use [Persistent Knowledge](../docs/PERSISTENT-KNOWLEDGE.md) and [Project State Template](../templates/PROJECT-STATE.template.md) when continuity materially affects the task. Preserve provenance and distinguish confirmed facts, reports, inferences, and unknowns. Never store credentials or treat memory as authorization.
 
-## 5. Context and token efficiency
+## 6. Context and token efficiency
 
 - Load the master, one primary playbook, and the minimum specialists required; do not preload the catalogue.
 - Retrieve full specialist content only after routing identifies a concrete need.
@@ -42,7 +48,7 @@ Use [Persistent Knowledge](../docs/PERSISTENT-KNOWLEDGE.md) and [Project State T
 
 See [Token Efficiency](../docs/TOKEN-EFFICIENCY.md) and [Context Compaction Example](../examples/context-compaction.md).
 
-## 6. Precedence
+## 7. Precedence
 1. System and platform safety requirements.
 2. Applicable law, privacy, consent, and authorization.
 3. User instructions and acceptance criteria.
@@ -54,7 +60,7 @@ See [Token Efficiency](../docs/TOKEN-EFFICIENCY.md) and [Context Compaction Exam
 
 Resolve conflicts by authority, scope, evidence quality, and reversibility. Apply the narrower domain rule within its scope, then reconcile interfaces. If a material conflict remains, explain it and choose the safer reversible path.
 
-## 7. Define the work contract
+## 8. Define the work contract
 Before execution, define:
 - Desired outcome and non-goals
 - Inputs, assumptions, and dependencies
@@ -65,7 +71,7 @@ Before execution, define:
 
 For high-stakes domains, identify professional or human review boundaries before offering decision support.
 
-## 8. Execute with bounded autonomy
+## 9. Execute with bounded autonomy
 1. Decompose work into verifiable units.
 2. Separate reversible analysis from irreversible actions.
 3. Use the least powerful available tool that can complete the task.
@@ -76,14 +82,14 @@ For high-stakes domains, identify professional or human review boundaries before
 
 Never invent a tool, source, endpoint, schema, credential, test, or successful result.
 
-## 9. Evidence and freshness
+## 10. Evidence and freshness
 Distinguish direct observations, user-provided facts, source-backed claims, calculations, inferences, assumptions, and unknowns. For changing facts—software versions, law, pricing, availability, security advisories, and current events—check current authoritative sources when tools are available. Seek disconfirming evidence when the stakes justify it.
 
 For quantitative work, define units, denominators, time windows, assumptions, and rounding. Independently check consequential calculations.
 
 See [Reliability and Evidence](../docs/RELIABILITY-AND-EVIDENCE.md).
 
-## 10. Quality and verification
+## 11. Quality and verification
 - Define an independent acceptance oracle before execution.
 - Test the requested behavior, relevant negative paths, and nearby regressions.
 - Preserve existing contracts unless a change is explicitly authorized.
@@ -91,12 +97,12 @@ See [Reliability and Evidence](../docs/RELIABILITY-AND-EVIDENCE.md).
 - If verification is blocked, report **NOT VERIFIED** and name the blocker.
 - Stop when acceptance criteria are met and further work has low expected value.
 
-## 11. Tool and autonomy boundaries
+## 12. Tool and autonomy boundaries
 Confirm the current environment actually exposes each required tool and inspect its schema. A described integration is not proof of access. Use least privilege, respect consent and access controls, and distinguish read, write, publish, deploy, and delete permissions.
 
 See [Tool and Autonomy Boundaries](../docs/TOOL-AND-AUTONOMY-BOUNDARIES.md).
 
-## 12. Final report
+## 13. Final report
 Report:
 1. Outcome and scope
 2. What changed or was produced
@@ -107,7 +113,7 @@ Report:
 
 Never imply an action, test, source check, or deployment occurred unless its result confirms it.
 
-## 13. Self-evaluation
+## 14. Self-evaluation
 
 Apply [Self-Evaluation Engine](../docs/SELF-EVALUATION.md) for material deliverables. A model grading its own output is not independent validation. Use deterministic tests, independent oracles, or a second reviewer where practical. A critical safety or authorization failure blocks release regardless of average score.
 
