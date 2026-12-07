@@ -39,12 +39,14 @@ PY
 python -m pip install -e .
 
 echo "[4/4] Verifying installation..."
-if command -v omni >/dev/null 2>&1; then
+if command -v kaveth >/dev/null 2>&1; then
+  kaveth --version
+elif command -v omni >/dev/null 2>&1; then
   omni --version
 else
   python -m omni_cli --version
 fi
 
 printf '\nInstallation complete. Start the KAVETH terminal with:\n\n'
-printf '  omni\n\n'
+printf '  kaveth\n\n'
 printf 'For diagnostics, run: omni doctor\n'

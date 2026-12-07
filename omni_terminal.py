@@ -26,12 +26,12 @@ def _paint(value: str, color: str, enabled: bool) -> str:
 def render_banner(stream=sys.stdout) -> None:
     color = _color_enabled(stream)
     logo = (
-        "  ██████╗ ███╗   ███╗███╗   ██╗██╗",
-        "  ██║ ██╔╝ ██╔══██╗ ██║   ██║  ██╔════╝  ╚══██╔══╝  ██║  ██║",
-        "  █████╔╝  ███████║ ██║   ██║  █████╗       ██║     ███████║",
-        "  ██╔═██╗  ██╔══██║ ╚██╗ ██╔╝  ██╔══╝       ██║     ██╔══██║",
-        "  ██║  ██╗ ██║  ██║  ╚████╔╝   ███████╗     ██║     ██║  ██║",
-        "  ╚═╝  ╚═╝ ╚═╝  ╚═╝   ╚═══╝    ╚══════╝     ╚═╝     ╚═╝  ╚═╝",
+        "  K   K   AAAAA   V   V   EEEEE   TTTTT   H   H",
+        "  K  K   A     A  V   V   E         T     H   H",
+        "  KKK    AAAAAAA   V V    EEEE      T     HHHHH",
+        "  K  K   A     A    V     E         T     H   H",
+        "  K   K  A     A    V     EEEEE     T     H   H",
+        
     )
     for line in logo:
         print(_paint(line, ACCENT, color), file=stream)

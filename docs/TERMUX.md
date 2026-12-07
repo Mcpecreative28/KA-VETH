@@ -187,7 +187,7 @@ The CLI has no mandatory third-party Python runtime dependencies. Optional brows
 Uninstall the Python package:
 
 ~~~bash
-python -m pip uninstall kaveth-intelligence-x
+python -m pip uninstall kaveth
 ~~~
 
 Remove the repository only if you no longer need its files:

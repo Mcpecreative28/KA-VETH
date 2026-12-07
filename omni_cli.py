@@ -82,9 +82,9 @@ def main():
     r=s.add_parser("route"); r.add_argument("task")
     a=s.add_parser("audit"); g=a.add_mutually_exclusive_group(required=True); g.add_argument("--path"); g.add_argument("--url"); a.add_argument("--visual",action="store_true"); a.add_argument("--ai",action="store_true"); a.add_argument("--output",default="kaveth-audit.png"); a.add_argument("--out"); a.add_argument("--json",action="store_true")
     ag=s.add_parser("agent"); sub=ag.add_subparsers(dest="action",required=True); ask=sub.add_parser("ask"); ask.add_argument("prompt"); ask.add_argument("--file"); job=sub.add_parser("run"); job.add_argument("workflow",choices=["plan","research","build","debug","review","security","design","navigation","system","test","release","reverse","prompt-crawl","memory","delegate","verify","compact","docs"]); job.add_argument("task"); job.add_argument("--file")
-    s.add_parser("termux",aliases=["start"],help="Open the interactive OMNI terminal")
+    s.add_parser("termux",aliases=["start"],help="Open the interactive KAVETH terminal")
     s.add_parser("doctor",help="Check the Python, Termux, and provider environment")
-    s.add_parser("setup",help="Install or repair OMNI dependencies in Termux")
+    s.add_parser("setup",help="Install or repair KAVETH dependencies in Termux")
     return p.parse_args()
 
 def run():
