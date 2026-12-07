@@ -21,13 +21,14 @@ python -m pip install -e ".[browser]"
 python -m playwright install chromium
 ```
 
-Model-backed review uses an OpenAI-compatible Chat Completions endpoint:
+Model-backed review is local-first and requires no API key by default. Install Ollama and download a local model; OMNI connects to its loopback OpenAI-compatible endpoint.
 
-- `OMNI_API_KEY` (or `OPENAI_API_KEY`)
-- `OMNI_MODEL`
-- `OMNI_BASE_URL` (optional; defaults to `https://api.openai.com/v1`)
+- Install Ollama, then run `ollama pull qwen2.5:7b`.
+- `OMNI_MODEL` (optional; defaults to `qwen2.5:7b`).
+- `OMNI_BASE_URL` (optional; defaults to `http://127.0.0.1:11434/v1`).
+- `OMNI_API_KEY` is only needed if you deliberately configure a remote compatible provider.
 
-Use a vision-capable model for screenshot review. Prompts, reports, context files, and screenshots are sent to the configured provider. Review provider retention terms and never commit credentials.
+Local inference runs on the user machine. Model downloads need internet and disk space. Choose a vision-capable local model for screenshot review. Remote endpoints receive the submitted prompts and context; review their retention terms.
 
 ## Coverage and boundaries
 
@@ -42,3 +43,14 @@ Use a vision-capable model for screenshot review. Prompts, reports, context file
 The CLI does not crawl every route, authenticate, test authorization, exploit vulnerabilities, scan dependency advisories, or certify a design. A clean report is not proof of safety. Use dedicated scanners and human review before release.
 
 Exit codes: `0` no HIGH findings, `1` at least one HIGH/BLOCK finding, `2` agent/configuration/command error.
+
+
+## Keyless local agent quickstart
+
+```bash
+ollama pull qwen2.5:7b
+omni agent run review "Review this repository"
+omni agent run security "Review authentication boundaries"
+```
+
+Local inference has no per-request API charge, but uses local hardware, RAM/VRAM, electricity, and storage. Model weights are downloaded separately.
