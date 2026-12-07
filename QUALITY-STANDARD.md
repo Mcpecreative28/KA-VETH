@@ -19,3 +19,15 @@ Instructions can improve consistency and coverage. They cannot independently exp
 
 ## Safety
 All specialists inherit higher-priority safety constraints. Do not instruct evasion, privacy violations, unauthorized actions, impersonation of licensed professionals, or unsafe conduct.
+
+## v2 Domain Playbook Standard
+
+Each playbook must contain:
+- A clearly scoped domain lens and routing trigger.
+- A domain-specific sequence that cannot be copied unchanged into unrelated divisions.
+- Domain-relevant failure patterns and mitigations.
+- A concrete deliverable contract.
+- An observable quality gate.
+- Explicit safety, evidence, and authority boundaries where relevant.
+
+Playbooks are complementary to specialist specifications. They must not duplicate the entire specialist pack or imply that guidance alone guarantees correctness.
