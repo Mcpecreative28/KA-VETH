@@ -6,7 +6,7 @@
 
 **A modular AI operating library and local-first developer toolkit.**
 
-[Getting Started](#getting-started) · [CLI Guide](#cli-usage) · [AI Providers](#configure-ai-providers) · [Skills & Playbooks](#skills-and-playbooks) · [Documentation](#documentation) · [Contributing](#contributing)
+[Getting Started](#getting-started) · [Android / Termux](#android--termux-f-droid) · [CLI Guide](#cli-usage) · [AI Providers](#configure-ai-providers) · [Skills & Playbooks](#skills-and-playbooks) · [Documentation](#documentation) · [Contributing](#contributing)
 
 </div>
 
@@ -104,6 +104,25 @@ omni agent run review "Review the architecture and list the highest-risk issues"
 ~~~
 
 The model is downloaded separately and uses your computer's resources. The default <code>qwen2.5:7b</code> model is text-focused; screenshot/image review requires a vision-capable model supported by your Ollama installation.
+
+## Android / Termux (F-Droid)
+
+OMNI's Python CLI can run on Android inside Termux. Install Termux from [F-Droid](https://f-droid.org/packages/com.termux/), then follow the complete **[Android & Termux installation guide](docs/TERMUX.md)**. It covers setup from a clean install, package installation, Git clone, Python installation, CLI commands, provider configuration, updates, troubleshooting, and security boundaries.
+
+Quick start after installing and opening Termux:
+
+~~~bash
+pkg update && pkg upgrade
+pkg install git python
+cd ~
+git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git
+cd OMNI-Intelligence-X
+python -m pip install -e .
+omni --version
+omni --help
+~~~
+
+Termux support covers the Python CLI and its compatible workflows. It does not imply that desktop Playwright/Chromium, the proposed Studio workspace, or Android APK packaging are available on Android. Local model inference requires a separately running compatible endpoint; a remote provider generally requires your own API key. See the [Termux guide](docs/TERMUX.md) for the exact setup and limitations.
 
 ## CLI usage
 
@@ -329,6 +348,7 @@ An instruction or adapter file being present does not mean the external applicat
 | Document | What it covers |
 |---|---|
 | [CLI & DevTools guide](integrations/DEVTOOLS.md) | Commands, optional browser setup, provider configuration, and audit boundaries |
+| [Android / Termux guide](docs/TERMUX.md) | F-Droid installation, Android setup, commands, providers, updates, and troubleshooting |
 | [System architecture](docs/ARCHITECTURE.md) | Operating layers, routing, context budget, and trust boundaries |
 | [Studio architecture](docs/STUDIO-ARCHITECTURE.md) | Proposed direction for a future local-first development workspace |
 | [Reliability & evidence](docs/RELIABILITY-AND-EVIDENCE.md) | Evidence classes, verification, freshness, and stop conditions |
