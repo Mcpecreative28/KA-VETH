@@ -49,9 +49,18 @@ def doctor_report() -> list[tuple[str, bool, str]]:
     python_ok = sys.version_info >= (3, 10)
     provider = os.environ.get("OMNI_PROVIDER", "ollama").lower()
     key_names = {
+        "openai": ("OMNI_API_KEY", "OPENAI_API_KEY"),
         "openai-compatible": ("OMNI_API_KEY", "OPENAI_API_KEY"),
+        "openrouter": ("OMNI_API_KEY", "OPENAI_API_KEY"),
+        "together": ("OMNI_API_KEY", "OPENAI_API_KEY"),
+        "groq": ("OMNI_API_KEY", "OPENAI_API_KEY"),
+        "deepseek": ("OMNI_API_KEY", "OPENAI_API_KEY"),
+        "mistral": ("OMNI_API_KEY", "OPENAI_API_KEY"),
+        "xai": ("OMNI_API_KEY", "OPENAI_API_KEY"),
+        "custom": ("OMNI_API_KEY", "OPENAI_API_KEY"),
         "anthropic": ("ANTHROPIC_API_KEY", "OMNI_API_KEY"),
         "gemini": ("GOOGLE_API_KEY", "GEMINI_API_KEY", "OMNI_API_KEY"),
+        "google": ("GOOGLE_API_KEY", "GEMINI_API_KEY", "OMNI_API_KEY"),
     }
     has_key = any(os.environ.get(name) for name in key_names.get(provider, ()))
     model_override = os.environ.get("OMNI_MODEL")
@@ -103,9 +112,14 @@ def _configure_provider() -> None:
     os.environ.pop("GOOGLE_API_KEY", None)
     os.environ.pop("GEMINI_API_KEY", None)
     if choice == "1":
+        endpoint = input("Endpoint [http://127.0.0.1:11434/v1]: ").strip() or "http://127.0.0.1:11434/v1"
+        model = input("Model [qwen2.5:7b]: ").strip() or "qwen2.5:7b"
+        key = getpass.getpass("Endpoint key (leave blank if not required): ")
         os.environ["OMNI_PROVIDER"] = "ollama"
-        os.environ["OMNI_BASE_URL"] = input("Endpoint [http://127.0.0.1:11434/v1]: ").strip() or "http://127.0.0.1:11434/v1"
-        os.environ["OMNI_MODEL"] = input("Model [qwen2.5:7b]: ").strip() or "qwen2.5:7b"
+        os.environ["OMNI_BASE_URL"] = endpoint
+        os.environ["OMNI_MODEL"] = model
+        if key:
+            os.environ["OMNI_API_KEY"] = key
     elif choice == "2":
         os.environ["OMNI_PROVIDER"] = "openai-compatible"
         os.environ["OMNI_BASE_URL"] = input("Base URL: ").strip()
