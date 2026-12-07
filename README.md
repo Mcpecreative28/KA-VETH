@@ -107,13 +107,14 @@ The model is downloaded separately and uses your computer's resources. The defau
 
 ## Android / Termux (F-Droid)
 
-OMNI's Python CLI can run on Android inside Termux. Install Termux from [F-Droid](https://f-droid.org/packages/com.termux/), then follow the complete **[Android & Termux installation guide](docs/TERMUX.md)**. It covers setup from a clean install, package installation, Git clone, Python installation, CLI commands, provider configuration, updates, troubleshooting, and security boundaries.
+OMNI's Python CLI can run on Android inside Termux. Install Termux from [F-Droid](https://f-droid.org/packages/com.termux/), finish its first-launch bootstrap, update package mirrors if needed, and then follow the complete **[Android & Termux installation guide](docs/TERMUX.md)**. It covers setup from a clean install, package installation, Git clone, Python installation, CLI commands, provider configuration, updates, troubleshooting, and security boundaries.
 
 Quick start after installing and opening Termux:
 
 ~~~bash
-pkg update && pkg upgrade
-pkg install git python
+pkg update
+pkg upgrade
+pkg install git python python-pip termux-tools
 cd ~
 git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git
 cd OMNI-Intelligence-X
