@@ -1,5 +1,20 @@
 # Changelog
 
+## 4.0.0 — 2026-12-07
+
+### Added
+- CLI commands for routing, local code audit, website audit, optional Chromium capture, and model-backed agent review.
+- Static source checks for selected secret-like literals and risky code patterns.
+- HTML, navigation, accessibility-signal, and security-header inspection for websites.
+- Optional Playwright screenshot capture and multimodal review through an OpenAI-compatible provider.
+- Editorial engineering banner and system architecture diagram.
+
+### Boundaries
+- Static checks are heuristics, not full SAST, CVE analysis, penetration testing, or certification.
+- Visual review requires optional browser support and a vision-capable configured model.
+- The agent is a model API client, not an autonomous runtime or external service installation.
+
+
 ## 3.2.0 — 2026-12-07
 
 ### Added
