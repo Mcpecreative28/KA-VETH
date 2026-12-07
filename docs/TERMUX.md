@@ -55,6 +55,26 @@ Useful controls:
 
 A Bluetooth or USB keyboard also works. Commands are case-sensitive.
 
+### Basic shell commands
+
+| Command | Purpose |
+|---|---|
+| `pwd` | Show the current directory |
+| `ls` / `ls -la` | List files, including hidden files |
+| `cd folder` | Enter a folder |
+| `cd ~` | Return to the Termux home directory |
+| `cd ..` | Move one directory up |
+| `clear` | Clear the visible terminal |
+| `history` | Show recent commands |
+| `cat file.txt` | Print a text file |
+| `nano file.txt` | Edit a text file |
+| `mkdir folder` | Create a directory |
+| `cp source destination` | Copy a file or directory |
+| `mv source destination` | Move or rename |
+| `exit` | Close the current shell session |
+
+Stop a running command with **Ctrl + C** (usually Volume Down + C). Use `rm` carefully: it deletes files and does not move them to Android's recycle bin.
+
 ## 3. First package update
 
 Copy and run one command at a time. The first update can take several minutes.
@@ -169,6 +189,10 @@ pkg install termux-tools
 ~~~
 
 This configuration is optional. You can remove the extra-keys line later if the row does not fit your keyboard.
+
+### Optional colors and fonts
+
+For a visual theme and font picker, install [Termux:Styling](https://f-droid.org/packages/com.termux.styling/) from the same source as Termux. It is an optional add-on; OMNI does not depend on it. Do not mix add-ons signed by F-Droid with Termux installed from GitHub or another source.
 
 ## 6. Download OMNI
 
