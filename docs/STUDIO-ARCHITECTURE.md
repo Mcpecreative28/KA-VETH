@@ -1,12 +1,12 @@
-# OMNI Studio — product architecture
+# KAVETH Studio — product architecture
 
 ## Product boundary
 
-The existing repository is an open-source instruction library and developer CLI. OMNI Studio is the proposed local-first application layer. Keep the CLI useful on its own; do not describe Studio features as implemented until their runtime and acceptance tests exist.
+The existing repository is an open-source instruction library and developer CLI. KAVETH Studio is the proposed local-first application layer. Keep the CLI useful on its own; do not describe Studio features as implemented until their runtime and acceptance tests exist.
 
 ## Product principles
 
-- No OMNI account, telemetry account, API key, paid API, hosted database, or proprietary cloud is required for local development.
+- No KAVETH account, telemetry account, API key, paid API, hosted database, or proprietary cloud is required for local development.
 - Local model inference is the default. Remote model providers are opt-in and credentials remain on the user's machine.
 - User projects stay on the user's filesystem unless the user explicitly exports or shares them.
 - Every agent action is inspectable, cancellable, scoped to a project, and recorded in a local event log.

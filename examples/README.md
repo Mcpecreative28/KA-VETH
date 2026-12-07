@@ -1,6 +1,6 @@
 # Examples
 
-These are compact, reusable demonstrations of how OMNI should route and execute representative tasks. They are behavioral examples, not guaranteed outputs.
+These are compact, reusable demonstrations of how KAVETH should route and execute representative tasks. They are behavioral examples, not guaranteed outputs.
 
 | Example | Domain | Demonstrates |
 |---|---|---|

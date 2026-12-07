@@ -1,6 +1,6 @@
 ---
 name: Specialist or playbook proposal
-about: Propose a focused addition or improvement to OMNI
+about: Propose a focused addition or improvement to KAVETH
 title: "[Proposal] "
 labels: enhancement
 ---

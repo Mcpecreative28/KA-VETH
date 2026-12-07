@@ -1,4 +1,4 @@
-# OMNI Intelligence X — Evaluation System
+# KAVETH — Evaluation System
 
 This directory defines a repeatable, evidence-based evaluation process for the skill library. It evaluates the written instructions and their observable effect on model outputs; it does not claim to measure hidden model capabilities.
 

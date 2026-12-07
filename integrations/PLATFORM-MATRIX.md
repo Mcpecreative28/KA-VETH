@@ -37,7 +37,7 @@ Versioned compatibility guidance for KAVETH. A shared instruction format is port
 |---|---|---|
 | Superpowers | Complementary software-development skills and workflow methodology | Install separately using its official host-specific instructions; avoid duplicate brainstorming/TDD/review loops |
 | Cognee | Optional persistent graph memory and codebase retrieval via MCP/API | Configure datasets, access controls, retention, and credentials independently |
-| Anti-slop Engineering / Ponytail / STS | Engineering quality gates, diff review, root-cause discipline, anti-slop practices | OMNI borrows documented practices; this repository does not bundle or claim the external runtime |
+| Anti-slop Engineering / Ponytail / STS | Engineering quality gates, diff review, root-cause discipline, anti-slop practices | KAVETH borrows documented practices; this repository does not bundle or claim the external runtime |
 | OpenAI tools and Agents SDK | Model/API integration and tool orchestration | API keys, model availability, SDK behavior and permissions are external runtime concerns |
 | Other agent frameworks | Adapter targets through skills, files, MCP, or plugins | Build a dedicated adapter only after confirming actual discovery and execution contracts |
 

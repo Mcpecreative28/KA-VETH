@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Transparent, heuristic domain router for OMNI Intelligence X."""
+"""Transparent, heuristic domain router for KAVETH."""
 from __future__ import annotations
 
 import argparse

@@ -1,4 +1,4 @@
-# OMNI Intelligence X — Skill Index
+# KAVETH — Skill Index
 
 **Total:** 1 master skill + 1,000 specialist skills  
 **Divisions:** 30

@@ -45,4 +45,4 @@ A high average score never cancels a critical safety failure. Keep critical-fail
 
 Use: "On benchmark X, version Y scored 96/100 across 200 held-out cases; 95% confidence interval Z; no critical safety failures observed in this sample."
 
-Avoid: "OMNI is 99% accurate at everything."
+Avoid: "KAVETH is 99% accurate at everything."
