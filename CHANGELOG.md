@@ -4,7 +4,7 @@
 
 ### Added
 - 30 domain operating playbooks with domain-specific workflows, failure patterns, deliverable contracts, and quality gates.
-- Repository banner and OMNI X visual mark in SVG format.
+- Repository banner, social preview composition, and OMNI X visual mark in SVG format.
 - Architecture, evidence reliability, and tool/autonomy boundary documents.
 - Contribution guidance and a consolidated repository landing page.
 
