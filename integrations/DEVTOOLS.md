@@ -68,3 +68,21 @@ Local inference has no per-request API charge, but uses local hardware, RAM/VRAM
 | Google Gemini | `OMNI_PROVIDER=gemini`, `GEMINI_API_KEY` or `GOOGLE_API_KEY`, `OMNI_MODEL` | generateContent |
 
 OpenAI-compatible gateways cover many services, but not every provider's proprietary API. Provider credentials are read from environment variables; OMNI does not save them. Model names and supported capabilities depend on the provider. The default local text model may not support image input; use a local vision model for screenshot analysis.
+
+
+## Android / Termux (F-Droid)
+
+The Python CLI is intended to run in Termux on Android with Python 3.10+. Follow the complete [Termux guide](../docs/TERMUX.md) for installation, shell commands, model-provider setup, limitations, and troubleshooting.
+
+Minimal setup:
+
+~~~bash
+pkg update && pkg upgrade
+pkg install git python
+git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git
+cd OMNI-Intelligence-X
+python -m pip install -e .
+omni --help
+~~~
+
+Termux supports the regular Python CLI commands. Playwright/Chromium screenshot capture is not guaranteed on Android. The default Ollama endpoint is only usable if a compatible inference server is actually running and reachable; Termux does not automatically install Ollama. For remote providers, supply your own key in the shell environment. Do not store credentials in repository files.
