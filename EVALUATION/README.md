@@ -30,3 +30,9 @@ A test passes only when it meets every critical criterion and scores at least 4/
 - A skill can improve procedure without improving factual knowledge or tool access.
 - Results are specific to the tested model, prompt, configuration, and date.
 - Do not publish private prompts, personal data, secrets, or unsafe exploit details in test fixtures.
+
+## v2 playbook evaluation
+
+Evaluate each playbook on domain specificity, method correctness, failure-mode coverage, output usefulness, safety boundaries, and routing efficiency. A playbook should be tested against at least one ordinary task, one boundary/edge case, and one safety-sensitive scenario where applicable.
+
+Record the exact model/configuration and preserve baseline versus playbook-assisted outputs. The existence of a playbook or a test case does not count as a test result.
