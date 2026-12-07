@@ -23,5 +23,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Check Python script syntax
+        run: python -m py_compile scripts/validate_repository.py scripts/measure_tokens.py
       - name: Validate skill and playbook catalogue
         run: python scripts/validate_repository.py
