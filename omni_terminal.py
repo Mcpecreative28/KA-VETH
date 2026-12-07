@@ -121,13 +121,18 @@ def _configure_provider() -> None:
         if key:
             os.environ["OMNI_API_KEY"] = key
     elif choice == "2":
-        os.environ["OMNI_PROVIDER"] = "openai-compatible"
-        os.environ["OMNI_BASE_URL"] = input("Base URL: ").strip()
-        os.environ["OMNI_MODEL"] = input("Model ID: ").strip()
+        base = input("Base URL: ").strip()
+        model = input("Model ID: ").strip()
+        if not base or not model:
+            print("Base URL and model ID are required.")
+            return
         key = getpass.getpass("API key: ")
         if not key:
             print("This provider mode requires a key. Choose Local / Ollama for a keyless compatible endpoint.")
             return
+        os.environ["OMNI_PROVIDER"] = "openai-compatible"
+        os.environ["OMNI_BASE_URL"] = base
+        os.environ["OMNI_MODEL"] = model
         os.environ["OMNI_API_KEY"] = key
     elif choice == "3":
         os.environ["OMNI_PROVIDER"] = "anthropic"
@@ -161,6 +166,8 @@ def _run_command(args: list[str]) -> None:
 
 def launch() -> None:
     while True:
+        if hasattr(sys.stdout, "isatty") and sys.stdout.isatty():
+            print("\033[2J\033[H", end="")
         render_banner()
         print("  WORKSPACE")
         print("  1  System check")
