@@ -16,6 +16,13 @@ Load the primary domain playbook before selecting narrow specialists. These play
 - [Reliability and evidence protocol](docs/RELIABILITY-AND-EVIDENCE.md)
 - [Tool and autonomy boundaries](docs/TOOL-AND-AUTONOMY-BOUNDARIES.md)
 
+## v3 Operating Systems
+
+- [Adaptive routing protocol](docs/ADAPTIVE-ROUTING.md) · [CLI router](scripts/route_task.py)
+- [Persistent knowledge protocol](docs/PERSISTENT-KNOWLEDGE.md) · [Project-state template](templates/PROJECT-STATE.template.md)
+- [Self-evaluation engine](docs/SELF-EVALUATION.md) · [Router test set](EVALUATION/ROUTER-TESTS.md)
+- [Context budget policy](docs/CONTEXT-BUDGET.md)
+
 ## Divisions
 | ID | Division | Pack |
 |---|---|---|
