@@ -16,6 +16,11 @@ Load the primary domain playbook before selecting narrow specialists. These play
 - [Reliability and evidence protocol](docs/RELIABILITY-AND-EVIDENCE.md)
 - [Tool and autonomy boundaries](docs/TOOL-AND-AUTONOMY-BOUNDARIES.md)
 
+## v3.1 Reliability Update
+
+- Router matching uses complete token/phrase boundaries and exposes matched terms.
+- Regression coverage: [router tests](../tests/test_router.py) and [routing diagnostics example](examples/router-diagnostics.md).
+
 ## v3 Operating Systems
 
 - [Adaptive routing protocol](docs/ADAPTIVE-ROUTING.md) · [CLI router](scripts/route_task.py)
