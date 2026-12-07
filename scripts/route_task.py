@@ -50,9 +50,24 @@ DOMAINS = (
     Domain(30, "meta-intelligence", "Meta Intelligence", ("meta evaluation", "quality audit", "benchmark design", "uncertainty", "cross-domain review")),
 )
 
+def tokens(value: str) -> tuple[str, ...]:
+    return tuple(re.findall(r"[a-z0-9+#]+", value.lower()))
+
+
+def matched_terms(text: str, domain: Domain) -> tuple[str, ...]:
+    words = tokens(text)
+    matches = []
+    for term in domain.terms:
+        phrase = tokens(term)
+        width = len(phrase)
+        if width and any(words[index:index + width] == phrase
+                         for index in range(len(words) - width + 1)):
+            matches.append(term)
+    return tuple(matches)
+
+
 def score_domain(text: str, domain: Domain) -> int:
-    normalized = re.sub(r"[^a-z0-9.+# ]+", " ", text.lower())
-    return sum(2 if term in normalized else 0 for term in domain.terms)
+    return 2 * len(matched_terms(text, domain))
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -68,14 +83,18 @@ def main() -> int:
     else:
         selected = ranked[0][1] if ranked[0][0] else next(d for d in DOMAINS if d.number == 1)
         basis = "keyword heuristic" if ranked[0][0] else "no matching terms; general fallback"
+    selected_terms = matched_terms(args.task, selected)
     top_score = score_domain(args.task, selected)
-    alternatives = [{"domain": d.slug, "title": d.title, "score": s} for s, d in ranked if d != selected][:3]
+    alternatives = [{"domain": d.slug, "title": d.title, "score": s,
+                     "matched_terms": list(matched_terms(args.task, d))}
+                    for s, d in ranked if d != selected][:3]
     margin = top_score - (alternatives[0]["score"] if alternatives else 0)
     result = {
         "selected": {"domain": selected.slug, "title": selected.title,
                      "playbook": f"PLAYBOOKS/{selected.number:02d}-{selected.slug}.md"},
         "basis": basis,
         "heuristic_score": top_score,
+        "matched_terms": list(selected_terms),
         "top_score_margin": margin,
         "ambiguous": not args.domain and top_score > 0 and margin < 2,
         "alternatives": alternatives,
