@@ -3,6 +3,8 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 
+__version__ = "4.3.0"
+
 class Doc(HTMLParser):
     def __init__(self):
         super().__init__(); self.title=False; self.title_text=[]; self.lang=None; self.viewport=False; self.links=[]; self.images=[]; self.main=0; self.nav=0
@@ -76,14 +78,35 @@ def capture(url,path):
         result={"screenshot":str(path),"title":page.title(),"url":page.url,"document_width":page.locator("body").evaluate("(e)=>e.scrollWidth"),"viewport_width":1440,"page_errors":errors}; b.close(); return result
 
 def main():
-    p=argparse.ArgumentParser(prog="omni",description="OMNI Intelligence X · CLI / DevTools / Agent"); p.add_argument("--version",action="version",version="4.2.0"); s=p.add_subparsers(dest="cmd",required=True)
+    p=argparse.ArgumentParser(prog="omni",description="OMNI Intelligence X · interactive terminal / CLI / Agent"); p.add_argument("--version",action="version",version=__version__); s=p.add_subparsers(dest="cmd",required=False)
     r=s.add_parser("route"); r.add_argument("task")
     a=s.add_parser("audit"); g=a.add_mutually_exclusive_group(required=True); g.add_argument("--path"); g.add_argument("--url"); a.add_argument("--visual",action="store_true"); a.add_argument("--ai",action="store_true"); a.add_argument("--output",default="omni-audit.png"); a.add_argument("--out"); a.add_argument("--json",action="store_true")
     ag=s.add_parser("agent"); sub=ag.add_subparsers(dest="action",required=True); ask=sub.add_parser("ask"); ask.add_argument("prompt"); ask.add_argument("--file"); job=sub.add_parser("run"); job.add_argument("workflow",choices=["plan","research","build","debug","review","security","design","navigation","system","test","release","reverse","prompt-crawl","memory","delegate","verify","compact","docs"]); job.add_argument("task"); job.add_argument("--file")
+    s.add_parser("termux",aliases=["start"],help="Open the interactive OMNI terminal")
+    s.add_parser("doctor",help="Check the Python, Termux, and provider environment")
+    s.add_parser("setup",help="Install or repair OMNI dependencies in Termux")
     return p.parse_args()
 
 def run():
     x=main()
+    if x.cmd is None or x.cmd in ("termux","start"):
+        from omni_terminal import launch
+        launch()
+        return 0
+    if x.cmd=="doctor":
+        from omni_terminal import print_doctor
+        return 0 if print_doctor() else 1
+    if x.cmd=="setup":
+        from omni_terminal import is_termux
+        if not is_termux():
+            print("The setup command is only available inside Termux.",file=sys.stderr)
+            return 2
+        import subprocess
+        script=Path(__file__).resolve().parent/"scripts"/"install-termux.sh"
+        if not script.is_file():
+            print("Termux installer not found in this repository checkout.",file=sys.stderr)
+            return 2
+        return subprocess.run(["bash",str(script)],check=False).returncode
     if x.cmd=="route":
         domains=[("software-engineering","Software Engineering",11,("code","debug","bug","api","react","next.js","testing")),("cybersecurity","Cybersecurity",13,("security","vulnerability","auth","penetration test")),("uiux-design","UI/UX & Design",17,("design","visual","layout","interface","accessibility")),("agent-intelligence","Agent Intelligence",15,("agent","orchestration","mcp","codex","claude","cursor","hermes")),("research-discovery","Research & Discovery",25,("research","audit","investigation","prompt crawler")),("systems-engineering","Systems Engineering",12,("architecture","system","reliability","scalability"))]
         ranked=sorted(((sum(1 for term in terms if term in x.task.lower()),slug,title,num) for slug,title,num,terms in domains),key=lambda z:(-z[0],z[3]))
