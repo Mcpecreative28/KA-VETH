@@ -3,6 +3,7 @@
 ## 3.2.0 — 2026-12-07
 
 ### Added
+- Native Hermes Agent plugin adapter registering `/omni` and a bounded `omni_command` tool; it returns plans and does not execute shell/network/write actions.
 - Cross-agent entry points for AGENTS.md, Claude Code, Gemini/Antigravity, and Cursor project rules.
 - Portable Agent Skills and Claude Code native skill adapters for agent interoperability, command routing, orchestration, Cognee memory, Superpowers interoperability, authorized reverse engineering, prompt crawling, and anti-slop/Ponytail practices.
 - Host compatibility matrix with explicit format-compatible vs runtime-tested distinctions.
