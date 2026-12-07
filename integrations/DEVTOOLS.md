@@ -35,11 +35,11 @@ python -m playwright install chromium
 Model-backed review is local-first and requires no API key by default. KAVETH also includes native adapters for Anthropic Messages and Google Gemini, plus a generic OpenAI-compatible adapter for providers such as OpenAI, OpenRouter, Groq, Together, DeepSeek, Mistral and compatible gateways.
 
 - Install Ollama, then run `ollama pull qwen2.5:7b`.
-- `KAVETH_MODEL` (optional; defaults to `qwen2.5:7b`).
-- `KAVETH_BASE_URL` (optional; defaults to `http://127.0.0.1:11434/v1`).
-- `KAVETH_PROVIDER=ollama|openai-compatible|anthropic|gemini` selects the adapter (default `ollama`).
-- `KAVETH_API_KEY` / provider-specific variables are only needed for remote providers. For example `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, or `GOOGLE_API_KEY`.
-- OpenAI-compatible services use `KAVETH_API_KEY`, `KAVETH_MODEL`, and `KAVETH_BASE_URL`.
+- `OMNI_MODEL` (optional; defaults to `qwen2.5:7b`).
+- `OMNI_BASE_URL` (optional; defaults to `http://127.0.0.1:11434/v1`).
+- `OMNI_PROVIDER=ollama|openai-compatible|anthropic|gemini` selects the adapter (default `ollama`).
+- `OMNI_API_KEY` / provider-specific variables are only needed for remote providers. For example `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, or `GOOGLE_API_KEY`.
+- OpenAI-compatible services use `OMNI_API_KEY`, `OMNI_MODEL`, and `OMNI_BASE_URL`.
 
 Local inference runs on the user machine. Model downloads need internet and disk space. Choose a vision-capable local model for screenshot review. Remote endpoints receive the submitted prompts and context; review their retention terms.
 
@@ -73,10 +73,10 @@ Local inference has no per-request API charge, but uses local hardware, RAM/VRAM
 
 | Provider mode | Environment | Protocol |
 |---|---|---|
-| Local Ollama | `KAVETH_PROVIDER=ollama` | Local OpenAI-compatible endpoint; no key |
-| OpenAI / compatible gateways | `KAVETH_PROVIDER=openai-compatible`, `KAVETH_API_KEY`, `KAVETH_MODEL`, optional `KAVETH_BASE_URL` | Chat Completions |
-| Anthropic | `KAVETH_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`, `KAVETH_MODEL` | Messages API |
-| Google Gemini | `KAVETH_PROVIDER=gemini`, `GEMINI_API_KEY` or `GOOGLE_API_KEY`, `KAVETH_MODEL` | generateContent |
+| Local Ollama | `OMNI_PROVIDER=ollama` | Local OpenAI-compatible endpoint; no key |
+| OpenAI / compatible gateways | `OMNI_PROVIDER=openai-compatible`, `OMNI_API_KEY`, `OMNI_MODEL`, optional `OMNI_BASE_URL` | Chat Completions |
+| Anthropic | `OMNI_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`, `OMNI_MODEL` | Messages API |
+| Google Gemini | `OMNI_PROVIDER=gemini`, `GEMINI_API_KEY` or `GOOGLE_API_KEY`, `OMNI_MODEL` | generateContent |
 
 OpenAI-compatible gateways cover many services, but not every provider's proprietary API. Provider credentials are read from environment variables; KAVETH does not save them. Model names and supported capabilities depend on the provider. The default local text model may not support image input; use a local vision model for screenshot analysis.
 
@@ -86,7 +86,7 @@ OpenAI-compatible gateways cover many services, but not every provider's proprie
 Use the dedicated [Termux edition](../docs/TERMUX.md). The first setup sequence installs the repository and invokes the dependency installer:
 
 ~~~bash
-pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/KAVETH-Intelligence-X.git && cd KAVETH-Intelligence-X && bash scripts/install-termux.sh
+pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git && cd OMNI-Intelligence-X && bash scripts/install-termux.sh
 ~~~
 
 Launch the interactive terminal with `kaveth`. It includes diagnostics, routing, source audit, agent prompts, workflow shortcuts, and session-only provider setup. Use `kaveth doctor` for environment checks and `kaveth setup` to rerun the installer. Termux does not guarantee Playwright/Chromium, on-device Ollama, APK packaging, or the proposed Studio workspace.

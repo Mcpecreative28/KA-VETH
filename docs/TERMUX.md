@@ -16,7 +16,7 @@ Install Termux from [F-Droid](https://f-droid.org/packages/com.termux/) or the o
 Paste this entire command into a new Termux session:
 
 ~~~bash
-pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/KAVETH-Intelligence-X.git && cd KAVETH-Intelligence-X && bash scripts/install-termux.sh
+pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git && cd OMNI-Intelligence-X && bash scripts/install-termux.sh
 ~~~
 
 The installer performs the remaining setup:
@@ -33,10 +33,10 @@ If the command stops during package setup, resolve the package-manager issue fir
 
 ### Existing checkout
 
-If `~/KAVETH-Intelligence-X` already exists, do not clone it again:
+If `~/OMNI-Intelligence-X` already exists, do not clone it again:
 
 ~~~bash
-cd ~/KAVETH-Intelligence-X
+cd ~/OMNI-Intelligence-X
 git status
 git pull --ff-only
 bash scripts/install-termux.sh
@@ -119,7 +119,7 @@ kaveth audit --path .
 ## Update KAVETH
 
 ~~~bash
-cd ~/KAVETH-Intelligence-X
+cd ~/OMNI-Intelligence-X
 git status
 git pull --ff-only
 bash scripts/install-termux.sh
@@ -194,7 +194,7 @@ Remove the repository only if you no longer need its files:
 
 ~~~bash
 cd ~
-rm -rf "$HOME/KAVETH-Intelligence-X"
+rm -rf "$HOME/OMNI-Intelligence-X"
 ~~~
 
 The final command permanently deletes the repository folder. It does not uninstall Termux itself.

@@ -1,6 +1,6 @@
 # Agent and Tool Compatibility Matrix
 
-Versioned compatibility guidance for OMNI Intelligence X. A shared instruction format is portable; native discovery, commands, hooks, plugins, MCP configuration, and permissions are host-specific.
+Versioned compatibility guidance for KAVETH. A shared instruction format is portable; native discovery, commands, hooks, plugins, MCP configuration, and permissions are host-specific.
 
 ## Compatibility levels
 
@@ -12,7 +12,7 @@ Versioned compatibility guidance for OMNI Intelligence X. A shared instruction f
 
 ## Host matrix
 
-| Host | Project instructions | Skills / procedures | Native commands and extensions | OMNI status |
+| Host | Project instructions | Skills / procedures | Native commands and extensions | KAVETH status |
 |---|---|---|---|---|
 | Google Antigravity App / CLI / IDE | `AGENTS.md`, `GEMINI.md`, `.agents/rules/*.md` | `.agents/skills/<name>/SKILL.md` | Skills may surface as slash commands; MCP, hooks and plugins are host-specific | Native file layout included; not runtime-tested here |
 | OpenAI Codex CLI / App | `AGENTS.md` | `.agents/skills/<name>/SKILL.md` where supported by the selected Codex surface | Plugin, MCP and CLI capabilities vary by surface/version | Shared entry point and skills included; verify installed Codex version |
@@ -22,7 +22,7 @@ Versioned compatibility guidance for OMNI Intelligence X. A shared instruction f
 | OpenAI API / Agents SDK | Application-defined instructions | Agent Skills directories / hosted skill support depend on API and sandbox configuration | Tools, MCP, Agents SDK and Responses API are distinct surfaces | Portable skills only; application wiring required |
 | Other MCP-compatible agents | Host-specific | Agent Skills standard where implemented | MCP transport and tool schemas must be configured per host | Interoperability target, not blanket certification |
 
-## Shared OMNI locations
+## Shared KAVETH locations
 
 - `AGENTS.md`: canonical repository instructions.
 - `MASTER/SKILL.md`: orchestrator.

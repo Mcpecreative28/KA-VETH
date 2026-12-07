@@ -27,7 +27,15 @@ jobs:
         run: python -m py_compile scripts/validate_repository.py scripts/measure_tokens.py scripts/route_task.py integrations/hermes/omni-interop/__init__.py omni_cli.py omni_runtime.py omni_terminal.py
       - name: Check Termux installer syntax
         run: bash -n scripts/install-termux.sh
-      - name: Smoke-test CLI interface
+      - name: Install the package and smoke-test both command names
+        run: |
+          python -m pip install -e .
+          kaveth --version
+          omni --version
+          kaveth --help
+          kaveth doctor
+        # Keep the module entry point covered for environments that use python -m.
+      - name: Smoke-test module interface
         run: |
           python -m omni_cli --version
           python -m omni_cli --help

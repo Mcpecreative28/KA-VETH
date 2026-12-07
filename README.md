@@ -49,8 +49,8 @@ The instruction library can be read without installing Python or an AI model.
 ### 1. Get the repository
 
 ~~~bash
-git clone https://github.com/Mcpecreative28/KAVETH-Intelligence-X.git
-cd KAVETH-Intelligence-X
+git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git
+cd OMNI-Intelligence-X
 ~~~
 
 Alternatively, download the repository ZIP from GitHub and extract it.
@@ -74,7 +74,7 @@ kaveth --help
 kaveth --version
 ~~~
 
-If the <code>omni</code> command is not found, reopen the terminal and check that your Python Scripts directory is on PATH.
+If the <code>kaveth</code> command is not found, reopen the terminal and check that your Python Scripts directory is on PATH.
 
 ### 3. Start with the instruction library
 
@@ -110,7 +110,7 @@ The model is downloaded separately and uses your computer's resources. The defau
 KAVETH has a dedicated Termux installer and an interactive terminal designed for Android. After installing Termux and waiting for its first-launch setup, run this **single setup sequence** from the empty shell:
 
 ~~~bash
-pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/KAVETH-Intelligence-X.git && cd KAVETH-Intelligence-X && bash scripts/install-termux.sh
+pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git && cd OMNI-Intelligence-X && bash scripts/install-termux.sh
 ~~~
 
 The installer updates Termux packages, installs the required system dependencies, checks Python 3.10+, installs KAVETH, and verifies the command. No root access, API key, or extra Python runtime package is required for the base CLI.
@@ -118,7 +118,7 @@ The installer updates Termux packages, installs the required system dependencies
 Start the KAVETH workspace:
 
 ~~~bash
-omni
+kaveth
 ~~~
 
 The terminal includes system diagnostics, task routing, project audits, agent prompts, workflow shortcuts, and session-only provider setup. Run `kaveth doctor` for environment checks, `kaveth --help` for command reference, or see the **[Termux guide](docs/TERMUX.md)** for first install, updates, troubleshooting, and Android-specific boundaries.
@@ -127,7 +127,7 @@ Termux support covers the Python CLI and its compatible workflows. It does not i
 
 ## CLI usage
 
-Run <code>omni</code> to open the interactive workspace, or <code>kaveth --help</code> for direct commands. <code>kaveth doctor</code> checks the environment; <code>kaveth setup</code> installs or repairs Termux dependencies from a repository checkout.
+Run <code>kaveth</code> to open the interactive workspace, or <code>kaveth --help</code> for direct commands. <code>kaveth doctor</code> checks the environment; <code>kaveth setup</code> installs or repairs Termux dependencies from a repository checkout.
 
 ### Task routing
 
@@ -177,7 +177,7 @@ Capture a page:
 kaveth audit --url https://example.com --visual
 ~~~
 
-The screenshot is saved as <code>omni-audit.png</code> by default. Choose another path with <code>--output</code>:
+The screenshot is saved as <code>kaveth-audit.png</code> by default. Choose another path with <code>--output</code>:
 
 ~~~bash
 kaveth audit --url https://example.com --visual --output ./artifacts/homepage.png

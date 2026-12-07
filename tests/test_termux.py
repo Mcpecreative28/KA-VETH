@@ -22,8 +22,8 @@ class TermuxExperienceTests(unittest.TestCase):
     def test_banner_has_product_identity(self):
         output = io.StringIO()
         omni_terminal.render_banner(output)
-        self.assertIn("OMNI", output.getvalue())
-        self.assertIn("INTELLIGENCE X", output.getvalue())
+        self.assertIn("KAVETH", output.getvalue())
+        self.assertIn("BUILD WITH INTENT", output.getvalue())
 
     def test_doctor_reports_python_requirement(self):
         report = omni_terminal.doctor_report()
