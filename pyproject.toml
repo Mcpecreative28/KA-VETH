@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "omni-intelligence-x"
-version = "4.2.0"
+version = "4.3.0"
 description = "Evidence-led AI developer toolkit and audit CLI"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -18,4 +18,4 @@ browser = ["playwright==1.65.3"]
 omni = "omni_cli:run"
 
 [tool.setuptools]
-py-modules = ["omni_cli", "omni_runtime"]
+py-modules = ["omni_cli", "omni_runtime", "omni_terminal"]
