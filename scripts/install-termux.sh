@@ -1,9 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -eu
 
-REPO_URL="https://github.com/Mcpecreative28/OMNI-Intelligence-X.git"
-REPO_DIR="${OMNI_HOME:-$HOME/OMNI-Intelligence-X}"
-
 if ! command -v pkg >/dev/null 2>&1 || [ -z "${PREFIX:-}" ]; then
   printf '\nThis installer is for Termux. Open it inside the Termux app.\n' >&2
   exit 1
