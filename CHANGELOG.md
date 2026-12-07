@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.2.0 — 2026-12-07
+
+### Added
+- Cross-agent entry points for AGENTS.md, Claude Code, Gemini/Antigravity, and Cursor project rules.
+- Portable Agent Skills and Claude Code native skill adapters for agent interoperability, command routing, orchestration, Cognee memory, Superpowers interoperability, authorized reverse engineering, prompt crawling, and anti-slop/Ponytail practices.
+- Host compatibility matrix with explicit format-compatible vs runtime-tested distinctions.
+- Host-neutral command intent catalogue with permission envelopes and execution status states.
+- Router vocabulary and regression tests for agent platforms, reverse engineering, and prompt-crawling workflows.
+
+### Security and compatibility
+- Reverse engineering and prompt crawling are explicitly limited to owned, public, or authorized targets.
+- External systems (Superpowers, Cognee, Anti-Slop Engineering/Ponytail) remain separately installed; no hidden prompt extraction or security bypass is supported.
+- Platform adapters are not certified runtime integrations until tested against exact host versions.
+
+
 ## 3.1.0 — 2026-12-07
 
 ### Fixed
