@@ -18,7 +18,7 @@ Versioned compatibility guidance for OMNI Intelligence X. A shared instruction f
 | OpenAI Codex CLI / App | `AGENTS.md` | `.agents/skills/<name>/SKILL.md` where supported by the selected Codex surface | Plugin, MCP and CLI capabilities vary by surface/version | Shared entry point and skills included; verify installed Codex version |
 | Cursor | `AGENTS.md`, `.cursor/rules/*.mdc` | `.agents/skills/` and Cursor skill locations, depending on version | Plugin marketplace and MCP are separate capabilities | Cursor rule adapter included; not runtime-tested here |
 | Claude Code | `CLAUDE.md` | `.claude/skills/<name>/SKILL.md` | Skills can be invoked as slash commands; hooks, agents and plugins have separate configuration | Claude entry point and skill adapters included; not runtime-tested here |
-| Hermes Agent | Workspace instructions supported by current configuration | Skill/plugin support depends on Hermes release and plugin loader | Python plugins can register tools, hooks, slash commands, CLI commands, providers, memory and context engines | Integration contract documented; no Hermes plugin shipped or installed |
+| Hermes Agent | Workspace instructions supported by current configuration | Skill/plugin support depends on Hermes release and plugin loader | Native Python plugin registers `/omni` and `omni_command` intent tool | Native adapter package included; CI contract tests, runtime still unverified |
 | OpenAI API / Agents SDK | Application-defined instructions | Agent Skills directories / hosted skill support depend on API and sandbox configuration | Tools, MCP, Agents SDK and Responses API are distinct surfaces | Portable skills only; application wiring required |
 | Other MCP-compatible agents | Host-specific | Agent Skills standard where implemented | MCP transport and tool schemas must be configured per host | Interoperability target, not blanket certification |
 
@@ -62,6 +62,7 @@ Never use the word "supported" to mean "a Markdown file might be readable." Dist
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
 - [Superpowers upstream repository and host installation notes](https://github.com/obra/superpowers)
 - [Hermes Agent plugins](https://hermes-agent.nousresearch.com/docs/user-guide/features/plugins)
+- [Hermes plugin development and command registration](https://hermes-agent.nousresearch.com/docs/guides/build-a-hermes-plugin)
 - [Cognee MCP memory](https://www.cognee.ai/mcp)
 
 Cursor's rule and skill discovery paths change with releases. Verify against the current Cursor documentation and the installed build before treating a path or command as certified.
