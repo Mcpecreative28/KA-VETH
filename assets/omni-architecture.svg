@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="t d">
+<title id="t">OMNI Intelligence X architecture</title><desc id="d">Layered flow from request to master router, domain playbook, specialist skills, evidence and verification.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#07101f"/><stop offset="1" stop-color="#171334"/></linearGradient><linearGradient id="a"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+<rect width="1200" height="620" rx="28" fill="url(#bg)"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif" fill="#f8fafc">
+<text x="64" y="76" font-size="18" letter-spacing="5" fill="#67e8f9">SYSTEM MAP / V2</text><text x="64" y="126" font-size="42" font-weight="700">OMNI Intelligence X</text>
+<g stroke="url(#a)" stroke-width="2" fill="#101f39">
+<rect x="65" y="190" width="220" height="105" rx="16"/><rect x="345" y="190" width="220" height="105" rx="16"/><rect x="625" y="190" width="220" height="105" rx="16"/><rect x="905" y="190" width="230" height="105" rx="16"/>
+<path d="M285 242 H345 M565 242 H625 M845 242 H905" fill="none"/><path d="M333 233 L345 242 L333 251 M613 233 L625 242 L613 251 M893 233 L905 242 L893 251" fill="none"/>
+<rect x="185" y="390" width="250" height="105" rx="16"/><rect x="475" y="390" width="250" height="105" rx="16"/><rect x="765" y="390" width="250" height="105" rx="16"/>
+<path d="M1020 295 V340 H310 V390 M1020 340 H600 V390 M1020 340 H890 V390" fill="none" opacity=".75"/>
+</g>
+<g text-anchor="middle"><text x="175" y="235" font-size="21" font-weight="700">Request</text><text x="175" y="264" font-size="14" fill="#b8c7df">Goal · constraints</text><text x="455" y="235" font-size="21" font-weight="700">Master</text><text x="455" y="264" font-size="14" fill="#b8c7df">Route · prioritize</text><text x="735" y="235" font-size="21" font-weight="700">Domain</text><text x="735" y="264" font-size="14" fill="#b8c7df">30 playbooks</text><text x="1020" y="235" font-size="21" font-weight="700">Specialists</text><text x="1020" y="264" font-size="14" fill="#b8c7df">1,000 specs</text>
+<text x="310" y="435" font-size="20" font-weight="700">Evidence</text><text x="310" y="465" font-size="14" fill="#b8c7df">Sources · data · tools</text><text x="600" y="435" font-size="20" font-weight="700">Verification</text><text x="600" y="465" font-size="14" fill="#b8c7df">Tests · acceptance</text><text x="890" y="435" font-size="20" font-weight="700">Delivery</text><text x="890" y="465" font-size="14" fill="#b8c7df">Result · limits · proof</text></g>
+<text x="600" y="565" text-anchor="middle" font-size="16" fill="#9fb2cf">Selective context · domain-specific methods · evidence-based quality</text>
+</g></svg>
