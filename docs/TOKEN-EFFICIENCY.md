@@ -47,6 +47,10 @@ When the runtime supports prompt caching:
 - Append conversation turns instead of rewriting earlier context when cache reuse matters.
 - Use cache controls and retention only when supported by the active model/API.
 - Measure cached input tokens, cache hit rate, cache write cost, latency, and total cost.
+- Keep the reusable prefix byte-for-byte stable where practical; move timestamps, user-specific data, and per-request instructions after it.
+- Keep tool definitions and ordering stable. Restrict callable tools without rebuilding shared definitions when the provider supports that pattern.
+- Do not assume a cache hit from session continuity alone; inspect provider usage telemetry and cache diagnostics.
+- Compare cache-write costs and retention windows against expected reuse frequency before enabling longer retention.
 
 Caching is runtime/provider-specific. A static Markdown skill file does not itself activate a prompt cache. Never claim cache savings without usage telemetry.
 
