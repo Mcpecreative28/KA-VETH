@@ -105,11 +105,12 @@ def main() -> None:
             if not path.is_file():
                 fail(f"missing {root} adapter skill: {skill}")
             body = path.read_text(encoding="utf-8")
-            if not body.startswith("---\\n") or "name:" not in body.split("---", 2)[1]:
+            if not body.startswith("---\n") or "name:" not in body.split("---", 2)[1]:
                 fail(f"invalid skill frontmatter: {path.relative_to(ROOT)}")
 
     print("PASS: v3 routing, knowledge, evaluation, and context components exist")
-    print("PASS: cross-agent adapters and portable/native skills exist")\n    print("PASS: CLI package and DevTools documentation exist")
+    print("PASS: cross-agent adapters and portable/native skills exist")
+    print("PASS: CLI package and DevTools documentation exist")
 
 if __name__ == "__main__":
     main()
