@@ -2,7 +2,7 @@
 
 <img src="assets/omni-banner.svg" alt="OMNI Intelligence X" width="100%"/>
 
-[![Version](https://img.shields.io/badge/version-3.0.0-6366f1?style=for-the-badge)](CHANGELOG.md) [![Specialist Skills](https://img.shields.io/badge/specialist%20skills-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![Instruction Only](https://img.shields.io/badge/design-instruction--only-0f172a?style=for-the-badge)](MASTER/SKILL.md)
+[![Version](https://img.shields.io/badge/version-3.1.0-6366f1?style=for-the-badge)](CHANGELOG.md) [![Specialist Skills](https://img.shields.io/badge/specialist%20skills-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![Instruction Only](https://img.shields.io/badge/design-instruction--only-0f172a?style=for-the-badge)](MASTER/SKILL.md)
 
 **A modular, evidence-aware instruction system for general-purpose AI work.**
 
@@ -83,6 +83,12 @@ OMNI Intelligence X organizes specialist instructions into a master routing laye
 ![OMNI architecture](assets/omni-architecture.svg)
 
 [Detailed diagrams](docs/ARCHITECTURE-DIAGRAM.md) · [Practical examples](examples/README.md)
+
+## v3.1 reliability update
+
+- Router now matches complete words and phrases instead of unsafe substrings.
+- Route output includes matched terms for explainability.
+- Expanded regression tests cover false positives, ambiguous candidates, explicit overrides, and fallback behavior.
 
 ## v3 operating systems
 
