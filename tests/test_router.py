@@ -45,6 +45,18 @@ class RouterTests(unittest.TestCase):
         result = self.run_router("research a new machine learning model")
         self.assertIn("not semantic understanding", result["limitations"])
 
+    def test_agent_platform_names_route_to_agent_intelligence(self):
+        result = self.run_router("configure Antigravity, Codex, Cursor and Claude Code with Hermes and MCP")
+        self.assertEqual(result["selected"]["domain"], "agent-intelligence")
+
+    def test_authorized_reverse_engineering_routes_to_cybersecurity(self):
+        result = self.run_router("perform reverse engineering and binary analysis")
+        self.assertEqual(result["selected"]["domain"], "cybersecurity")
+
+    def test_prompt_crawler_routes_to_research(self):
+        result = self.run_router("build a prompt crawler for a public prompt corpus")
+        self.assertEqual(result["selected"]["domain"], "research-discovery")
+
     def test_json_is_parseable_and_has_loading_plan(self):
         result = self.run_router("create an animation storyboard")
         self.assertIsInstance(result["loading_plan"], list)
