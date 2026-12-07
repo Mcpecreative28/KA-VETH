@@ -75,7 +75,8 @@ def main() -> None:
 
     for required in ("docs/ADAPTIVE-ROUTING.md", "docs/PERSISTENT-KNOWLEDGE.md",
                      "docs/SELF-EVALUATION.md", "docs/CONTEXT-BUDGET.md",
-                     "templates/PROJECT-STATE.template.md", "scripts/route_task.py"):
+                     "templates/PROJECT-STATE.template.md", "scripts/route_task.py",
+                     "tests/test_router.py"):
         if not (ROOT / required).is_file():
             fail(f"required v3 component missing: {required}")
 
