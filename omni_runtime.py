@@ -42,7 +42,7 @@ def _openai_compatible(prompt, model, base, key, image):
         part=_image_part(image)
         content.append({"type":"image_url","image_url":{"url":f"data:{part['mime']};base64,{part['data']}"}})
     headers={"Authorization":f"Bearer {key}"} if key else {}
-    data=_post(base.rstrip("/")+"/chat/completions",{"model":model,"messages":[{"role":"system","content":"You are KAVETH, an evidence-led development agent. Distinguish observations, inferences, and unknowns. Never invent execution or test results."},{"role":"user","content":content}]},headers)
+    data=_post(base.rstrip("/")+"/chat/completions",{"model":model,"messages":[{"role":"system","content":"You are OMNI, an evidence-led development agent. Distinguish observations, inferences, and unknowns. Never invent execution or test results."},{"role":"user","content":content}]},headers)
     return data["choices"][0]["message"]["content"]
 
 
@@ -51,7 +51,7 @@ def _anthropic(prompt, model, key, image):
     if image:
         part=_image_part(image)
         content.append({"type":"image","source":{"type":"base64","media_type":part["mime"],"data":part["data"]}})
-    data=_post("https://api.anthropic.com/v1/messages",{"model":model,"max_tokens":4096,"system":"You are KAVETH, an evidence-led development agent. Distinguish observations, inferences, and unknowns. Never invent execution or test results.","messages":[{"role":"user","content":content}]},{"x-api-key":key,"anthropic-version":"2023-06-01"})
+    data=_post("https://api.anthropic.com/v1/messages",{"model":model,"max_tokens":4096,"system":"You are OMNI, an evidence-led development agent. Distinguish observations, inferences, and unknowns. Never invent execution or test results.","messages":[{"role":"user","content":content}]},{"x-api-key":key,"anthropic-version":"2023-06-01"})
     return "\n".join(x.get("text","") for x in data.get("content",[]) if x.get("type")=="text")
 
 
@@ -61,7 +61,7 @@ def _gemini(prompt, model, key, image):
         part=_image_part(image)
         parts.append({"inline_data":{"mime_type":part["mime"],"data":part["data"]}})
     url=f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model,safe='')}:generateContent?key={urllib.parse.quote(key)}"
-    data=_post(url,{"systemInstruction":{"parts":[{"text":"You are KAVETH, an evidence-led development agent. Distinguish observations, inferences, and unknowns. Never invent execution or test results."}]},"contents":[{"role":"user","parts":parts}],"generationConfig":{"maxOutputTokens":4096}}, {})
+    data=_post(url,{"systemInstruction":{"parts":[{"text":"You are OMNI, an evidence-led development agent. Distinguish observations, inferences, and unknowns. Never invent execution or test results."}]},"contents":[{"role":"user","parts":parts}],"generationConfig":{"maxOutputTokens":4096}}, {})
     return "\n".join(x.get("text","") for x in data["candidates"][0]["content"]["parts"] if "text" in x)
 
 

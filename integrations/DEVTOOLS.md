@@ -86,7 +86,7 @@ OpenAI-compatible gateways cover many services, but not every provider's proprie
 Use the dedicated [Termux edition](../docs/TERMUX.md). The first setup sequence installs the repository and invokes the dependency installer:
 
 ~~~bash
-pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/KA-VETH.git && cd KA-VETH && bash scripts/install-termux.sh
+pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git && cd OMNI-Intelligence-X && bash scripts/install-termux.sh
 ~~~
 
 Launch the interactive terminal with `kaveth`. It includes diagnostics, routing, source audit, agent prompts, workflow shortcuts, and session-only provider setup. Use `kaveth doctor` for environment checks and `kaveth setup` to rerun the installer. Termux does not guarantee Playwright/Chromium, on-device Ollama, APK packaging, or the proposed Studio workspace.

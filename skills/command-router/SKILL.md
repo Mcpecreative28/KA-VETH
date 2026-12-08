@@ -1,9 +1,17 @@
 ---
-name: omni-command-router
+name: kaveth-command-router
 description: Parse slash commands, natural-language task aliases, agent CLI requests, and tool commands into safe, bounded KAVETH workflows.
 ---
 
 # Command Router
+
+## Canonical CLI
+- kaveth --help: list commands.
+- kaveth doctor: inspect runtime and compatibility availability.
+- kaveth skills: list specialist divisions.
+- kaveth playbooks: list domain playbooks.
+- kaveth route <task>: advisory routing, currently delegated to Python.
+- kaveth audit and kaveth agent: compatibility commands currently bridged to Python.
 
 ## Resolution
 - Normalize only the command alias; preserve argument data.

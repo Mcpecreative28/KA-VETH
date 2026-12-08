@@ -5,14 +5,16 @@ Canonical project instructions. Keep this file concise; detailed procedures belo
 ## Project identity and compatibility
 - Canonical repository: `Mcpecreative28/KA-VETH`.
 - Canonical product name: `KAVETH`.
+- Rust is the primary CLI implementation. Python remains a compatibility layer for provider adapters and advanced workflows until parity ports are tested.
 - Existing `omni_*` Python modules, `omni` CLI alias, `OMNI_*` environment variables, and `omni-*` specialist identifiers are compatibility interfaces. Do not rename them without a separately tested migration.
 
 ## Bootstrap
-1. Read `MASTER/SKILL.md`.
-2. Identify the outcome, non-goals, constraints, and acceptance criteria.
-3. Use `python scripts/route_task.py "<task>" --json` only as an advisory domain hint.
-4. Load one relevant playbook from `PLAYBOOKS/` and the minimum specialist sections from `DIVISIONS/`.
-5. Consult `integrations/PLATFORM-MATRIX.md` before assuming host-specific commands, hooks, MCP tools, or permissions.
+1. Treat the Rust CLI as the canonical command entry point. Read docs/RUST-MIGRATION.md before porting runtime code.
+2. Read `MASTER/SKILL.md`.
+3. Identify the outcome, non-goals, constraints, and acceptance criteria.
+4. Use `kaveth route "<task>"` as an advisory domain hint; the current router remains in the Python compatibility layer.
+5. Load one relevant playbook from `PLAYBOOKS/` and the minimum specialist sections from `DIVISIONS/`.
+6. Consult `integrations/PLATFORM-MATRIX.md` before assuming host-specific commands, hooks, MCP tools, or permissions.
 
 ## Execution contract
 - Inspect repository state, project instructions, manifests, tests, CI, and nearby code before editing.

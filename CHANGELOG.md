@@ -1,5 +1,21 @@
 # Changelog
 
+## 4.5.0 — 2026-12-08
+
+### Added
+- Introduced a Rust-first CLI binary with native help, version, diagnostics, and skill/playbook discovery.
+- Added a staged Python-to-Rust migration plan with compatibility boundaries and parity gates.
+- Added a Rust engineering skill and updated the canonical command-router skill.
+
+### Changed
+- Rust is now the primary command entry point for simple local commands.
+- Existing AI provider adapters, advanced audits, and agent workflows remain available through an explicit Python compatibility bridge.
+- Aligned package and CLI release metadata at 4.5.0.
+
+### Compatibility
+- Preserved existing command intent, omni aliases, OMNI_* environment variables, and specialist identifiers.
+- This is not yet a complete Rust runtime migration.
+
 ## 4.4.1 — 2026-12-08
 
 - Aligned repository links, clone commands, and Android/Termux paths with `Mcpecreative28/KA-VETH`.

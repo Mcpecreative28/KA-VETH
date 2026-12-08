@@ -2,7 +2,7 @@
 
 <img src="assets/kaveth-banner.webp" alt="KAVETH" width="100%"/>
 
-[![CI](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml) [![CodeQL](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml) [![Version](https://img.shields.io/badge/version-4.4.1-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Specifications](https://img.shields.io/badge/specialist%20specifications-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=for-the-badge)](LICENSE)
+[![CI](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml) [![CodeQL](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml) [![Version](https://img.shields.io/badge/version-4.5.0-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Specifications](https://img.shields.io/badge/specialist%20specifications-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=for-the-badge)](LICENSE)
 
 **A modular AI operating library with a local-first developer terminal.**
 
@@ -14,7 +14,7 @@
 
 ## What is KAVETH?
 
-KAVETH is an open-source collection of structured AI instructions, domain workflows, specialist specifications, evaluation protocols, and a practical Python command-line toolkit.
+KAVETH is an open-source collection of structured AI instructions, domain workflows, specialist specifications, evaluation protocols, and a Rust-first command-line toolkit with Python compatibility adapters.
 
 It helps an AI agent choose a suitable method, work within explicit boundaries, and verify claims against available evidence.
 
@@ -39,7 +39,8 @@ The 1,000 entries are specialist specifications—not 1,000 independently traine
 
 ### Requirements
 
-- Python 3.10 or newer.
+- Rust 1.74 or newer and Cargo for the native CLI.
+- Python 3.10 or newer for compatibility commands such as provider-backed agents and advanced audits.
 - Git, if you want to clone the repository.
 - For local AI responses: [Ollama](https://ollama.com/) and enough RAM/VRAM and disk space for your chosen model.
 - Internet access for installation, model downloads, and optional remote providers.
@@ -58,7 +59,7 @@ Alternatively, download the repository ZIP from GitHub and extract it.
 ### 2. Install the CLI
 
 ~~~bash
-python -m pip install -e .
+cargo install --path .
 ~~~
 
 If your system uses <code>python3</code>:
@@ -74,7 +75,7 @@ kaveth --help
 kaveth --version
 ~~~
 
-If the <code>kaveth</code> command is not found, reopen the terminal and check that your Python Scripts directory is on PATH.
+If the <code>kaveth</code> command is not found, ensure <code>~/.cargo/bin</code> is on PATH. See [Rust migration and installation](docs/RUST-MIGRATION.md).
 
 ### 3. Start with the instruction library
 
@@ -113,7 +114,7 @@ KAVETH has a dedicated Termux installer and an interactive terminal designed for
 pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/KA-VETH.git && cd KA-VETH && bash scripts/install-termux.sh
 ~~~
 
-The installer updates Termux packages, installs the required system dependencies, checks Python 3.10+, installs KAVETH, and verifies the command. No root access, API key, or extra Python runtime package is required for the base CLI.
+The installer installs Rust/Cargo and Python, builds the native Rust CLI, installs compatibility workflows, and verifies the command. No root access, API key, or extra Python runtime package is required for the base CLI.
 
 Start the KAVETH workspace:
 
@@ -123,11 +124,11 @@ kaveth
 
 The terminal includes system diagnostics, task routing, project audits, agent prompts, workflow shortcuts, and session-only provider setup. Run `kaveth doctor` for environment checks, `kaveth --help` for command reference, or see the **[Termux guide](docs/TERMUX.md)** for first install, updates, troubleshooting, and Android-specific boundaries.
 
-Termux support covers the Python CLI and its compatible workflows. It does not imply that desktop Playwright/Chromium, on-device Ollama, Android APK packaging, or the proposed Studio workspace are installed or supported automatically. Agent inference needs a reachable local model endpoint or the user's own remote provider credentials. The terminal never saves API keys to disk.
+Termux builds the Rust CLI locally and uses Python only for compatibility workflows not yet ported. It does not imply that desktop Playwright/Chromium, on-device Ollama, Android APK packaging, or the proposed Studio workspace are installed or supported automatically. Agent inference needs a reachable local model endpoint or the user's own remote provider credentials. The terminal never saves API keys to disk.
 
 ## CLI usage
 
-Run <code>kaveth</code> to open the interactive workspace, or <code>kaveth --help</code> for direct commands. <code>kaveth doctor</code> checks the environment; <code>kaveth setup</code> installs or repairs Termux dependencies from a repository checkout.
+Run <code>kaveth --help</code> for the Rust CLI. Use <code>kaveth doctor</code>, <code>kaveth skills</code>, and <code>kaveth playbooks</code> for native commands. The interactive workspace remains a Python compatibility command. <code>kaveth doctor</code> checks the environment; <code>kaveth setup</code> installs or repairs Termux dependencies from a repository checkout.
 
 ### Task routing
 
@@ -348,6 +349,7 @@ An instruction or adapter file being present does not mean the external applicat
 
 | Document | What it covers |
 |---|---|
+| [Rust migration guide](docs/RUST-MIGRATION.md) | Rust CLI install, command ownership, Python compatibility boundary, and staged porting plan |
 | [Getting Started](docs/GETTING-STARTED.md) | Cross-platform setup, first commands, agent integration, provider configuration, and updates |
 | [CLI & DevTools guide](integrations/DEVTOOLS.md) | Commands, optional browser setup, provider configuration, and audit boundaries |
 | [Android / Termux guide](docs/TERMUX.md) | F-Droid installation, Android setup, commands, providers, updates, and troubleshooting |
@@ -381,9 +383,12 @@ The [Studio architecture document](docs/STUDIO-ARCHITECTURE.md) describes a poss
 
 ## Development and tests
 
-Install the package in editable mode, then run:
+Build and test the Rust CLI, then test the Python compatibility layer:
 
 ~~~bash
+cargo fmt --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --locked
 python -m pip install -e .
 python -m unittest discover -s tests -v
 python -m py_compile omni_cli.py omni_runtime.py
