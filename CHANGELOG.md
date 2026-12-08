@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.5.0 — 2026-12-08
+
+- Added Rust-first CLI for help, version, diagnostics, and skills/playbook discovery.
+- Added staged Rust migration guide and Rust engineering skill.
+- Kept provider adapters and advanced workflows in Python compatibility layer pending parity ports.
+- Preserved omni command aliases and OMNI_* environment variables.
+
+
 ## 4.4.0 — 2026-12-08
 
 ### Changed

@@ -14,7 +14,8 @@ The Markdown library can be used without Python, an API key, an account, or a mo
 
 ## 2. Requirements
 
-- Python 3.10 or newer for the CLI.
+- Rust 1.74 or newer and Cargo for the native CLI.
+- Python 3.10 or newer for compatibility commands (provider adapters and advanced workflows).
 - Git for cloning and updating.
 - A model endpoint only for model-backed agent responses.
 - Optional Playwright and Chromium for browser screenshots.
@@ -22,29 +23,29 @@ The Markdown library can be used without Python, an API key, an account, or a mo
 ## 3. Clone the repository
 
 ~~~bash
-git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git
+git clone https://github.com/Mcpecreative28/KA-VETH.git
 cd OMNI-Intelligence-X
 ~~~
 
 A ZIP download is sufficient for read-only use. Git is needed for updates.
 
-## 4. Install in an isolated environment
+## 4. Install the Rust CLI
 
-### Linux / macOS
+### All platforms
+
+~~~bash
+cargo install --path .
+~~~
+
+Alternatively, build with cargo build --release. Ensure ~/.cargo/bin is on PATH.
+
+### Python compatibility layer
+
+Provider adapters and advanced workflows still use Python in this release. Install them in an isolated environment:
 
 ~~~bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e .
-~~~
-
-### Windows PowerShell
-
-~~~powershell
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
 python -m pip install -e .
 ~~~
 
@@ -61,6 +62,8 @@ If script activation is restricted, call the environment's interpreter directly:
 kaveth --version
 kaveth --help
 kaveth doctor
+kaveth skills
+kaveth playbooks
 ~~~
 
 The legacy `omni` command remains available for compatibility.
@@ -141,6 +144,9 @@ Review local changes before pulling. Do not discard local work to resolve a conf
 ## 10. Verify changes
 
 ~~~bash
+cargo fmt --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --locked
 python -m unittest discover -s tests -v
 python scripts/validate_repository.py
 python -m py_compile omni_cli.py omni_runtime.py omni_terminal.py

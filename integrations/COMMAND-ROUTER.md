@@ -1,4 +1,4 @@
-# OMNI Command Router
+# KAVETH Command Router
 
 ## Command contract
 
