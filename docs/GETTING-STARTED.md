@@ -14,8 +14,7 @@ The Markdown library can be used without Python, an API key, an account, or a mo
 
 ## 2. Requirements
 
-- Rust 1.74 or newer and Cargo for the native CLI.
-- Python 3.10 or newer for compatibility commands (provider adapters and advanced workflows).
+- Python 3.10 or newer for the CLI.
 - Git for cloning and updating.
 - A model endpoint only for model-backed agent responses.
 - Optional Playwright and Chromium for browser screenshots.
@@ -23,29 +22,29 @@ The Markdown library can be used without Python, an API key, an account, or a mo
 ## 3. Clone the repository
 
 ~~~bash
-git clone https://github.com/Mcpecreative28/KA-VETH.git
-cd KA-VETH
+git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git
+cd OMNI-Intelligence-X
 ~~~
 
 A ZIP download is sufficient for read-only use. Git is needed for updates.
 
-## 4. Install the Rust CLI
+## 4. Install in an isolated environment
 
-### All platforms
-
-~~~bash
-cargo install --path .
-~~~
-
-Alternatively, build with cargo build --release. Ensure ~/.cargo/bin is on PATH.
-
-### Python compatibility layer
-
-Provider adapters and advanced workflows still use Python in this release. Install them in an isolated environment:
+### Linux / macOS
 
 ~~~bash
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e .
+~~~
+
+### Windows PowerShell
+
+~~~powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 python -m pip install -e .
 ~~~
 
@@ -62,8 +61,6 @@ If script activation is restricted, call the environment's interpreter directly:
 kaveth --version
 kaveth --help
 kaveth doctor
-kaveth skills
-kaveth playbooks
 ~~~
 
 The legacy `omni` command remains available for compatibility.
@@ -144,9 +141,6 @@ Review local changes before pulling. Do not discard local work to resolve a conf
 ## 10. Verify changes
 
 ~~~bash
-cargo fmt --check
-cargo clippy --all-targets --all-features -- -D warnings
-cargo test --locked
 python -m unittest discover -s tests -v
 python scripts/validate_repository.py
 python -m py_compile omni_cli.py omni_runtime.py omni_terminal.py
@@ -157,4 +151,4 @@ Run checks from the repository root. Report failures as failures; do not change 
 
 ## Scope and limitations
 
-KAVETH is an instruction library and Rust-first local developer CLI. Provider-backed agent workflows and selected audits still use a Python compatibility layer; see the Rust migration guide. It is not a foundation model, graphical IDE, autonomous multi-agent runtime, APK builder, hosted AI service, or security certification. Agent workflows generate model responses and proposals; apply changes using the host's authorized development tools.
+KAVETH is an instruction library and local-first Python developer toolkit. It is not a foundation model, graphical IDE, autonomous multi-agent runtime, APK builder, hosted AI service, or security certification. Agent workflows generate model responses and proposals; apply changes using the host's authorized development tools.

@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 
-VERSION = "4.5.0"
+VERSION = "4.3.1"
 RESET = "\033[0m"
 ACCENT = "\033[38;5;173m"
 MUTED = "\033[38;5;245m"

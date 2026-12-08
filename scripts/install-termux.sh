@@ -26,12 +26,9 @@ pkg update
 
 echo "[2/4] Installing required system packages..."
 pkg upgrade -y
-pkg install -y git rust python python-pip nano curl termux-tools
+pkg install -y git python python-pip nano curl termux-tools
 
-echo "[3/5] Checking Rust and Python toolchains..."
-rustc --version
-cargo --version
-
+echo "[3/4] Checking Python and installing KAVETH..."
 python - <<'PY'
 import sys
 if sys.version_info < (3, 10):
@@ -39,14 +36,9 @@ if sys.version_info < (3, 10):
 print("Python", sys.version.split()[0], "OK")
 PY
 
-echo "[4/5] Building and installing the Rust CLI..."
-cargo build --release
-install -Dm755 target/release/kaveth "$PREFIX/bin/kaveth"
-
-echo "[5/5] Installing Python compatibility workflows..."
 python -m pip install -e .
 
-echo "Verifying installation..."
+echo "[4/4] Verifying installation..."
 if command -v kaveth >/dev/null 2>&1; then
   kaveth --version
 elif command -v omni >/dev/null 2>&1; then

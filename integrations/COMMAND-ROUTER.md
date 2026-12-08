@@ -1,40 +1,27 @@
-# KAVETH Command Router
+# OMNI Command Router
 
-## Canonical CLI
+## Command contract
 
-| Command | Purpose | Runtime |
-|---|---|---|
-| kaveth --help | Show command reference | Rust |
-| kaveth --version | Print version | Rust |
-| kaveth doctor | Inspect checkout and runtime availability | Rust |
-| kaveth skills | List specialist divisions | Rust |
-| kaveth playbooks | List domain playbooks | Rust |
-| kaveth route <task> | Advisory domain routing | Python compatibility bridge |
-| kaveth audit ... | Source and website audit | Python compatibility bridge |
-| kaveth agent ... | Model-backed agent workflow | Python compatibility bridge |
-| kaveth termux / start | Interactive legacy workspace | Python compatibility bridge |
-| kaveth setup | Legacy Termux dependency setup | Python compatibility bridge |
+Commands are intent aliases, not a universal shell syntax. Invoke them as slash skills, agent prompts, CLI subcommands, or workflow names only when the host supports that form. Never assume a command exists because it appears in this catalogue.
 
-Commands are intent aliases, not a universal shell syntax. Invoke slash aliases only when the host supports them. Never assume a command exists because it appears in this catalogue.
-
-## Agent command intents
+## Core command intents
 
 | Intent | Alias | Required procedure | Default mode |
 |---|---|---|---|
-| Route a task | /kaveth-route (/omni-route legacy) | Master router + adaptive router | Read-only |
-| Plan a task | /kaveth-plan (/omni-plan legacy) | Define scope, dependencies, acceptance tests | Read-only |
-| Research | /kaveth-research (/omni-research legacy) | Evidence and freshness protocol | Read-only |
-| Build | /kaveth-build (/omni-build legacy) | Contract, tests, minimal implementation, review | Write with user request |
-| Debug | /kaveth-debug (/omni-debug legacy) | Reproduce, isolate root cause, regression test | Write with user request |
-| Review | /kaveth-review (/omni-review legacy) | Independent diff and security review | Read-only |
-| Audit security | /kaveth-security (/omni-security legacy) | Threat model, authorization, safe validation | Read-only unless authorized |
-| Reverse engineer | /kaveth-reverse (/omni-reverse legacy) | Authorized reverse-engineering workflow | Read-only by default |
-| Crawl prompts | /kaveth-prompt-crawl (/omni-prompt-crawl legacy) | Authorized prompt corpus indexing | Read-only |
-| Compact context | /kaveth-compact (/omni-compact legacy) | Preserve decisions, constraints, provenance, open work | Read-only |
-| Memory | /kaveth-memory (/omni-memory legacy) | Memory policy and optional connector | Read-only unless explicit save approval |
-| Delegate | /kaveth-delegate (/omni-delegate legacy) | Bounded subtask, tool allowlist, return schema | Requires host subagent support |
-| Verify | /kaveth-verify (/omni-verify legacy) | Tests, independent oracle, evidence report | Read-only |
-| Release | /kaveth-release (/omni-release legacy) | Changelog, version, tests, approval, release notes | Approval required |
+| Route a task | `/omni-route` | Master router + adaptive router | Read-only |
+| Plan a task | `/omni-plan` | Define scope, dependencies, acceptance tests | Read-only |
+| Research | `/omni-research` | Evidence and freshness protocol | Read-only |
+| Build | `/omni-build` | Contract, tests, minimal implementation, review | Write with user request |
+| Debug | `/omni-debug` | Reproduce, isolate root cause, regression test | Write with user request |
+| Review | `/omni-review` | Independent diff and security review | Read-only |
+| Audit security | `/omni-security` | Threat model, authorization, safe validation | Read-only unless authorized |
+| Reverse engineer | `/omni-reverse` | Authorized RE workflow | Read-only by default |
+| Crawl prompts | `/omni-prompt-crawl` | Authorized prompt corpus indexing | Read-only |
+| Compact context | `/omni-compact` | Preserve decisions, constraints, provenance, open work | Read-only |
+| Memory | `/omni-memory` | Memory policy and optional Cognee connector | Read-only unless explicit save approval |
+| Delegate | `/omni-delegate` | Bounded subtask, tool allowlist, return schema | Requires host subagent support |
+| Verify | `/omni-verify` | Tests, independent oracle, evidence report | Read-only |
+| Release | `/omni-release` | Changelog, version, tests, approval, release notes | Approval required |
 
 ## All-command policy
 
@@ -43,13 +30,18 @@ Commands are intent aliases, not a universal shell syntax. Invoke slash aliases 
 3. Check host capability and permissions before execution.
 4. Route to one primary playbook and only necessary specialist skills.
 5. Apply safety, budget, timeout, retry, and stop conditions.
-6. Produce status: PLANNED, ATTEMPTED, COMPLETED, FAILED, or NOT VERIFIED.
+6. Produce structured output with status: `PLANNED`, `ATTEMPTED`, `COMPLETED`, `FAILED`, or `NOT VERIFIED`.
 7. Never emulate unavailable native commands by pretending they ran.
 
 ## Agent delegation envelope
 
-Every delegated task must specify objective, scope, non-goals, allowed files/tools/network domains, permissions, inputs and provenance, output schema, acceptance tests, budget, deadline, concurrency limit, stop condition, and unresolved risks.
+Every delegated task must specify:
+- `task_id`, objective, scope, non-goals
+- Allowed files, tools, and network domains
+- Read/write permissions and approval requirements
+- Inputs and source provenance
+- Output schema and acceptance tests
+- Budget, deadline, concurrency limit, stop condition
+- Required handoff: changed files, evidence, unresolved risks
 
 The coordinator remains accountable for integration and independent verification. Parallel agents must not concurrently edit the same files without an explicit conflict strategy.
-
-The /omni-* names remain compatibility aliases for existing host configurations. New integrations should prefer /kaveth-*.

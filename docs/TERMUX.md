@@ -7,7 +7,7 @@ KAVETH provides a dedicated installer and interactive terminal for Android. The 
 - Android 7.0 or newer with a supported Termux build.
 - Internet access for the initial package and repository downloads.
 - Enough free internal storage for Python, Git, the KAVETH checkout, and any optional model server.
-- Rust/Cargo and Python 3.10+ (installed by the KAVETH setup script).
+- Python 3.10 or newer (installed by the KAVETH setup script).
 
 Install Termux from [F-Droid](https://f-droid.org/packages/com.termux/) or the official [Termux GitHub releases](https://github.com/termux/termux-app/releases). Keep Termux and its add-ons on the same distribution source; their APK signatures are not interchangeable. Wait for the first-launch bootstrap to finish before running commands. [Official installation details](https://github.com/termux/termux-app#installation).
 
@@ -16,16 +16,16 @@ Install Termux from [F-Droid](https://f-droid.org/packages/com.termux/) or the o
 Paste this entire command into a new Termux session:
 
 ~~~bash
-pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/KA-VETH.git && cd KA-VETH && bash scripts/install-termux.sh
+pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git && cd OMNI-Intelligence-X && bash scripts/install-termux.sh
 ~~~
 
 The installer performs the remaining setup:
 
 1. Updates Termux package indexes and installed packages.
 2. Installs Git, Python, pip, nano, curl, and Termux tools.
-3. Installs Rust/Cargo and Python 3.10+.
-4. Builds and installs the native Rust CLI.
-5. Installs Python compatibility workflows and verifies the command.
+3. Checks that Python is 3.10 or newer.
+4. Installs KAVETH from the checked-out repository.
+5. Verifies the installed CLI version.
 
 The installer is safe to re-run from the repository root. It does not erase projects, reset Git changes, request root, install a model, or store provider credentials.
 
@@ -33,10 +33,10 @@ If the command stops during package setup, resolve the package-manager issue fir
 
 ### Existing checkout
 
-If `~/KA-VETH` already exists, do not clone it again:
+If `~/OMNI-Intelligence-X` already exists, do not clone it again:
 
 ~~~bash
-cd ~/KA-VETH
+cd ~/OMNI-Intelligence-X
 git status
 git pull --ff-only
 bash scripts/install-termux.sh
@@ -119,7 +119,7 @@ kaveth audit --path .
 ## Update KAVETH
 
 ~~~bash
-cd ~/KA-VETH
+cd ~/OMNI-Intelligence-X
 git status
 git pull --ff-only
 bash scripts/install-termux.sh
@@ -172,7 +172,7 @@ git --version
 
 | Capability | Termux status |
 |---|---|
-| KAVETH Rust CLI (help, version, doctor, skills, playbooks) | Supported by this repository's Python requirements |
+| KAVETH Python CLI, terminal menu, diagnostics | Supported by this repository's Python requirements |
 | Task routing and static source audit | Supported |
 | Basic HTTP website audit | Supported when the site is reachable |
 | Model-backed agent responses | Requires a reachable compatible model endpoint or user-provided remote credentials |
@@ -180,14 +180,13 @@ git --version
 | Playwright + desktop Chromium | Not guaranteed on Android |
 | Visual Studio workspace, Android APK packaging, public hosting | Not implemented by the current CLI |
 
-The Rust CLI has no third-party crate dependencies. Python remains installed for compatibility commands. Optional browser capture is desktop-oriented and is not part of the Termux installer.
+The CLI has no mandatory third-party Python runtime dependencies. Optional browser capture is desktop-oriented and is not part of the Termux installer.
 
 ## Remove KAVETH
 
 Uninstall the Python package:
 
 ~~~bash
-cargo uninstall kaveth
 python -m pip uninstall kaveth
 ~~~
 
@@ -195,7 +194,7 @@ Remove the repository only if you no longer need its files:
 
 ~~~bash
 cd ~
-rm -rf "$HOME/KA-VETH"
+rm -rf "$HOME/OMNI-Intelligence-X"
 ~~~
 
 The final command permanently deletes the repository folder. It does not uninstall Termux itself.
