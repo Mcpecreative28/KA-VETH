@@ -2,7 +2,7 @@
 
 <img src="assets/kaveth-banner.webp" alt="KAVETH" width="100%"/>
 
-[![CI](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/validate.yml) [![CodeQL](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/OMNI-Intelligence-X/actions/workflows/codeql.yml) [![Version](https://img.shields.io/badge/version-4.4.0-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Specifications](https://img.shields.io/badge/specialist%20specifications-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=for-the-badge)](LICENSE)
+[![CI](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml) [![CodeQL](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml) [![Version](https://img.shields.io/badge/version-4.4.1-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Specifications](https://img.shields.io/badge/specialist%20specifications-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=for-the-badge)](LICENSE)
 
 **A modular AI operating library with a local-first developer terminal.**
 
@@ -49,8 +49,8 @@ The instruction library can be read without installing Python or an AI model.
 ### 1. Get the repository
 
 ~~~bash
-git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git
-cd OMNI-Intelligence-X
+git clone https://github.com/Mcpecreative28/KA-VETH.git
+cd KA-VETH
 ~~~
 
 Alternatively, download the repository ZIP from GitHub and extract it.
@@ -110,7 +110,7 @@ The model is downloaded separately and uses your computer's resources. The defau
 KAVETH has a dedicated Termux installer and an interactive terminal designed for Android. After installing Termux and waiting for its first-launch setup, run this **single setup sequence** from the empty shell:
 
 ~~~bash
-pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/OMNI-Intelligence-X.git && cd OMNI-Intelligence-X && bash scripts/install-termux.sh
+pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/KA-VETH.git && cd KA-VETH && bash scripts/install-termux.sh
 ~~~
 
 The installer updates Termux packages, installs the required system dependencies, checks Python 3.10+, installs KAVETH, and verifies the command. No root access, API key, or extra Python runtime package is required for the base CLI.
@@ -396,8 +396,8 @@ Browser-related work may also require a working Chromium installation.
 - [Contribution guide](CONTRIBUTING.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Security policy](SECURITY.md)
-- [Report a bug](https://github.com/Mcpecreative28/OMNI-Intelligence-X/issues/new?template=bug-report.yml)
-- [Request a feature](https://github.com/Mcpecreative28/OMNI-Intelligence-X/issues/new?template=feature-request.yml)
+- [Report a bug](https://github.com/Mcpecreative28/KA-VETH/issues/new?template=bug-report.yml)
+- [Request a feature](https://github.com/Mcpecreative28/KA-VETH/issues/new?template=feature-request.yml)
 
 ## Contributing
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.4.1 — 2026-12-08
+
+- Aligned repository links, clone commands, and Android/Termux paths with `Mcpecreative28/KA-VETH`.
+- Replaced the README banner with the owner-supplied 1536 × 576 WebP artwork.
+- Aligned package, CLI, and terminal version identifiers at 4.4.1.
+- Updated agent runtime identity text to KAVETH while preserving `omni_*`, `omni`, and `OMNI_*` compatibility interfaces.
+
+
 ## 4.4.0 — 2026-12-08
 
 ### Changed

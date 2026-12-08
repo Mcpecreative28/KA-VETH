@@ -1,4 +1,4 @@
-# OMNI Command Router
+# KAVETH Command Router
 
 ## Command contract
 
@@ -45,3 +45,6 @@ Every delegated task must specify:
 - Required handoff: changed files, evidence, unresolved risks
 
 The coordinator remains accountable for integration and independent verification. Parallel agents must not concurrently edit the same files without an explicit conflict strategy.
+
+
+The `/omni-*` command names are retained as stable compatibility aliases for existing host configurations. New integrations should use the KAVETH project identity while preserving these command IDs unless the host explicitly supports a safe alias migration.

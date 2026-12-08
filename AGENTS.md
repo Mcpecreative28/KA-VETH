@@ -2,6 +2,11 @@
 
 Canonical project instructions. Keep this file concise; detailed procedures belong in the master skill and focused skill files.
 
+## Project identity and compatibility
+- Canonical repository: `Mcpecreative28/KA-VETH`.
+- Canonical product name: `KAVETH`.
+- Existing `omni_*` Python modules, `omni` CLI alias, `OMNI_*` environment variables, and `omni-*` specialist identifiers are compatibility interfaces. Do not rename them without a separately tested migration.
+
 ## Bootstrap
 1. Read `MASTER/SKILL.md`.
 2. Identify the outcome, non-goals, constraints, and acceptance criteria.

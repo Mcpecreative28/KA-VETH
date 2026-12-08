@@ -3,7 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 
-__version__ = "4.3.1"
+__version__ = "4.4.1"
 
 class Doc(HTMLParser):
     def __init__(self):
@@ -43,7 +43,7 @@ def code_audit(root):
 def web_audit(url):
     out=[]
     try:
-        req=urllib.request.Request(url,headers={"User-Agent":"KAVETH-DevTools/4.3.1","Accept":"text/html,*/*"})
+        req=urllib.request.Request(url,headers={"User-Agent":"KAVETH-DevTools/4.4.1","Accept":"text/html,*/*"})
         with urllib.request.urlopen(req,timeout=20) as r: status,final,headers,body=r.status,r.geturl(),r.headers,r.read(2500000)
     except Exception as e:
         return {"kind":"web-audit","target":url,"findings":[{"severity":"BLOCK","area":"network","message":str(e)}],"status":"BLOCK"}
