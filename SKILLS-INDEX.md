@@ -15,6 +15,11 @@
 - [Rust Engineering](skills/kaveth-rust-engineering/SKILL.md) — safe Rust development and staged Python migration.
 - [Command Router](skills/command-router/SKILL.md) — canonical KAVETH commands and compatibility behavior.
 
+## Engineering Skills
+
+- [Rust Engineering](skills/kaveth-rust-engineering/SKILL.md) — safe Rust development and staged Python migration.
+- [Command Router](skills/command-router/SKILL.md) — canonical KAVETH commands and compatibility behavior.
+
 ## v2 Domain Operating Playbooks
 
 Load the primary domain playbook before selecting narrow specialists. These playbooks add domain-specific workflows and quality gates; they do not replace the specialist catalogue.

@@ -12,6 +12,7 @@ Canonical project instructions. Keep this file concise; detailed procedures belo
 
 ## Execution contract
 - Inspect repository state, project instructions, manifests, tests, CI, and nearby code before editing.
+- Rust is the primary CLI implementation. Python remains a compatibility layer for provider adapters and advanced workflows until parity ports are tested.
 - Preserve existing behavior and public contracts unless the user authorizes a change.
 - Prefer a small, coherent root-cause correction over scattered symptom patches or broad rewrites.
 - Define acceptance criteria and an independent verification method before implementation.

@@ -16,7 +16,7 @@ Install Termux from [F-Droid](https://f-droid.org/packages/com.termux/) or the o
 Paste this entire command into a new Termux session:
 
 ~~~bash
-pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/KA-VETH.git && cd OMNI-Intelligence-X && bash scripts/install-termux.sh
+pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/KA-VETH.git && cd KA-VETH && bash scripts/install-termux.sh
 ~~~
 
 The installer performs the remaining setup:
@@ -47,10 +47,11 @@ Review local changes before pulling. If Git reports modified files or a conflict
 ## Open the KAVETH terminal
 
 ~~~bash
-kaveth
+kaveth --help
+kaveth doctor
 ~~~
 
-The interactive workspace has the following actions:
+The legacy Python interactive workspace (run with kaveth termux) has the following actions:
 
 | Menu | Function |
 |---|---|

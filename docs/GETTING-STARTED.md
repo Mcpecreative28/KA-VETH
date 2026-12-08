@@ -24,7 +24,7 @@ The Markdown library can be used without Python, an API key, an account, or a mo
 
 ~~~bash
 git clone https://github.com/Mcpecreative28/KA-VETH.git
-cd OMNI-Intelligence-X
+cd KA-VETH
 ~~~
 
 A ZIP download is sufficient for read-only use. Git is needed for updates.

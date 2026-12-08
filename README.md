@@ -27,7 +27,7 @@ It helps an AI agent choose a suitable method, work within explicit boundaries, 
 | Master operating instructions | Task interpretation, routing, precedence, safety, and verification |
 | 30 domain playbooks | Repeatable workflows, failure modes, and quality gates |
 | 1,000 specialist specifications | Narrow task methods grouped into 30 domain packs |
-| Interactive terminal + Python CLI | Guided workspace, diagnostics, task routing, source-pattern checks, website checks, agent prompts |
+| Rust-first CLI + Python compatibility layer | Guided workspace, diagnostics, task routing, source-pattern checks, website checks, agent prompts |
 | Local-first model runtime | Ollama by default; remote providers are optional |
 | Provider adapters | Ollama, Anthropic Messages, Google Gemini, and OpenAI-compatible Chat Completions |
 | Agent integrations | Shared instructions and adapters for selected coding-agent environments |
@@ -51,7 +51,7 @@ The instruction library can be read without installing Python or an AI model.
 
 ~~~bash
 git clone https://github.com/Mcpecreative28/KA-VETH.git
-cd OMNI-Intelligence-X
+cd KA-VETH
 ~~~
 
 Alternatively, download the repository ZIP from GitHub and extract it.
@@ -111,16 +111,21 @@ The model is downloaded separately and uses your computer's resources. The defau
 KAVETH has a dedicated Termux installer and an interactive terminal designed for Android. After installing Termux and waiting for its first-launch setup, run this **single setup sequence** from the empty shell:
 
 ~~~bash
-pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/KA-VETH.git && cd OMNI-Intelligence-X && bash scripts/install-termux.sh
+pkg update && pkg install -y git && git clone https://github.com/Mcpecreative28/KA-VETH.git && cd KA-VETH && bash scripts/install-termux.sh
 ~~~
 
 The installer installs Rust/Cargo and Python, builds the native Rust CLI, installs compatibility workflows, and verifies the command. No root access, API key, or extra Python runtime package is required for the base CLI.
 
-Start the KAVETH workspace:
+Start with the native Rust commands:
 
 ~~~bash
-kaveth
+kaveth --help
+kaveth doctor
+kaveth skills
+kaveth playbooks
 ~~~
+
+The interactive legacy workspace is available with `kaveth termux` and still uses the Python compatibility layer.
 
 The terminal includes system diagnostics, task routing, project audits, agent prompts, workflow shortcuts, and session-only provider setup. Run `kaveth doctor` for environment checks, `kaveth --help` for command reference, or see the **[Termux guide](docs/TERMUX.md)** for first install, updates, troubleshooting, and Android-specific boundaries.
 
@@ -128,7 +133,7 @@ Termux builds the Rust CLI locally and uses Python only for compatibility workfl
 
 ## CLI usage
 
-Run <code>kaveth --help</code> for the Rust CLI. Use <code>kaveth doctor</code>, <code>kaveth skills</code>, and <code>kaveth playbooks</code> for native commands. The interactive workspace remains a Python compatibility command. <code>kaveth doctor</code> checks the environment; <code>kaveth setup</code> installs or repairs Termux dependencies from a repository checkout.
+Run <code>kaveth --help</code> for the Rust CLI. Use <code>kaveth doctor</code>, <code>kaveth skills</code>, and <code>kaveth playbooks</code> for native commands. The interactive workspace is available with <code>kaveth termux</code> and remains a Python compatibility command. <code>kaveth doctor</code> checks the environment; <code>kaveth setup</code> installs or repairs Termux dependencies from a repository checkout.
 
 ### Task routing
 
