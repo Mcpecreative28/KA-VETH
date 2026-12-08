@@ -33,10 +33,10 @@ If the command stops during package setup, resolve the package-manager issue fir
 
 ### Existing checkout
 
-If `~/OMNI-Intelligence-X` already exists, do not clone it again:
+If `~/KA-VETH` already exists, do not clone it again:
 
 ~~~bash
-cd ~/OMNI-Intelligence-X
+cd ~/KA-VETH
 git status
 git pull --ff-only
 bash scripts/install-termux.sh
@@ -120,7 +120,7 @@ kaveth audit --path .
 ## Update KAVETH
 
 ~~~bash
-cd ~/OMNI-Intelligence-X
+cd ~/KA-VETH
 git status
 git pull --ff-only
 bash scripts/install-termux.sh
@@ -196,7 +196,7 @@ Remove the repository only if you no longer need its files:
 
 ~~~bash
 cd ~
-rm -rf "$HOME/OMNI-Intelligence-X"
+rm -rf "$HOME/KA-VETH"
 ~~~
 
 The final command permanently deletes the repository folder. It does not uninstall Termux itself.
