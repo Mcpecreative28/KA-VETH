@@ -120,7 +120,7 @@ def main() -> None:
         if not canonical.is_file():
             fail(f"missing canonical specialist skill: {canonical.relative_to(ROOT)}")
         canonical_text = canonical.read_text(encoding="utf-8")
-        if not canonical_text.startswith("---\\n") or "description:" not in canonical_text.split("---", 2)[1]:
+        if not canonical_text.startswith("---\n") or "description:" not in canonical_text.split("---", 2)[1]:
             fail(f"invalid canonical skill frontmatter: {canonical.relative_to(ROOT)}")
         for adapter_root in (".agents/skills", ".claude/skills"):
             adapter = ROOT / adapter_root / skill / "SKILL.md"
