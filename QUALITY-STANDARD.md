@@ -37,6 +37,12 @@ Use [Cross-Model Adoption](docs/CROSS-MODEL-ADOPTION.md). Never claim all models
 - Avoid generic AI visual patterns, decorative clutter, fake metrics, fake testimonials, and purposeless animation.
 - Treat SVG as active content; sanitize untrusted SVG and preserve accessibility during optimization.
 
+## Cross-platform application gates
+- Distinguish responsive web, PWA, native Android, hybrid packages, and desktop applications.
+- For APK claims, require a real release artifact, signature verification, install/upgrade tests, device coverage, and protected signing credentials.
+- Test lifecycle, back navigation, virtual keyboard, safe areas, permissions, offline behavior, state restoration, and update paths where applicable.
+- Keep platform examples contextual; do not turn case studies into universal templates.
+
 ## Security and audit gates
 - Define authorization, assets, environment, test window, allowed methods, and exclusions.
 - Distinguish static analysis, dynamic testing, browser inspection, dependency review, and penetration testing.

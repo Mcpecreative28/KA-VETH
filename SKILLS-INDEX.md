@@ -17,6 +17,7 @@
 - [Command Router](skills/command-router/SKILL.md)
 - [Design Systems](skills/kaveth-design-systems/SKILL.md)
 - [Frontend Engineering](skills/kaveth-frontend-engineering/SKILL.md)
+- [Cross-Platform App Engineering](skills/kaveth-cross-platform-app-engineering/SKILL.md) — responsive web, PWA, Android, APK release, and desktop.
 - [SVG & Visual Assets](skills/kaveth-svg-and-visual-assets/SKILL.md)
 - [Accessibility Engineering](skills/kaveth-accessibility-engineering/SKILL.md)
 - [Web Performance](skills/kaveth-web-performance/SKILL.md)
@@ -24,6 +25,10 @@
 - [Website & Code Audit](skills/kaveth-web-and-code-audit/SKILL.md)
 - [Agent & Prompt Security](skills/kaveth-agent-and-prompt-security/SKILL.md)
 - [Web Platform Reference](skills/kaveth-web-platform-reference/SKILL.md) — HTML elements, DOM, JavaScript objects, CSS, browser APIs, and compatibility.
+
+## Practical examples
+
+- [Design and Platform Examples](docs/DESIGN-AND-PLATFORM-EXAMPLES.md)
 
 ## v2 Domain Operating Playbooks
 

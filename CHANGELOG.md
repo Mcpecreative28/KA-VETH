@@ -13,8 +13,6 @@
 - Skills guide task procedures; they do not modify model weights, grant tools or permissions, bypass provider policies, or guarantee that every AI follows them.
 - Host-specific adapters and executable runtimes remain outside the current knowledge-library phase.
 
-# Changelog
-
 ## 4.7.0 — 2026-12-11
 
 ### Changed

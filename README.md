@@ -1,104 +1,85 @@
-<div align="center">
+# KAVETH
 
-<img src="assets/kaveth-banner.webp" alt="KAVETH" width="100%"/>
+**BUILD WITH INTENT.**
 
-[![CI](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml) [![CodeQL](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml) [![Version](https://img.shields.io/badge/version-4.7.0-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Specifications](https://img.shields.io/badge/specialist%20specifications-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=for-the-badge)](LICENSE)
+An open-source, host-neutral library of AI skills, domain playbooks, and engineering methods. KAVETH is designed to improve the *process* behind AI-assisted work: understand the task, choose a suitable method, build with context, test the result, and state what remains unknown.
 
-**An open-source AI skill and engineering knowledge library.**
+[![Validation](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml) [![CodeQL](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=flat-square)](LICENSE)
 
-[Get Started](docs/GETTING-STARTED.md) · [Skills & Playbooks](SKILLS-INDEX.md) · [Design & Security Standards](docs/REFERENCE-BASELINE.md) · [Documentation](#documentation) · [Contributing](#contributing)
+## What KAVETH is
 
-</div>
+KAVETH is a modular knowledge library: a master operating standard, domain playbooks, specialist specifications, practical engineering skills, evaluation cases, and quality criteria. It is not a foundation model, hosted inference service, agent runtime, or automatic integration.
 
----
+Skills are instructions—not model-weight updates. They cannot force every AI to follow them, override higher-priority platform rules, create unavailable tools, or guarantee identical output across providers. Real influence must be measured with controlled baseline-versus-skill tests.
 
-## What is KAVETH?
+## Start here
 
-KAVETH is a modular collection of AI instructions, domain playbooks, specialist specifications, evaluation protocols, and engineering standards. It is currently focused on the quality of its knowledge layer—not on shipping a command-line application or autonomous terminal agent.
+1. Read [MASTER/SKILL.md](MASTER/SKILL.md) for routing, authority, safety, and verification.
+2. Open [SKILLS-INDEX.md](SKILLS-INDEX.md) and select one primary domain.
+3. Load one matching file from [PLAYBOOKS/](PLAYBOOKS/README.md).
+4. Add only the relevant specialist skills from [skills/](skills/).
+5. Provide the selected files through the AI product's supported project-instructions, knowledge, or chat-attachment mechanism.
+6. Give the AI the real task, source files, constraints, expected deliverable, and acceptance criteria.
+7. Verify the result independently. Do not treat a confident answer or generated preview as proof.
 
-It helps an AI assistant select a suitable method, work within explicit boundaries, and verify claims against available evidence.
+**Progressive disclosure matters.** Do not paste the entire library into every conversation. Start with the smallest useful set, then retrieve a narrow specialist only when a real dependency appears.
 
-> KAVETH is not a foundation model. Skills are instructions: they do not add model parameters, tools, permissions, private data, or guaranteed accuracy.
+## Practical coverage
 
-## Current project scope
+### Product design and interface engineering
+KAVETH covers information architecture, design tokens, typography, layout composition, responsive behavior, interaction states, content design, accessibility, frontend implementation, performance, and product-specific visual direction.
 
-| Included | Status |
+Examples are deliberately contextual rather than universal templates:
+- A data-heavy operations dashboard needs scan paths, filters, dense tables, saved views, and clear exception states—not a giant marketing hero.
+- A small game-service storefront needs readable service choices, price clarity, order progress, trust evidence, and a compact mobile purchase path—not a generic SaaS feature grid.
+- A community knowledge hub needs strong search, categories, persistent reading position, expandable references, and useful empty states.
+- A creative portfolio can use editorial pacing and unusual composition, provided navigation, legibility, and project discovery remain clear.
+
+See [Design Systems](skills/kaveth-design-systems/SKILL.md), [Frontend Engineering](skills/kaveth-frontend-engineering/SKILL.md), [Accessibility Engineering](skills/kaveth-accessibility-engineering/SKILL.md), and [Design Case Studies](docs/DESIGN-AND-PLATFORM-EXAMPLES.md).
+
+### Web, mobile, desktop, and Android packages
+The cross-platform app skill addresses responsive web apps, installable PWAs, Android native apps, hybrid wrappers, desktop shells, and APK delivery. It distinguishes a web page that happens to fit a phone from a well-engineered mobile product.
+
+Topics include Android lifecycle and back behavior, safe areas and keyboard handling, offline/data states, permissions, signing, versioning, release artifacts, desktop window behavior, keyboard navigation, packaging, update strategy, and device testing. See [Cross-Platform App Engineering](skills/kaveth-cross-platform-app-engineering/SKILL.md).
+
+### Engineering, security, and quality
+Use the software engineering, security, and audit skills for repository inspection, architecture, data contracts, authentication/authorization, threat modeling, dependency review, regression tests, deployment checks, and evidence-based findings.
+
+## Current scope
+
+- Knowledge and instruction layer only.
+- No CLI, terminal runtime, installer, provider adapter, autonomous file editor, or hosted model endpoint is shipped in this phase.
+- No API key is required to read or reuse the Markdown knowledge files.
+- Any future execution product must be a separate, explicitly permissioned layer with scoped access, approval gates, logs, cancellation, and rollback controls.
+
+The specialist catalogue is broad, but catalogue size is not a quality metric. Individual skills still need domain-specific methods, current references, meaningful examples, and evaluation.
+
+## How to use KAVETH with different AI products
+
+There is no universal import switch. Each host handles project instructions, uploaded files, retrieval, context limits, and tools differently. Follow the host's own documentation, confirm the selected files were actually loaded, and keep the KAVETH source/version visible in your working context.
+
+Read [Cross-Model Adoption](docs/CROSS-MODEL-ADOPTION.md) for a portable adoption method and controlled evaluation protocol.
+
+## Quality and evaluation
+
+A useful skill must have a clear activation boundary, distinct procedure, prerequisites, failure modes, safety boundaries, output contract, and observable acceptance criteria. Read [QUALITY-STANDARD.md](QUALITY-STANDARD.md) and the [evaluation suite](EVALUATION/README.md).
+
+Measure skill impact using the same task, model, configuration, tools, and source context in baseline and skill-assisted runs. Score correctness, task completion, evidence, usability, robustness, and safety. Record model/version/date and retain failures; never publish unsupported claims such as “works with every AI.”
+
+## Repository map
+
+| Path | Purpose |
 |---|---|
-| Master operating standard and cross-model adoption protocol | Maintained |
-| 30 domain playbooks | Maintained |
-| 1,000 specialist specifications | Maintained |
-| Design, frontend, SVG, accessibility and performance skills | Maintained |
-| Application security, code audit and AI-agent security skills | Maintained |
-| Reverse-engineering and prompt-crawling methods | Knowledge workflows only; authorization required |
-| Evaluation rubrics, regression cases and evidence templates | Maintained |
-| Rust/Python CLI, terminal runtime and installers | Removed from this phase |
-| Claude/Cursor/Gemini/portable agent adapters | Removed from this phase |
-| Autonomous terminal agent and command execution | Not implemented; future project phase |
-
-The 1,000 entries are specialist specifications—not 1,000 independently trained models or individually certified agents. Skills can guide a compatible AI when supplied through its supported context mechanism, but cannot force compliance or guarantee identical results across providers.
-
-## Get started
-
-No installation, API key, terminal, Rust, Python, account, or hosted inference service is required to read the library.
-
-1. Open [MASTER/SKILL.md](MASTER/SKILL.md) to understand the operating principles.
-2. Browse [SKILLS-INDEX.md](SKILLS-INDEX.md) and choose one primary domain.
-3. Read the matching workflow in [PLAYBOOKS/](PLAYBOOKS/).
-4. Open only the relevant specialist sections from [DIVISIONS/](DIVISIONS/).
-5. Give those selected files to the AI assistant or coding environment you already use, following that environment's own documented import/paste workflow.
-6. State the task, scope, constraints, expected output, and how the result should be verified.
-
-Do not load all 1,000 specifications for every task. Progressive disclosure keeps context focused and reduces conflicting instructions.
-
-### Example workflow
-
-For a website security review:
-1. Read [Application Security](skills/kaveth-application-security/SKILL.md).
-2. Select the cybersecurity playbook in [PLAYBOOKS/13-cybersecurity.md](PLAYBOOKS/13-cybersecurity.md).
-3. Add relevant specialist sections from [DIVISIONS/13-cybersecurity.md](DIVISIONS/13-cybersecurity.md).
-4. Define authorized assets and test boundaries.
-5. Ask the assistant for findings with reproducible evidence, severity rationale, remediation, and regression tests.
-
-For a design review, start with [Design Systems](skills/kaveth-design-systems/SKILL.md), [Accessibility Engineering](skills/kaveth-accessibility-engineering/SKILL.md), and [PLAYBOOKS/17-uiux-design.md](PLAYBOOKS/17-uiux-design.md).
-
-## Cross-model portability
-
-See [Cross-Model Adoption](docs/CROSS-MODEL-ADOPTION.md) for host-neutral setup patterns and a baseline-versus-skill evaluation protocol. KAVETH does not claim automatic native integration with every AI product.
-
-## Knowledge workflows
-
-- **Design and frontend:** information architecture, design tokens, component states, responsive behavior, accessibility, SVG safety, performance.
-- **Security and audit:** threat modeling, secure code review, OWASP mapping, dependency and supply-chain review, evidence-led findings.
-- **Reverse engineering:** authorized analysis of software and protocols, documented assumptions, reproducible observations, and defensive research.
-- **Prompt corpus research:** organize and compare prompts that you own or are authorized to inspect. Do not attempt to extract private system prompts, secrets, or protected data.
-- **Agent engineering:** threat models, tool boundaries, approval gates, evaluation and reliability guidance. These are knowledge specifications, not an executable agent.
-
-## Roadmap boundary
-
-KAVETH is deliberately separating the instruction/knowledge layer from a future execution product. A future terminal agent may inspect a project, propose a plan, read and edit files, run tests, and execute commands—but it must use explicit workspace scope, permission tiers, command previews, approval for consequential actions, logs, cancellation, and rollback where possible.
-
-No such terminal-control capability is included in this repository phase. Reverse engineering and prompt crawling do not mean bypassing access controls or extracting private prompts.
-
-## Documentation
-
-- [Getting Started](docs/GETTING-STARTED.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Skill Index](SKILLS-INDEX.md)
-- [Master Skill](MASTER/SKILL.md)
-- [Quality Standard](QUALITY-STANDARD.md)
-- [Engineering Reference Baseline](docs/REFERENCE-BASELINE.md)
-- [Reliability and Evidence](docs/RELIABILITY-AND-EVIDENCE.md)
-- [Tool and Autonomy Boundaries](docs/TOOL-AND-AUTONOMY-BOUNDARIES.md)
-- [Adaptive Routing](docs/ADAPTIVE-ROUTING.md)
-- [Persistent Knowledge](docs/PERSISTENT-KNOWLEDGE.md)
-- [Self-Evaluation](docs/SELF-EVALUATION.md)
-- [Context Budget](docs/CONTEXT-BUDGET.md)
-- [Evaluation](EVALUATION/README.md)
-- [Security Policy](SECURITY.md)
+| `MASTER/` | Universal operating standard |
+| `skills/` | Focused engineering and specialist methods |
+| `PLAYBOOKS/` | Domain-level workflows |
+| `DIVISIONS/` | Specialist knowledge packs |
+| `docs/` | Adoption, architecture, examples, and operating protocols |
+| `EVALUATION/` | Test cases, rubrics, and regression policy |
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). New skills must add a distinct method or deliverable, include failure modes and a verifiable output contract, respect safety boundaries, and pass repository validation. Avoid duplicate skills and unsupported claims.
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Prefer improving an existing skill over adding a near-duplicate. Include examples that expose real trade-offs, not just attractive screenshots or idealized happy paths. Verify external standards and APIs against current primary documentation before changing a “current” claim.
 
 ## License
 

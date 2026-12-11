@@ -2,42 +2,50 @@
 
 **Division:** 17  
 **Primary lens:** User-task alignment  
-**Status:** v2 domain layer
+**Status:** v3 domain layer
 
 ## Operating sequence
 
-1. Identify user goal, context, accessibility needs, and failure cost.
-2. Map information architecture and critical task flows.
-3. Prototype hierarchy, interaction states, and responsive behavior.
-4. Test with representative tasks and observe actual friction.
-5. Audit accessibility, content clarity, and design-system consistency.
+1. Identify user goal, context, accessibility needs, device mix, and failure cost.
+2. Inventory routes, content, navigation, roles, and persistent UI state.
+3. Map task flows and choose information architecture before visual decoration.
+4. Define a product-specific visual thesis, semantic tokens, and component state contracts.
+5. Prototype responsive behavior for compact, medium, and expanded layouts.
+6. Test representative tasks with keyboard, touch, zoom, and assistive technology.
+7. Record findings, prioritize by user impact, and retest the changed state.
 
-## Failure patterns to intercept
+## Layout decisions by product context
 
-- Decorative polish without usability; inaccessible controls.
-- Do not substitute confident language for missing domain evidence.
-- Do not apply a method outside its assumptions or the user's authorization.
+- Operations console: exception-first queue, filters, dense table, focused detail.
+- Storefront: offer clarity, price/eligibility, selection summary, checkout recovery.
+- Knowledge hub: search-first navigation, category hierarchy, preserved query and reading state.
+- Editorial portfolio: varied composition, useful captions, project narrative.
+- Mobile field app: one task at a time, touch-friendly controls, saved drafts, explicit sync state.
+- Desktop creative tool: canvas priority, contextual panels, shortcuts, undo/redo.
+
+These are examples, not templates. Select only patterns justified by the product and verify with real content.
+
+## State preservation
+
+Define which state belongs in the URL, session, persistent storage, or memory. Preserve filters, expanded sections, tabs, sort, draft inputs, and scroll position when returning to a previous view. Do not persist sensitive data without a privacy and retention decision.
+
+## Failure patterns
+
+- Visual polish without task improvement.
+- Same layout on phone and desktop with only smaller widths.
+- Controls with no keyboard or assistive-technology semantics.
+- Resetting user context after navigation.
+- Generic filler text, fake metrics, and purposeless animation.
+- Treating a heuristic review as proof of usability or accessibility.
 
 ## Deliverable contract
 
-User flows, wireframes, interaction states, usability findings.
+Task map; route/state inventory; visual thesis; layout rationale; responsive behavior; component states; copy examples; accessibility checks; prioritized findings; verification evidence.
 
 ## Quality gate
 
-Core tasks work across device sizes and input modalities.
+A representative user can complete the critical task across supported devices and input methods without losing required state. Report untested platforms and states explicitly.
 
 ## Routing
 
-Load this playbook when work materially depends on **UI/UX & Design**. Pair it with one or more narrow specialists from [the skill index](../SKILLS-INDEX.md). Avoid loading unrelated divisions. If the task crosses domains, define the interface between playbooks and assign one primary owner for the final deliverable.
-
-## Extended design-system checklist
-
-- Define semantic tokens for color, typography, spacing, radius, elevation, borders, motion, and z-index.
-- Specify component anatomy, variants, state matrix, keyboard behavior, and responsive rules.
-- Verify mobile, tablet, desktop, zoom/reflow, RTL, forced-colors, reduced-motion, and touch behavior.
-- Review real content lengths, localization, empty/error/loading/success states, and preserved user input.
-- Prefer product-specific visual language; reject decoration that does not support comprehension or task completion.
-- Map accessibility findings to WCAG 2.2 criteria and record manual test coverage.
-- Capture before/after screenshots at matching viewports and states.
-
-A design review is not user research. Report routes, viewports, states, assistive technologies, and participants actually tested.
+Load this playbook for material UI/UX work. Pair it with [Design Systems](../skills/kaveth-design-systems/SKILL.md), [Frontend Engineering](../skills/kaveth-frontend-engineering/SKILL.md), [Accessibility Engineering](../skills/kaveth-accessibility-engineering/SKILL.md), or [Cross-Platform App Engineering](../skills/kaveth-cross-platform-app-engineering/SKILL.md) only as needed.
