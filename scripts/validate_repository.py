@@ -113,7 +113,7 @@ def main() -> None:
         "kaveth-frontend-engineering", "kaveth-svg-and-visual-assets",
         "kaveth-application-security", "kaveth-web-and-code-audit",
         "kaveth-accessibility-engineering", "kaveth-web-performance",
-        "kaveth-agent-and-prompt-security",
+        "kaveth-agent-and-prompt-security", "kaveth-web-platform-reference",
     )
     for skill in required_specialist_skills:
         canonical = ROOT / "skills" / skill / "SKILL.md"

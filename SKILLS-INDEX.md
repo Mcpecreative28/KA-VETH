@@ -22,6 +22,7 @@
 - [Application Security](skills/kaveth-application-security/SKILL.md)
 - [Website & Code Audit](skills/kaveth-web-and-code-audit/SKILL.md)
 - [Agent & Prompt Security](skills/kaveth-agent-and-prompt-security/SKILL.md)
+- [Web Platform Reference](skills/kaveth-web-platform-reference/SKILL.md) — HTML elements, DOM, JavaScript objects, CSS, browser APIs, and compatibility.
 
 ## v2 Domain Operating Playbooks
 
