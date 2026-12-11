@@ -1,5 +1,20 @@
 # Changelog
 
+## 4.6.0 — 2026-12-11
+
+### Added
+- Expanded design systems, frontend engineering, SVG safety, accessibility, web performance, application security, website/code audit, and AI-agent security skills.
+- Added a dated reference baseline for OWASP Top 10:2025, ASVS 5.0.0, WCAG 2.2, SVG 2 status, Rust stable, and GitHub supply-chain practices.
+- Added extended design and application-security quality gates to domain playbooks.
+
+### Changed
+- Strengthened evidence, responsive design, component state, SVG handling, threat modeling, and security reporting standards.
+- Updated security policy for authorization boundaries, cross-tenant risks, supply chain, AI tool boundaries, and unsafe assets.
+
+### Notes
+- Reference versions are dated snapshots; verify upstream sources before each release.
+- This adds guidance and evaluation standards; it does not claim penetration testing, WCAG conformance, or automatic vulnerability remediation.
+
 ## 4.5.0 — 2026-12-08
 
 - Added Rust-first CLI for help, version, diagnostics, and skills/playbook discovery.

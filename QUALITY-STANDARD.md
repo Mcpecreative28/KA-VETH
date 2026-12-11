@@ -1,33 +1,38 @@
 # Quality Standard
 
-Each specialist must have a unique activation condition, bounded domain, actionable method, concrete failure modes, useful output contract, and applicable self-review checks. Distinct titles alone do not justify separate skills.
+Each specialist needs a unique trigger, bounded domain, actionable method, failure modes, output contract, and verifiable self-review. Distinct names alone do not justify separate skills.
 
 ## Acceptance
-- Unique lowercase identifier and clear description.
-- Narrow, recognizable scope and trigger.
-- Domain-specific steps rather than generic encouragement.
-- Explicit assumptions, evidence, safety, and authority boundaries where relevant.
-- Concrete failure modes and verifiable review criteria.
-- No fabricated citations, tool access, credentials, tests, or guarantees.
-- No mandatory external integration unless explicitly requested.
+- Unique lowercase identifier, clear description, narrow trigger, explicit scope and non-goals.
+- Domain-specific method, assumptions, evidence requirements, edge cases, recovery paths, and output contract.
+- Explicit safety, authority, privacy, and capability boundaries.
+- No fabricated citations, tools, credentials, tests, benchmarks, guarantees, or compliance claims.
+- Version external standards and APIs with source/date/status; distinguish stable standards from drafts and previews.
 
 ## Anti-duplication
-Compare trigger, method, failure modes, and expected output. Merge overlapping concepts or make their boundary explicit.
+Compare trigger, method, failure modes, and expected output. Merge overlaps or document a meaningful boundary. A new skill must add a distinct method or deliverable, not just a new label.
 
 ## Capability honesty
-Instructions can improve consistency and coverage. They cannot independently expand model context, training, tools, permissions, sensory access, or guarantee accuracy.
+Instructions improve consistency and coverage; they do not add model parameters, context, tools, permissions, sensory access, or guaranteed accuracy.
 
 ## Safety
-All specialists inherit higher-priority safety constraints. Do not instruct evasion, privacy violations, unauthorized actions, impersonation of licensed professionals, or unsafe conduct.
+All skills inherit higher-priority policy. Security work requires authorization and scope; default to defensive, non-destructive validation. Never facilitate unauthorized access, stealth, persistence, credential theft, privacy violations, or destructive actions.
 
-## v2 Domain Playbook Standard
+## Design and frontend quality gates
+- Define information hierarchy, responsive behavior, design tokens, component anatomy/state matrix, keyboard behavior, and failure states.
+- Test mobile, tablet, desktop, zoom/reflow, RTL, forced-colors, reduced-motion, and touch where applicable.
+- Prefer semantic HTML and native controls; custom widgets must preserve keyboard and assistive-technology behavior.
+- Check contrast, focus, accessible names, form errors, meaningful alternatives, and real content lengths.
+- Avoid generic AI visual patterns, decorative clutter, fake metrics, fake testimonials, and purposeless animation.
+- Treat SVG as active content; sanitize untrusted SVG and preserve accessibility during optimization.
 
-Each playbook must contain:
-- A clearly scoped domain lens and routing trigger.
-- A domain-specific sequence that cannot be copied unchanged into unrelated divisions.
-- Domain-relevant failure patterns and mitigations.
-- A concrete deliverable contract.
-- An observable quality gate.
-- Explicit safety, evidence, and authority boundaries where relevant.
+## Security and audit quality gates
+- Define authorization, assets, environment, test window, allowed methods, and exclusions.
+- Distinguish static analysis, dynamic testing, browser inspection, dependency review, and penetration testing.
+- Each finding needs reproducible evidence, severity rationale, confidence, impact, remediation, and regression test.
+- A scanner result is a lead, not proof. No findings is not proof of security.
+- Protect secrets, use least privilege, validate at server boundaries, isolate tenants, and review supply-chain risks.
+- Never claim compliance, penetration testing, or full coverage without scope and evidence.
 
-Playbooks are complementary to specialist specifications. They must not duplicate the entire specialist pack or imply that guidance alone guarantees correctness.
+## Playbook standard
+Every playbook needs a scoped domain lens, unique operating sequence, domain-specific failure patterns, deliverable contract, observable quality gate, and explicit safety/evidence boundaries.

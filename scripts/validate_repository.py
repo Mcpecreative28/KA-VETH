@@ -108,6 +108,34 @@ def main() -> None:
             if not body.startswith("---\n") or "name:" not in body.split("---", 2)[1]:
                 fail(f"invalid skill frontmatter: {path.relative_to(ROOT)}")
 
+    required_specialist_skills = (
+        "kaveth-rust-engineering", "command-router", "kaveth-design-systems",
+        "kaveth-frontend-engineering", "kaveth-svg-and-visual-assets",
+        "kaveth-application-security", "kaveth-web-and-code-audit",
+        "kaveth-accessibility-engineering", "kaveth-web-performance",
+        "kaveth-agent-and-prompt-security",
+    )
+    for skill in required_specialist_skills:
+        canonical = ROOT / "skills" / skill / "SKILL.md"
+        if not canonical.is_file():
+            fail(f"missing canonical specialist skill: {canonical.relative_to(ROOT)}")
+        canonical_text = canonical.read_text(encoding="utf-8")
+        if not canonical_text.startswith("---\\n") or "description:" not in canonical_text.split("---", 2)[1]:
+            fail(f"invalid canonical skill frontmatter: {canonical.relative_to(ROOT)}")
+        for adapter_root in (".agents/skills", ".claude/skills"):
+            adapter = ROOT / adapter_root / skill / "SKILL.md"
+            if not adapter.is_file():
+                fail(f"missing portable skill adapter: {adapter.relative_to(ROOT)}")
+            if adapter.read_text(encoding="utf-8") != canonical_text:
+                fail(f"portable skill adapter differs from canonical source: {adapter.relative_to(ROOT)}")
+
+    for required in ("docs/REFERENCE-BASELINE.md", "skills/kaveth-design-systems/SKILL.md",
+                     "skills/kaveth-application-security/SKILL.md",
+                     "skills/kaveth-web-and-code-audit/SKILL.md",
+                     "skills/kaveth-svg-and-visual-assets/SKILL.md"):
+        if not (ROOT / required).is_file():
+            fail(f"missing engineering baseline component: {required}")
+
     print("PASS: v3 routing, knowledge, evaluation, and context components exist")
     print("PASS: cross-agent adapters and portable/native skills exist")
     print("PASS: CLI package and DevTools documentation exist")

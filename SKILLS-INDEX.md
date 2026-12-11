@@ -1,6 +1,6 @@
 # KAVETH — Skill Index
 
-**Current release:** 4.5.0 · [Getting Started](docs/GETTING-STARTED.md) · [Changelog](CHANGELOG.md)
+**Current release:** 4.6.0 · [Getting Started](docs/GETTING-STARTED.md) · [Changelog](CHANGELOG.md)
 
 
 **Total:** 1 master skill + 1,000 specialist skills  
@@ -12,13 +12,16 @@
 
 ## Engineering Skills
 
-- [Rust Engineering](skills/kaveth-rust-engineering/SKILL.md) — safe Rust development and staged Python migration.
-- [Command Router](skills/command-router/SKILL.md) — canonical KAVETH commands and compatibility behavior.
-
-## Engineering Skills
-
-- [Rust Engineering](skills/kaveth-rust-engineering/SKILL.md) — safe Rust development and staged Python migration.
-- [Command Router](skills/command-router/SKILL.md) — canonical KAVETH commands and compatibility behavior.
+- [Rust Engineering](skills/kaveth-rust-engineering/SKILL.md)
+- [Command Router](skills/command-router/SKILL.md)
+- [Design Systems](skills/kaveth-design-systems/SKILL.md)
+- [Frontend Engineering](skills/kaveth-frontend-engineering/SKILL.md)
+- [SVG & Visual Assets](skills/kaveth-svg-and-visual-assets/SKILL.md)
+- [Accessibility Engineering](skills/kaveth-accessibility-engineering/SKILL.md)
+- [Web Performance](skills/kaveth-web-performance/SKILL.md)
+- [Application Security](skills/kaveth-application-security/SKILL.md)
+- [Website & Code Audit](skills/kaveth-web-and-code-audit/SKILL.md)
+- [Agent & Prompt Security](skills/kaveth-agent-and-prompt-security/SKILL.md)
 
 ## v2 Domain Operating Playbooks
 

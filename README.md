@@ -2,11 +2,11 @@
 
 <img src="assets/kaveth-banner.webp" alt="KAVETH" width="100%"/>
 
-[![CI](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml) [![CodeQL](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml) [![Version](https://img.shields.io/badge/version-4.5.0-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Specifications](https://img.shields.io/badge/specialist%20specifications-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=for-the-badge)](LICENSE)
+[![CI](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml) [![CodeQL](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml) [![Version](https://img.shields.io/badge/version-4.6.0-315b73?style=for-the-badge)](CHANGELOG.md) [![Specialist Specifications](https://img.shields.io/badge/specialist%20specifications-1%2C000-06b6d4?style=for-the-badge)](SKILLS-INDEX.md) [![Divisions](https://img.shields.io/badge/divisions-30-8b5cf6?style=for-the-badge)](PLAYBOOKS/) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=for-the-badge)](LICENSE)
 
 **A modular AI operating library with a local-first developer terminal.**
 
-[Getting Started](docs/GETTING-STARTED.md) · [Android / Termux](#android--termux) · [CLI Guide](#cli-usage) · [AI Providers](#configure-ai-providers) · [Skills & Playbooks](#skills-and-playbooks) · [Documentation](#documentation) · [Contributing](#contributing)
+[Getting Started](docs/GETTING-STARTED.md) · [Android / Termux](#android--termux) · [CLI Guide](#cli-usage) · [AI Providers](#configure-ai-providers) · [Skills & Playbooks](#skills-and-playbooks) · [Design & Security Standards](docs/REFERENCE-BASELINE.md) · [Documentation](#documentation) · [Contributing](#contributing)
 
 </div>
 
@@ -32,6 +32,8 @@ It helps an AI agent choose a suitable method, work within explicit boundaries, 
 | Provider adapters | Ollama, Anthropic Messages, Google Gemini, and OpenAI-compatible Chat Completions |
 | Agent integrations | Shared instructions and adapters for selected coding-agent environments |
 | Evaluation resources | Rubrics, regression cases, evidence templates, and token-efficiency guidance |
+| Design engineering | Product UI, design tokens, responsive systems, SVG safety, accessibility, and performance |
+| Security engineering | Threat modeling, OWASP mapping, AI-agent security, code review, and audit evidence |
 
 The 1,000 entries are specialist specifications—not 1,000 independently trained models or individually certified agents.
 
@@ -354,6 +356,7 @@ An instruction or adapter file being present does not mean the external applicat
 
 | Document | What it covers |
 |---|---|
+| [Engineering reference baseline](docs/REFERENCE-BASELINE.md) | Dated security, accessibility, SVG, Rust, and supply-chain references |
 | [Rust migration guide](docs/RUST-MIGRATION.md) | Rust CLI install, command ownership, Python compatibility boundary, and staged porting plan |
 | [Getting Started](docs/GETTING-STARTED.md) | Cross-platform setup, first commands, agent integration, provider configuration, and updates |
 | [CLI & DevTools guide](integrations/DEVTOOLS.md) | Commands, optional browser setup, provider configuration, and audit boundaries |

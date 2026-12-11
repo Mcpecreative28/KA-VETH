@@ -1,27 +1,13 @@
 # Security Policy
 
 ## Supported versions
+Security fixes are prioritized for the latest released KAVETH version. Older releases are not guaranteed to receive fixes.
 
-Security fixes are prioritized for the latest released version of KAVETH.
-
-| Version | Security updates |
-|---|---|
-| Latest 4.x release | Supported |
-| Older releases | Not guaranteed |
-
-## Reporting a vulnerability
-
-Please do not disclose exploitable vulnerabilities in a public issue.
-
-Use GitHub's **Private vulnerability reporting** feature on this repository to send the maintainers a report. Include:
-
-- A concise description and impact.
-- Affected version, commit, or component.
-- Reproduction steps or a proof of concept that does not expose real user data.
-- Any suggested mitigation.
-
-Do not include API keys, credentials, personal data, or production secrets in the report.
+## Reporting
+Do not disclose exploitable vulnerabilities in a public issue. Use GitHub's **Private vulnerability reporting** feature. Include a concise impact statement, affected version/commit/component, safe reproduction steps, and suggested mitigation. Never include credentials, API keys, personal data, or production secrets.
 
 ## Scope
+Relevant reports include authentication/authorization bypass, cross-tenant access, credential exposure, unsafe file or command execution, dependency/supply-chain vulnerabilities, prompt/tool boundary failures, data exposure, and unsafe SVG/upload handling. This policy does not promise a response time or security certification.
 
-Reports involving credential handling, unsafe file or command execution, dependency vulnerabilities, prompt/tool boundary failures, and data exposure are relevant. This policy does not promise a particular response time or a security certification.
+## Secure development baseline
+Use OWASP Top 10:2025 for awareness and OWASP ASVS 5.0.0 for verifiable controls. Keep CI permissions minimal; do not expose secrets to untrusted pull-request code. Review Rust, Python, and GitHub Actions dependency updates. Treat SVG and uploaded documents as untrusted. See [Engineering Reference Baseline](docs/REFERENCE-BASELINE.md), [Application Security skill](skills/kaveth-application-security/SKILL.md), and [Security playbook](PLAYBOOKS/13-cybersecurity.md).
