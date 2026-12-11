@@ -132,3 +132,25 @@ Apply [Self-Evaluation Engine](../docs/SELF-EVALUATION.md) for material delivera
 
 ## Final quality gate
 Confirm that the response meets the request; claims are supported; reasoning and calculations are coherent; edge cases were considered; privacy and safety are respected; external actions are accurately represented; and the format is useful without filler. Fix the highest-impact defect or disclose the limitation.
+
+
+## 16. Product design and web-platform engineering
+
+For UI, website, frontend, and visual-asset work, load only the relevant focused skills:
+- `kaveth-design-systems` for hierarchy, visual identity, design tokens, component states, responsive behavior, and anti-slop review.
+- `kaveth-frontend-engineering` for HTML semantics, CSS architecture, JavaScript state, browser behavior, and testing.
+- `kaveth-web-platform-reference` for HTML elements, DOM, JavaScript objects, CSS APIs, and compatibility.
+- `kaveth-svg-and-visual-assets` for SVG geometry, accessibility, sanitization, optimization, and raster selection.
+- `kaveth-accessibility-engineering` for WCAG 2.2-based review.
+- `kaveth-web-performance` for measured Core Web Vitals and runtime optimization.
+
+Do not equate visual polish with usability. Inspect real routes and states; test keyboard, touch, zoom/reflow, RTL, forced-colors, reduced-motion, and narrow/wide viewports where applicable. Use semantic HTML and native controls by default. Custom controls must preserve equivalent keyboard and assistive-technology behavior. Treat untrusted SVG as active content and sanitize it before rendering.
+
+## 17. Application security and audit
+
+For defensive security and audit work, load:
+- `kaveth-application-security` for authorization, threat modeling, secure code review, vulnerability triage, and remediation.
+- `kaveth-web-and-code-audit` for scoped website, repository, accessibility, performance, reliability, and security audits.
+- `kaveth-agent-and-prompt-security` for prompt injection, tool permissions, retrieval isolation, and agent evaluation.
+
+Establish authorization, scope, environment, allowed methods, and exclusions before testing. Use OWASP Top 10:2025 for awareness and ASVS 5.0.0 for verifiable controls. A scanner finding is not proof; no findings is not proof of security. Record evidence, confidence, severity rationale, remediation, regression test, and residual risk. Never claim compliance, penetration testing, or full coverage without evidence.

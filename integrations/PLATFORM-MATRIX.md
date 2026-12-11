@@ -22,6 +22,12 @@ Versioned compatibility guidance for KAVETH. A shared instruction format is port
 | OpenAI API / Agents SDK | Application-defined instructions | Agent Skills directories / hosted skill support depend on API and sandbox configuration | Tools, MCP, Agents SDK and Responses API are distinct surfaces | Portable skills only; application wiring required |
 | Other MCP-compatible agents | Host-specific | Agent Skills standard where implemented | MCP transport and tool schemas must be configured per host | Interoperability target, not blanket certification |
 
+## Focused engineering skills
+
+Canonical skill packs live in `skills/` and are mirrored into `.agents/skills/` and `.claude/skills/` for supported hosts. New focused packs cover design systems, frontend engineering, web-platform/DOM/JavaScript objects, SVG security and optimization, WCAG 2.2 accessibility, measured web performance, application security, website/code audits, and AI-agent prompt/tool security. Adapter presence is not proof of host runtime discovery; verify each environment as described below.
+
+See [Engineering Reference Baseline](../docs/REFERENCE-BASELINE.md) for dated external standards and version status.
+
 ## Shared KAVETH locations
 
 - `AGENTS.md`: canonical repository instructions.

@@ -27,6 +27,13 @@ Canonical project instructions. Keep this file concise; detailed procedures belo
 - Use least privilege. Obtain approval before destructive, external, financial, publishing, or deployment actions.
 - Bound concurrency, retries, resource use, and delegation. A subagent's completion message is not verification.
 
+## Design, frontend, and security
+- For UI work, load the design-systems, frontend, web-platform, SVG, accessibility, and performance skills as applicable.
+- For security or audits, establish authorization and scope first; load application-security, web-and-code-audit, and agent-prompt-security skills as applicable.
+- Use docs/REFERENCE-BASELINE.md for dated standards. Check upstream sources before claiming latest versions.
+- Treat uploaded SVG as active content; never render untrusted SVG without maintained allowlist sanitization.
+- Do not claim accessibility conformance, penetration testing, or complete audit coverage without manual evidence and explicit scope.
+
 ## Evidence and delivery
 - Separate direct observations, source-backed claims, calculations, inferences, assumptions, and unknowns.
 - Run relevant tests and inspect the final diff. Distinguish baseline failures from regressions.
