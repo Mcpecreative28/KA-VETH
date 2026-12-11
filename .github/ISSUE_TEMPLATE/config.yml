@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/Mcpecreative28/OMNI-Intelligence-X/security/advisories/new
-    about: Report vulnerabilities privately. Do not post exploit details publicly.
+    url: https://github.com/Mcpecreative28/KA-VETH/security/advisories/new
+    about: Report vulnerabilities privately. If private reporting is unavailable, do not post exploit details publicly.

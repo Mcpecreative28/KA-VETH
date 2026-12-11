@@ -4,7 +4,7 @@
 
 An open-source, host-neutral library of AI skills, domain playbooks, and engineering methods. KAVETH is designed to improve the *process* behind AI-assisted work: understand the task, choose a suitable method, build with context, test the result, and state what remains unknown.
 
-[![Validation](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml) [![CodeQL](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=flat-square)](LICENSE)
+[![Validation](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/validate.yml) [![CodeQL](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Mcpecreative28/KA-VETH/actions/workflows/codeql.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-6b806f?style=flat-square)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/Mcpecreative28/KA-VETH?display_name=tag&sort=semver)](https://github.com/Mcpecreative28/KA-VETH/releases) [![Last commit](https://img.shields.io/github/last-commit/Mcpecreative28/KA-VETH/main)](https://github.com/Mcpecreative28/KA-VETH/commits/main)
 
 ## What KAVETH is
 
@@ -76,6 +76,10 @@ Measure skill impact using the same task, model, configuration, tools, and sourc
 | `DIVISIONS/` | Specialist knowledge packs |
 | `docs/` | Adoption, architecture, examples, and operating protocols |
 | `EVALUATION/` | Test cases, rubrics, and regression policy |
+
+## GitHub project operations
+
+The repository uses GitHub Actions for knowledge validation and CodeQL, Dependabot for supported dependency updates, structured issue and pull-request templates, CODEOWNERS, and a tag-triggered release workflow. Read [GitHub Repository Operations](docs/GITHUB-OPERATIONS.md) for versioning, tags, releases, branch protection recommendations, labels, milestones, and administrator-only settings.
 
 ## Contributing
 
