@@ -1,5 +1,20 @@
 # Changelog
 
+## 4.8.0 — 2026-12-11
+
+### Improved
+- Rebuilt the master skill as a host-neutral operating standard.
+- Added a cross-model adoption protocol for ChatGPT, Claude, Gemini, coding assistants, and other hosts without claiming automatic integration or guaranteed compliance.
+- Expanded design systems, frontend engineering, application security, and website/code audit procedures.
+- Strengthened skill quality gates around portability, evidence, reproducibility, negative paths, and evaluation.
+- Added baseline-versus-skill testing guidance to measure real effects per model and configuration.
+
+### Clarified
+- Skills guide task procedures; they do not modify model weights, grant tools or permissions, bypass provider policies, or guarantee that every AI follows them.
+- Host-specific adapters and executable runtimes remain outside the current knowledge-library phase.
+
+# Changelog
+
 ## 4.7.0 — 2026-12-11
 
 ### Changed

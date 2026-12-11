@@ -1,6 +1,6 @@
 # KAVETH — Skill Index
 
-**Current release:** 4.6.0 · [Getting Started](docs/GETTING-STARTED.md) · [Changelog](CHANGELOG.md)
+**Current release:** 4.8.0 · [Getting Started](docs/GETTING-STARTED.md) · [Changelog](CHANGELOG.md)
 
 
 **Total:** 1 master skill + 1,000 specialist skills  
@@ -9,6 +9,7 @@
 ## Master
 - [Master Skill](MASTER/SKILL.md)
 - [Quality Standard](QUALITY-STANDARD.md)
+- [Cross-Model Adoption Protocol](docs/CROSS-MODEL-ADOPTION.md)
 
 ## Engineering Skills
 

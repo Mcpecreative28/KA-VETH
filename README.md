@@ -6,7 +6,7 @@
 
 **An open-source AI skill and engineering knowledge library.**
 
-[Get Started](docs/GETTING-STARTED.md) · [Skills & Playbooks](#skills-and-playbooks) · [Design & Security Standards](docs/REFERENCE-BASELINE.md) · [Documentation](#documentation) · [Contributing](#contributing)
+[Get Started](docs/GETTING-STARTED.md) · [Skills & Playbooks](SKILLS-INDEX.md) · [Design & Security Standards](docs/REFERENCE-BASELINE.md) · [Documentation](#documentation) · [Contributing](#contributing)
 
 </div>
 
@@ -24,7 +24,7 @@ It helps an AI assistant select a suitable method, work within explicit boundari
 
 | Included | Status |
 |---|---|
-| Master operating skill | Maintained |
+| Master operating standard and cross-model adoption protocol | Maintained |
 | 30 domain playbooks | Maintained |
 | 1,000 specialist specifications | Maintained |
 | Design, frontend, SVG, accessibility and performance skills | Maintained |
@@ -35,7 +35,7 @@ It helps an AI assistant select a suitable method, work within explicit boundari
 | Claude/Cursor/Gemini/portable agent adapters | Removed from this phase |
 | Autonomous terminal agent and command execution | Not implemented; future project phase |
 
-The 1,000 entries are specialist specifications—not 1,000 independently trained models or individually certified agents.
+The 1,000 entries are specialist specifications—not 1,000 independently trained models or individually certified agents. Skills can guide a compatible AI when supplied through its supported context mechanism, but cannot force compliance or guarantee identical results across providers.
 
 ## Get started
 
@@ -60,6 +60,10 @@ For a website security review:
 5. Ask the assistant for findings with reproducible evidence, severity rationale, remediation, and regression tests.
 
 For a design review, start with [Design Systems](skills/kaveth-design-systems/SKILL.md), [Accessibility Engineering](skills/kaveth-accessibility-engineering/SKILL.md), and [PLAYBOOKS/17-uiux-design.md](PLAYBOOKS/17-uiux-design.md).
+
+## Cross-model portability
+
+See [Cross-Model Adoption](docs/CROSS-MODEL-ADOPTION.md) for host-neutral setup patterns and a baseline-versus-skill evaluation protocol. KAVETH does not claim automatic native integration with every AI product.
 
 ## Knowledge workflows
 
