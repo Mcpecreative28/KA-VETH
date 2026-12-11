@@ -1,4 +1,4 @@
-name: Repository validation
+name: Knowledge library validation
 
 on:
   push:
@@ -11,42 +11,23 @@ permissions:
   contents: read
 
 concurrency:
-  group: repository-validation-${{ github.ref }}
+  group: knowledge-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate:
-    name: Validate Rust CLI and instruction library
+    name: Validate skills and playbooks
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Install stable Rust
-        uses: dtolnay/rust-toolchain@stable
+      - name: Set up Python
+        uses: actions/setup-python@v6
         with:
-          components: rustfmt, clippy
-      - name: Format Rust sources
-        run: cargo fmt --all
-      - name: Run Rust lint
-        run: cargo clippy --locked --all-targets --all-features -- -D warnings
-      - name: Test and build Rust CLI
-        run: |
-          cargo test --locked
-          cargo build --locked --release
-          ./target/release/kaveth --version
-          ./target/release/kaveth --help
-          ./target/release/kaveth doctor
-      - name: Check Python compatibility syntax
-        run: python -m py_compile scripts/validate_repository.py scripts/measure_tokens.py scripts/route_task.py integrations/hermes/omni-interop/__init__.py omni_cli.py omni_runtime.py omni_terminal.py
-      - name: Check Termux installer syntax
-        run: bash -n scripts/install-termux.sh
-      - name: Install and smoke-test Python compatibility commands
-        run: |
-          python -m pip install -e .
-          omni --version
-          python -m omni_cli --version
-          python -m unittest discover -s tests -v
-      - name: Validate skill and playbook catalogue
+          python-version: "3.12"
+      - name: Check validation scripts
+        run: python -m py_compile scripts/validate_repository.py scripts/measure_tokens.py
+      - name: Validate knowledge catalogue
         run: python scripts/validate_repository.py

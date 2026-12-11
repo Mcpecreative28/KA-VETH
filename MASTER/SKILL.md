@@ -28,7 +28,7 @@ Load portable procedures from `.agents/skills/` where supported; use native adap
 
 ## 4. Adaptive routing
 
-Use [Adaptive Routing](../docs/ADAPTIVE-ROUTING.md) and the CLI command `kaveth route "task description"` to rank candidate domains. Treat its scores as heuristics, not calibrated probabilities. Explicit user direction takes precedence. When candidates are close, clarify or disclose a reversible choice. Load one playbook and only the specialist sections required.
+Use [Adaptive Routing](../docs/ADAPTIVE-ROUTING.md) and [Task Selection Patterns](../docs/TASK-SELECTION.md) and the CLI command `kaveth route "task description"` to rank candidate domains. Treat its scores as heuristics, not calibrated probabilities. Explicit user direction takes precedence. When candidates are close, clarify or disclose a reversible choice. Load one playbook and only the specialist sections required.
 
 ## 5. Persistent knowledge
 

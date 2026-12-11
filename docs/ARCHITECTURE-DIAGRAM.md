@@ -1,51 +1,46 @@
-# Architecture Diagrams
+# Knowledge Architecture Diagrams
 
-## Runtime routing
+## Skill selection and verification
 
 ```mermaid
 flowchart TD
     U[User request] --> P[Parse goal and constraints]
-    P --> M[Master orchestrator]
+    P --> M[Master skill]
     M --> D[Select primary domain]
     D --> W[Load one domain playbook]
-    W --> S[Select minimal specialist set]
-    S --> E[Retrieve only needed evidence and examples]
-    E --> X[Execute bounded workflow]
-    X --> V[Verify against acceptance criteria]
-    V -->|Pass| O[Deliver result and evidence]
-    V -->|Gap found| R[Retrieve missing context or revise]
-    R --> X
-    V -->|Blocked| B[Report blocker and uncertainty]
+    W --> S[Select minimum specialist set]
+    S --> E[Review required source material]
+    E --> V[Define verification criteria]
+    V --> O[Return method, evidence needs and limitations]
 ```
 
-## Context and token lifecycle
+## Context lifecycle
 
 ```mermaid
 flowchart LR
-    A[Stable instructions] --> C[Context builder]
+    A[Stable instructions] --> C[Focused context]
     B[Task-specific input] --> C
-    D[Retrieved specialists] --> C
+    D[Selected specialists] --> C
     E[Relevant evidence] --> C
-    C --> F[Model call]
-    F --> G[Compact task state]
+    C --> F[AI assistant]
+    F --> G[Result and evidence summary]
     G --> H{More work needed?}
-    H -->|Yes| I[Append next step]
-    I --> C
-    H -->|No| J[Final output]
+    H -->|Yes| C
+    H -->|No| I[Final deliverable]
 ```
 
-## Token optimization loop
+## Evaluation loop
 
 ```mermaid
 flowchart TD
-    A[Freeze baseline] --> B[Measure tokens and quality]
-    B --> C[Apply one optimization]
+    A[Freeze baseline] --> B[Measure quality and token cost]
+    B --> C[Change one method]
     C --> D[Repeat same benchmark]
-    D --> E{Quality within threshold?}
-    E -->|No| F[Reject optimization]
-    E -->|Yes| G{Token or cost improvement?}
+    D --> E{Quality preserved?}
+    E -->|No| F[Reject change]
+    E -->|Yes| G{Useful improvement?}
     G -->|No| F
     G -->|Yes| H[Record evidence and adopt]
 ```
 
-These diagrams describe the intended workflow. They do not imply that a runtime, cache, or measurement backend is included in this instruction repository.
+These diagrams describe knowledge workflows. This repository does not include an execution runtime, agent loop, provider client, terminal controller, or automatic tool backend.

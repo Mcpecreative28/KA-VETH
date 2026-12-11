@@ -1,160 +1,85 @@
 # KAVETH — Getting Started
 
-## 1. Choose a starting point
+KAVETH is currently a **knowledge and skill library**. This phase intentionally has no CLI, installer, terminal runtime, autonomous agent, or built-in model connection.
 
-| Goal | Start here |
+## 1. Get the repository
+
+Open the repository on GitHub and choose **Code → Download ZIP**, or clone it using Git if you already have Git available. Neither method requires Rust, Python, Node.js, an API key, or an AI account merely to read the files.
+
+Repository: https://github.com/Mcpecreative28/KA-VETH
+
+## 2. Understand the structure
+
+| Path | Purpose |
 |---|---|
-| Read the instruction library | [Master Skill](../MASTER/SKILL.md) and [Skill Index](../SKILLS-INDEX.md) |
-| Install the local CLI | This guide |
-| Use Android / Termux | [Termux guide](TERMUX.md) |
-| Connect a coding agent | [Platform matrix](../integrations/PLATFORM-MATRIX.md) |
-| Configure model inference | [Provider setup](../README.md#configure-ai-providers) |
+| `MASTER/SKILL.md` | Top-level reasoning, routing, precedence and quality principles |
+| `SKILLS-INDEX.md` | Navigation to the skills and domain packs |
+| `DIVISIONS/` | 30 packs containing 1,000 specialist specifications |
+| `PLAYBOOKS/` | 30 domain workflows and quality gates |
+| `skills/` | Focused engineering and specialist skill documents |
+| `EVALUATION/` | Rubrics, regression cases, test matrices and evidence templates |
+| `docs/` | Architecture, reliability, safety, context and reference guidance |
+| `templates/` | Reusable project-state and reporting templates |
 
-The Markdown library can be used without Python, an API key, an account, or a model. The CLI is optional.
+## 3. Use a skill with an AI assistant
 
-## 2. Requirements
+There is no KAVETH-specific install command in this phase. Use the host's documented way to provide reference files:
 
-- Rust 1.74 or newer and Cargo for the native CLI.
-- Python 3.10 or newer for compatibility commands (provider adapters and advanced workflows).
-- Git for cloning and updating.
-- A model endpoint only for model-backed agent responses.
-- Optional Playwright and Chromium for browser screenshots.
+1. Identify the task and its scope.
+2. Open `MASTER/SKILL.md`.
+3. Select one relevant domain from `SKILLS-INDEX.md`.
+4. Read that domain's playbook.
+5. Load one to three relevant specialist sections.
+6. Provide the selected content to your AI assistant using its supported file/context workflow.
+7. Ask it to follow the method and return the specified output contract.
+8. Verify the result against the acceptance criteria and evidence.
 
-## 3. Clone the repository
+Do not assume that a file placed in a repository is automatically discovered by every AI product. Native host integrations will be designed and documented separately in a later phase.
 
-~~~bash
-git clone https://github.com/Mcpecreative28/KA-VETH.git
-cd KA-VETH
-~~~
+## 4. Example: website design review
 
-A ZIP download is sufficient for read-only use. Git is needed for updates.
+Provide these references:
+- `skills/kaveth-design-systems/SKILL.md`
+- `skills/kaveth-frontend-engineering/SKILL.md`
+- `skills/kaveth-accessibility-engineering/SKILL.md`
+- `PLAYBOOKS/17-uiux-design.md`
 
-## 4. Install the Rust CLI
+Then provide screenshots, routes, target viewports, relevant source files, constraints, and acceptance criteria. Ask for findings with reproduction steps and prioritized fixes. Do not claim the site was tested if only screenshots or source snippets were reviewed.
 
-### All platforms
+## 5. Example: authorized security review
 
-~~~bash
-cargo install --path .
-~~~
+Provide:
+- `skills/kaveth-application-security/SKILL.md`
+- `skills/kaveth-web-and-code-audit/SKILL.md`
+- `PLAYBOOKS/13-cybersecurity.md`
+- Relevant sections of `DIVISIONS/13-cybersecurity.md`
 
-Alternatively, build with cargo build --release. Ensure ~/.cargo/bin is on PATH.
+Define ownership, authorized assets, environment, allowed methods, exclusions, and test window. Prefer read-only source review and safe staging tests. Never run intrusive tests against third-party systems without explicit authorization.
 
-### Python compatibility layer
+## 6. Reverse engineering and prompt research
 
-Provider adapters and advanced workflows still use Python in this release. Install them in an isolated environment:
+The library contains research workflows for authorized reverse engineering and prompt-corpus analysis. Use them only with software, systems, and prompt material you own or are authorized to inspect. Do not use them to bypass access controls, steal credentials, extract private system prompts, or access protected data.
 
-~~~bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e .
-~~~
+## 7. Update the library
 
-If script activation is restricted, call the environment's interpreter directly:
+Download the latest repository ZIP or use Git to pull the latest changes. Review the changelog and compare local edits before replacing files.
 
-~~~powershell
-.\.venv\Scripts\python.exe -m pip install -e .
-.\.venv\Scripts\kaveth.exe --help
-~~~
+## 8. Verify contributions
 
-### Verify
+If you are contributing changes, run the repository's validation script with Python 3.10+:
 
-~~~bash
-kaveth --version
-kaveth --help
-kaveth doctor
-kaveth skills
-kaveth playbooks
-~~~
-
-The legacy `omni` command remains available for compatibility.
-
-## 5. Run a first task
-
-~~~bash
-kaveth
-kaveth route "review the authentication architecture"
-kaveth audit --path .
-~~~
-
-These commands do not require an AI provider. Model-backed prompts do:
-
-~~~bash
-kaveth agent ask "Explain the main reliability risks in this project"
-kaveth agent run review "Review this change for regressions"
-~~~
-
-## 6. Use KAVETH with a coding agent
-
-1. Open the repository root in the agent's workspace.
-2. Confirm that the host discovers its supported project instruction file: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or `.cursor/rules/kaveth.mdc`.
-3. Read [MASTER/SKILL.md](../MASTER/SKILL.md).
-4. Select one primary domain in [SKILLS-INDEX.md](../SKILLS-INDEX.md).
-5. Load the matching playbook from [PLAYBOOKS/](../PLAYBOOKS/).
-6. Load only the specialist sections needed from [DIVISIONS/](../DIVISIONS/).
-7. Check [PLATFORM-MATRIX.md](../integrations/PLATFORM-MATRIX.md) for host-specific setup.
-
-Do not preload all 1,000 specialist specifications. File presence does not prove that an agent host discovered a skill or can execute a tool.
-
-## 7. Configure inference (optional)
-
-### Local Ollama
-
-Install Ollama using its official instructions, start its service, then pull a model supported by your hardware:
-
-~~~bash
-ollama pull qwen2.5:7b
-~~~
-
-KAVETH defaults to the local Ollama-compatible endpoint `http://127.0.0.1:11434/v1`. Model downloads and inference consume storage, memory, compute, electricity, and time.
-
-### Remote OpenAI-compatible endpoint
-
-~~~bash
-export OMNI_PROVIDER=openai-compatible
-export OMNI_API_KEY="YOUR_API_KEY"
-export OMNI_MODEL="YOUR_MODEL_ID"
-export OMNI_BASE_URL="https://api.openai.com/v1"
-kaveth agent ask "Review this design"
-~~~
-
-Use the endpoint and model ID documented by your provider. Anthropic and Gemini have separate adapters; see the [provider reference](../README.md#configure-ai-providers).
-
-Credentials are read at runtime and are not saved in a KAVETH config file. Never commit keys or paste them into issue reports. Remote providers receive the prompts and context you submit.
-
-## 8. Optional browser capture
-
-~~~bash
-python -m pip install -e ".[browser]"
-python -m playwright install chromium
-kaveth audit --url https://example.com --visual
-~~~
-
-Browser capture is optional and desktop-oriented. It is not full browser testing, authenticated crawling, or responsive certification.
-
-## 9. Update
-
-~~~bash
-git status
-git pull --ff-only
-python -m pip install -e .
-~~~
-
-Review local changes before pulling. Do not discard local work to resolve a conflict.
-
-## 10. Verify changes
-
-~~~bash
-cargo fmt --check
-cargo clippy --all-targets --all-features -- -D warnings
-cargo test --locked
-python -m unittest discover -s tests -v
+```bash
 python scripts/validate_repository.py
-python -m py_compile omni_cli.py omni_runtime.py omni_terminal.py
-bash -n scripts/install-termux.sh
-~~~
+```
 
-Run checks from the repository root. Report failures as failures; do not change independent expected results just to obtain a green run.
+Python is needed only for this optional contributor check—not for normal use of the skill library.
 
-## Scope and limitations
+## Current limitations
 
-KAVETH is an instruction library and local-first Python developer toolkit. It is not a foundation model, graphical IDE, autonomous multi-agent runtime, APK builder, hosted AI service, or security certification. Agent workflows generate model responses and proposals; apply changes using the host's authorized development tools.
+- No CLI or terminal command execution.
+- No Termux installer or Android-specific runtime.
+- No Claude, Cursor, Gemini, or generic agent adapter files.
+- No autonomous agent, subagent orchestration, model inference, or provider credentials.
+- No automatic filesystem access or direct terminal control.
+
+These are deliberate removals while the skill quality, structure, coverage, and documentation are improved. A future execution layer will be a separately scoped project with explicit permissions and user approval.

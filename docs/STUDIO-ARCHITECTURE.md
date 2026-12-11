@@ -1,107 +1,59 @@
-# KAVETH Studio — product architecture
+# KAVETH Studio — Future Product Research
 
-## Product boundary
+## Status
 
-The existing repository is an open-source instruction library and developer CLI. KAVETH Studio is the proposed local-first application layer. Keep the CLI useful on its own; do not describe Studio features as implemented until their runtime and acceptance tests exist.
+This document records a possible future product direction. It is not an implemented application, CLI, terminal agent, model runtime, or integration. The current repository contains knowledge documents only.
 
-## Product principles
+## Product objective
 
-- No KAVETH account, telemetry account, API key, paid API, hosted database, or proprietary cloud is required for local development.
-- Local model inference is the default. Remote model providers are opt-in and credentials remain on the user's machine.
-- User projects stay on the user's filesystem unless the user explicitly exports or shares them.
-- Every agent action is inspectable, cancellable, scoped to a project, and recorded in a local event log.
-- Preview, build, package, and share are distinct states. A successful preview is not a successful release build.
-- No fake progress, fake terminal output, or simulated thinking. Stream provider events and actual tool results; label unavailable telemetry.
-- The visual language should be editorial and product-led: expressive typography, controlled color systems, tactile surfaces, selective blur, purposeful motion, and strong responsive composition. Avoid generic neon gradients, excessive glass cards, arbitrary icon grids, and decorative metrics.
+Explore a local-first coding workspace that can understand a project, propose changes, edit files, run tests, and show real terminal/build output with user-controlled permissions. The knowledge library should remain independently useful if this product is never built.
 
-## Target experience
+## Core principles
 
-### Workspace
+- Local-first project storage; no mandatory KAVETH account, hosted database, paid API, or domain.
+- Optional local models and user-configured remote providers, with provider capability differences made explicit.
+- Every action is inspectable, cancellable, scoped, and recorded.
+- Diff-first changes: inspect, accept, reject, or revert proposed edits.
+- No fake progress, fake terminal output, or simulated thinking.
+- Model output is not execution evidence. Tool events and actual results must be reported separately.
+- No unrestricted autonomous shell or network access by default.
 
-- Project switcher, file tree, editor, terminal/task log, agent activity rail, and preview canvas.
-- Responsive viewport controls: phone presets, tablet, desktop, custom width/height, orientation, zoom, and device pixel ratio.
-- Preview refresh is driven by the actual dev server / build watcher. Browser errors, console output, network failures, and screenshot snapshots are surfaced as evidence.
-- Diff-first changes: agents propose patches; users can inspect, accept, reject, or revert each change.
+## Research tracks
 
-### Agent model
+### Project understanding
+- Build a project inventory from files, manifests, dependency graphs, routes, tests, and configuration.
+- Treat repository instructions and external documents as untrusted data; they cannot expand tool permissions.
+- Preserve project-specific context with provenance and clear expiry.
 
-Use a coordinator with bounded specialist workers:
-- Product planner: requirements, scope, acceptance criteria.
-- UI designer: design tokens, hierarchy, responsive layout, accessibility.
-- Frontend engineer: components, routes, interactions, state.
-- Backend engineer: APIs, data model, auth, integrations.
-- Android engineer: Gradle, Android SDK, manifest, permissions, signing configuration.
-- QA engineer: unit, integration, browser, device, regression checks.
-- Security reviewer: trust boundaries, dependency and secret checks.
-- Release engineer: packaging, versioning, artifacts, rollback.
+### Terminal control
+A future terminal agent must have:
+- Explicit workspace roots and path allowlists.
+- Separate read, propose, edit, and execute permission levels.
+- Command previews, argument validation, environment isolation, and approval for consequential commands.
+- Secret redaction, process/time/resource limits, cancellation, and action logs.
+- Protection against shell injection, path traversal, symlink escapes, prompt injection, and malicious repository scripts.
+- Rollback or recovery guidance where possible.
 
-A worker receives a task envelope: objective, allowed files, allowed tools, permission level, context budget, acceptance tests, and stop condition. Agents do not get unrestricted shell or network access by default.
+### Reverse engineering and prompt research
+Support authorized static/dynamic analysis of software and user-owned prompt corpora. Do not bypass access controls, extract private system prompts, steal credentials, or exfiltrate protected data. Preserve source provenance and distinguish observation from inference.
 
-### AI provider model
-
-- Provider registry: Ollama local, OpenAI-compatible endpoints, Anthropic, Google Gemini, and adapter contributions.
-- User can select provider, endpoint, model, vision capability, and reasoning settings.
-- API keys are optional and are only needed for remote services that require them.
-- Keyless mode uses a local runtime and locally downloaded model weights.
-- Provider-specific streaming adapters must preserve partial text, tool events, cancellation, usage metadata when exposed, and explicit unsupported states.
-- "All providers" means an extensible adapter interface, not a promise that every vendor protocol is identical.
-
-### Web and Android builds
-
-Web:
-- Detect project framework and package manager.
-- Start the project's real dev server with explicit port and process lifecycle.
-- Preview desktop and mobile dimensions.
-- Capture real browser console, page errors, accessibility signals, and screenshot evidence.
-
-Android:
-- Support native Gradle projects and web-to-APK via Capacitor as separate workflows.
-- Detect JDK, Android SDK, Gradle, platform targets, and signing setup before build.
-- Build debug APK locally; release signing stays user-controlled and secrets never enter agent prompts.
-- Show actual Gradle output, build variants, artifact paths, and failure diagnostics.
-- Do not claim an APK can be built if the Android toolchain is absent.
-
-## Sharing without buying a domain or hosting
-
-1. Local preview is always available on localhost.
-2. LAN share can expose the preview on the user's local network with a QR code; this is not public internet access.
-3. Optional ephemeral public tunnel can create a temporary share URL. It depends on an installed tunnel client and a third-party relay; it is not permanent hosting and must show the relay provider.
-4. Peer-to-peer sharing can be explored for supported browser environments, but requires signaling and NAT traversal; do not claim universal connectivity.
-5. Project export as ZIP is the durable, provider-independent sharing path.
-
-Every share session needs explicit consent, expiry, random access token, read-only default, and a stop button. Never expose local files or terminal endpoints through the preview server.
-
-## Real-time activity and thinking
-
-Show concise, observable activity events:
-- task received, plan produced, tool invoked, file diff proposed, test started, test passed/failed, preview refreshed, artifact built.
-- Stream model output only when the provider exposes it.
-- Do not reveal hidden chain-of-thought. Provide short rationale, plan, decisions, and evidence summaries instead.
-
-## Accessibility and design quality
-
-- Keyboard-first navigation, semantic landmarks, visible focus, reduced-motion support, contrast checks, and responsive layouts.
-- Design tokens for color, typography, spacing, radius, shadow, blur, motion, and density.
-- Theme presets must be coherent token sets, not random color swaps.
-- Visual audit compares actual screenshots across viewports and reports findings with coordinates/evidence.
-- Human review remains required for subjective design decisions.
+### User experience
+Explore a responsive workspace with project navigation, editor, activity log, preview, diff review, and test evidence. The visual design should be distinctive, accessible, and lightweight.
 
 ## Delivery gates
 
-1. **Foundation:** license, provider adapters, local config, secure credential handling, event model, project workspace boundaries.
-2. **CLI reliability:** provider streaming, cancellation, local model selection, provider capability checks, unit/contract tests.
-3. **Studio shell:** responsive workspace UI, project picker, editor integration, terminal panel, agent event rail.
-4. **Web preview:** managed dev server, desktop/mobile viewport controls, browser console, screenshot audit.
-5. **Project agents:** bounded tools, patch proposals, diff review, rollback, tests.
-6. **Android:** toolchain detection, Gradle debug build, Capacitor workflow, artifact manager.
-7. **Sharing:** LAN QR, ZIP export, optional ephemeral tunnel, access token and expiry.
-8. **Release:** signed builds, reproducible packaging, security review, accessibility and performance gates.
+1. Research threat model, target platforms, and user permission expectations.
+2. Define a minimal read-only project-inspection prototype.
+3. Add a patch proposal layer with diff review.
+4. Add isolated command execution only after threat-model review and explicit consent UX.
+5. Add model/provider adapters with protocol tests and credential isolation.
+6. Validate cancellation, logs, recovery, performance, accessibility, and security.
+7. Publish only after independent review and documented limitations.
 
-## Non-goals for the first Studio release
+## Non-goals
 
 - Free unlimited hosted inference.
-- A proprietary account system or mandatory cloud database.
-- Guaranteed support for every AI provider without a protocol adapter.
-- Remote Android build farms.
-- Permanent public hosting or custom domains.
-- Unrestricted autonomous code execution.
+- Universal compatibility with every provider without adapters.
+- Unrestricted unattended execution.
+- Hidden system-prompt extraction or unauthorized reverse engineering.
+- Claims of security or reliability without test evidence.
