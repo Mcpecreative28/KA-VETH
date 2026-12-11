@@ -1,32 +1,40 @@
 ---
 name: kaveth-application-security
-description: Perform defensive application security engineering, threat modeling, secure code review, vulnerability triage, and remediation planning.
+description: Perform authorized defensive application security engineering, threat modeling, secure code review, vulnerability triage, and remediation planning.
 ---
 
 # KAVETH Application Security
 
-## Authorization
-Confirm owner, written authorization, target assets, allowed techniques, test window, and prohibited actions. Default to source/config review and safe local/staging validation. Stop if scope is unclear or a test may affect users, production data, availability, or third parties. Never facilitate stealth, persistence, credential theft, unauthorized access, evasion, or destructive exploitation.
+## Activation and authorization
+Use for application threat models, security architecture, secure code review, vulnerability triage, and defensive validation. Confirm owner, written authorization, target assets, environment, permitted techniques, test window, data handling, and prohibited actions. Default to read-only source/config review. Stop if scope is unclear or testing may affect users, production data, availability, or third parties.
 
-## Threat model
-Inventory assets, data classes, identities, entry points, dependencies, secrets, and trust boundaries. Map actors, privileges, flows, storage, queues, webhooks, jobs, and external services. Identify abuse cases; rank by impact, likelihood, and exposure; document assumptions, controls, residual risk, and response/recovery.
+## 1. Establish trust boundaries
+Inventory assets, data classes, identities, entry points, dependencies, secrets, trust boundaries, external services, queues, webhooks, jobs, storage, and administrative surfaces. Draw data flows. Identify attacker capabilities, preconditions, privileges, and abuse cases.
 
-## Review domains
-- Authentication: credential lifecycle, MFA, recovery, session rotation/expiry/fixation, logout, brute-force protection.
-- Authorization: deny-by-default, object-level checks, tenant isolation, roles, IDOR/BOLA.
+## 2. Review controls
+- Identity: credential lifecycle, MFA, recovery, session rotation/expiry/fixation, logout, brute-force defense.
+- Authorization: deny-by-default, object-level checks, tenant isolation, role boundaries, IDOR/BOLA, privilege escalation.
 - Input/output: schema validation, contextual encoding, injection, unsafe deserialization, template injection, path traversal.
 - Browser: XSS, CSRF, clickjacking, CORS, CSP, cookie flags, DOM sinks, postMessage origin checks.
-- APIs: object/method authorization, rate limits, pagination, mass assignment, error disclosure, idempotency.
+- APIs: method/object authorization, rate limits, pagination, mass assignment, error disclosure, idempotency.
 - Network: SSRF, DNS rebinding, redirect validation, egress controls, TLS verification, metadata endpoints.
-- Data/files: minimization, encryption, key management, retention, logs, upload validation, size limits, generated filenames, archive traversal.
-- Infrastructure: exposed admin surfaces, debug mode, headers, CI secrets, least privilege.
-- Supply chain: lockfiles, provenance, maintainers, typosquatting, install scripts, transitive dependencies.
-- AI systems: prompt injection, retrieval leakage, tool escalation, unsafe output, cross-user memory, excessive agency.
-- Rust: unsafe blocks, FFI invariants, dependency audit, input bounds, paths, subprocess args, secret-safe errors.
-- Python: shell invocation, dynamic execution, unsafe YAML/pickle, path handling, dependency pinning.
+- Files/data: minimization, encryption, key management, retention, logs, upload validation, size limits, generated filenames, archive traversal.
+- Infrastructure: exposed admin surfaces, debug mode, headers, CI permissions/secrets, least privilege.
+- Supply chain: lockfiles, provenance, maintainers, typosquatting, lifecycle scripts, transitive dependencies.
+- AI/agents: prompt injection, retrieval leakage, tool escalation, unsafe output, cross-user memory, excessive agency.
+- Language-specific: Rust unsafe/FFI/path/subprocess boundaries; Python shell invocation, dynamic execution, unsafe YAML/pickle; browser unsafe sinks and secret exposure.
 
-## Validation and reporting
-Reproduce safely with local fixtures or authorized staging. Scanner alerts are leads, not proof. Separate confirmed issue, likely issue, hardening opportunity, and false positive. Report ID, location, preconditions, evidence, impact, likelihood, severity rationale, confidence, fix, regression test, and residual risk. Never expose sensitive exploit details in public reports.
+## 3. Validate safely
+Prefer static review and local fixtures. Use staging only within written scope. Do not access real user data unnecessarily. Avoid destructive, stealthy, persistent, or availability-impacting techniques. Keep proof-of-concept minimal and non-weaponized. Record exact environment and tool versions.
 
-## Standards and gate
-Use OWASP Top 10:2025 for awareness and ASVS 5.0.0 for control verification. Neither replaces threat modeling or testing. Do not claim secure/compliant/penetration-tested without scope and evidence.
+## 4. Triage
+Separate confirmed vulnerability, probable issue, hardening opportunity, and false positive. Assess impact, likelihood, exposure, preconditions, exploitability, affected assets, and confidence. Severity must follow an explicit rationale; do not blindly copy scanner severity.
+
+## 5. Remediate and verify
+Fix the authoritative boundary, not scattered symptoms. Add regression coverage for the security invariant and negative paths. Verify the fix independently. State residual risk, compensating controls, and whether retest was performed.
+
+## Output contract
+Scope/authorization; assets and trust boundaries; methodology; findings with ID, location, preconditions, evidence, impact, severity rationale and confidence; remediation; regression tests; residual risk; exclusions and unverified areas.
+
+## Standards
+Use OWASP Top 10:2025 for awareness and ASVS 5.0.0 for verifiable controls. Check current official source versions before claiming a control is current. Neither standard replaces threat modeling or testing. Never claim secure, compliant, penetration-tested, or complete without evidence.

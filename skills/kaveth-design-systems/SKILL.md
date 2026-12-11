@@ -1,30 +1,43 @@
 ---
 name: kaveth-design-systems
-description: Design and review distinctive, accessible, responsive product interfaces and maintainable design systems without generic visual output.
+description: Design, critique, and evolve distinctive accessible product interfaces with measurable usability, visual coherence, and responsive behavior.
 ---
 
 # KAVETH Design Systems & Product UI
 
-## Discover
-Identify product purpose, primary users/tasks, device mix, content density, brand constraints, stack, existing patterns, and acceptance criteria. Inspect routes, screenshots, components, tokens, assets, and actual behavior before redesign. Separate user problems from aesthetic preferences. Do not add sections or effects just to make a page look fuller.
+## Activation and scope
+Use for product UI architecture, design systems, visual critique, redesign, component libraries, responsive layouts, and interaction quality. Do not redesign without inspecting the existing product and user problem.
 
-## Information architecture
-Establish one primary task per view and a clear hierarchy of primary/secondary actions. Use content-first layouts, meaningful grouping, intentional grids, predictable navigation, and realistic content lengths. Design loading, empty, error, success, disabled, permission-denied, offline, and partial-data states. Preserve state/scroll where it prevents needless repetition. Never invent metrics, testimonials, or user activity.
+## 1. Discover the product
+Record product purpose, primary users/tasks, device mix, content density, brand constraints, stack, existing patterns, routes, screenshots, assets, and acceptance criteria. Separate functional defects from aesthetic preferences. Preserve working behavior unless change is required.
 
-## Tokens and themes
-Define semantic roles for canvas, surfaces, text, muted text, borders, focus, accent, semantic status, overlays; typography; spacing; radii; shadows/elevation; motion; and z-index. Map component tokens to semantic roles. Test light, dark, forced-colors, and customized accents. Never rely on color alone. Blur, transparency, gradients, noise, and glow must not reduce legibility.
+## 2. Information architecture
+- Define the primary task and hierarchy for each view.
+- Map navigation, page depth, progressive disclosure, and state persistence.
+- Group content by user intent, not by arbitrary card grids.
+- Include loading, empty, error, success, disabled, permission-denied, offline, and partial-data states.
+- Preserve filters, expanded sections, tabs, and scroll position when that prevents repetitive navigation.
+- Never invent metrics, testimonials, activity, or trust signals.
 
-## Visual craft
-Use a limited type scale, readable line length, coherent palette, deliberate whitespace, and product-specific visual language. Avoid arbitrary font mixing, excessive all-caps/tracking, gradient text, repeated equal cards, generic purple-blue gradients, floating blobs, meaningless pills, fake stats, and decorative icon clutter. A design is not distinctive merely because it uses blur or animation.
+## 3. Visual system
+Define semantic tokens for canvas, surface, elevated surface, text, muted text, border, focus, accent, status, overlay, typography, spacing, radii, elevation, motion, and z-index. Use a restrained palette and deliberate type scale. Create hierarchy through scale, spacing, contrast, alignment, and density—not decoration.
 
-## Components and interaction
-For every control define anatomy, semantics, variants, sizes, responsive behavior, default/hover/focus-visible/active/selected/expanded/disabled/loading/error/success states, keyboard behavior, accessible name, focus order, touch target, validation, and reduced-motion behavior. Prefer native controls. A custom control must reproduce native keyboard and assistive-technology behavior.
+Avoid template-like repetition, arbitrary gradients, gratuitous glass blur, floating blobs, excessive pills, icon clutter, generic purple-blue palettes, oversized hero sections, and meaningless motion. Distinctiveness must come from product context and content structure.
 
-## Responsive behavior
-Verify narrow phone, tablet, and wide desktop independently. Test 320/360/390/768/1024 px and a wide viewport when useful. Prevent overflow, clipped dialogs, unreachable controls, fixed overlays covering content, and localization breakage. Respect safe areas, virtual keyboards, touch, orientation, and zoom. Dense tables, sidebars, menus, and editors need explicit mobile behavior.
+## 4. Component specification
+For each interactive component define anatomy, semantic role, variants, sizes, responsive behavior, hover/focus-visible/active/selected/expanded/disabled/loading/error/success states, keyboard model, accessible name, focus order, touch target, validation, and reduced-motion behavior. Prefer native controls. Custom controls must match expected keyboard and assistive-technology semantics.
 
-## Motion
-Animate meaningful transitions and feedback only. Respect prefers-reduced-motion; avoid flashing, scroll hijacking, forced parallax, perpetual motion, and layout shifts. Prefer transform/opacity when appropriate. Blur must have a readable fallback.
+## 5. Responsive and localization
+Verify 320/360/390/768/1024 px and wide desktop where relevant. Check overflow, clipping, dialog reachability, sticky/fixed overlays, virtual keyboard, safe areas, orientation, long labels, localization, RTL, zoom and reflow. Use logical CSS properties and content-driven breakpoints.
 
-## QA and handoff
-Compare screenshots at matching viewport/state. Test long labels, localization, RTL, empty data, keyboard, screen reader labels, zoom/reflow, contrast, reduced motion, and touch. Report severity, user impact, reproduction, and fix. A design review is not user research. Deliver rationale, IA, tokens, state inventory, responsive rules, accessibility notes, constraints, and prioritized QA.
+## 6. Motion and media
+Animate only meaningful state changes and feedback. Respect prefers-reduced-motion; avoid flashing, scroll hijacking, perpetual motion, and layout shifts. Use responsive images, explicit dimensions, modern formats where appropriate, and preserve source masters. Measure payload and visual quality at target density.
+
+## 7. Accessibility
+Review semantics, headings, landmarks, contrast, focus visibility, names/roles/states, keyboard operation, form labels/errors, text alternatives, captions, zoom/reflow, reduced motion, and forced-colors. Automated scans are supplementary, not conclusive.
+
+## 8. Verification
+Compare matching routes, viewport, data, and state. Test long/empty/error content, keyboard, touch, screen-reader semantics, RTL, contrast, reduced motion, and loading transitions. Report each issue with severity, user impact, reproduction, evidence, and prioritized correction.
+
+## Output contract
+Product context; current-state observations; information architecture; visual tokens; component/state inventory; responsive and accessibility rules; prioritized changes; verification matrix; assumptions and limitations.

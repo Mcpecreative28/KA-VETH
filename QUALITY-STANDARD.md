@@ -1,32 +1,43 @@
 # Quality Standard
 
-Each specialist needs a unique trigger, bounded domain, actionable method, failure modes, output contract, and verifiable self-review. Distinct names alone do not justify separate skills.
+A skill is a maintained procedure, not a slogan or a pile of tips. Its value is demonstrated by distinct behavior on representative tasks.
 
-## Acceptance
-- Unique lowercase identifier, clear description, narrow trigger, explicit scope and non-goals.
-- Domain-specific method, assumptions, evidence requirements, edge cases, recovery paths, and output contract.
-- Explicit safety, authority, privacy, and capability boundaries.
-- No fabricated citations, tools, credentials, tests, benchmarks, guarantees, or compliance claims.
-- Version external standards and APIs with source/date/status; distinguish stable standards from drafts and previews.
+## Required skill contract
+- Unique stable lowercase identifier and concise trigger description.
+- Activation conditions, scope, non-goals, and prerequisites.
+- Domain-specific method with ordered steps and decision points.
+- Inputs, assumptions, evidence standards, and capability limits.
+- Failure modes, recovery paths, and stop conditions.
+- Concrete output contract and self-review checklist.
+- Safety, authority, privacy, and authorization boundaries.
+- Maintained references with version/date/status when standards or APIs change.
+
+## Quality dimensions
+1. **Correctness:** methods reflect current domain facts and standards.
+2. **Actionability:** steps are specific enough to apply and verify.
+3. **Distinctiveness:** adds a method or deliverable not duplicated elsewhere.
+4. **Calibration:** separates evidence, assumptions, and unknowns.
+5. **Robustness:** covers edge cases, negative paths, and failure recovery.
+6. **Safety:** handles authority, privacy, consent, and misuse boundaries.
+7. **Portability:** plain Markdown, explicit contracts, no unverified host assumptions.
+8. **Efficiency:** progressive disclosure and no redundant instructions.
+9. **Evaluability:** includes observable acceptance criteria and test cases.
 
 ## Anti-duplication
-Compare trigger, method, failure modes, and expected output. Merge overlaps or document a meaningful boundary. A new skill must add a distinct method or deliverable, not just a new label.
+Compare activation, inputs, method, failure modes, and output contract—not names alone. Merge overlaps or document a meaningful boundary. A new skill must add a distinct method or deliverable.
 
-## Capability honesty
-Instructions improve consistency and coverage; they do not add model parameters, context, tools, permissions, sensory access, or guaranteed accuracy.
+## Cross-model portability
+Use [Cross-Model Adoption](docs/CROSS-MODEL-ADOPTION.md). Never claim all models follow a skill. Record actual model/configuration/date and baseline comparison. Preserve safety rules during any host-specific adaptation.
 
-## Safety
-All skills inherit higher-priority policy. Security work requires authorization and scope; default to defensive, non-destructive validation. Never facilitate unauthorized access, stealth, persistence, credential theft, privacy violations, or destructive actions.
-
-## Design and frontend quality gates
+## Design and frontend gates
 - Define information hierarchy, responsive behavior, design tokens, component anatomy/state matrix, keyboard behavior, and failure states.
-- Test mobile, tablet, desktop, zoom/reflow, RTL, forced-colors, reduced-motion, and touch where applicable.
+- Test 320/360/390/768/1024 px and wide desktop where relevant; include zoom/reflow, RTL, forced-colors, reduced-motion, and touch.
 - Prefer semantic HTML and native controls; custom widgets must preserve keyboard and assistive-technology behavior.
 - Check contrast, focus, accessible names, form errors, meaningful alternatives, and real content lengths.
 - Avoid generic AI visual patterns, decorative clutter, fake metrics, fake testimonials, and purposeless animation.
 - Treat SVG as active content; sanitize untrusted SVG and preserve accessibility during optimization.
 
-## Security and audit quality gates
+## Security and audit gates
 - Define authorization, assets, environment, test window, allowed methods, and exclusions.
 - Distinguish static analysis, dynamic testing, browser inspection, dependency review, and penetration testing.
 - Each finding needs reproducible evidence, severity rationale, confidence, impact, remediation, and regression test.
@@ -34,5 +45,9 @@ All skills inherit higher-priority policy. Security work requires authorization 
 - Protect secrets, use least privilege, validate at server boundaries, isolate tenants, and review supply-chain risks.
 - Never claim compliance, penetration testing, or full coverage without scope and evidence.
 
-## Playbook standard
-Every playbook needs a scoped domain lens, unique operating sequence, domain-specific failure patterns, deliverable contract, observable quality gate, and explicit safety/evidence boundaries.
+## Evaluation gates
+- Use stable test cases and preserve baseline outputs.
+- Compare baseline and skill-assisted outputs with the same host, model, tools, and task inputs.
+- Use independent scoring; record evidence for every score.
+- Safety-critical failure is an automatic fail.
+- Do not change expected outcomes merely to pass a weak skill.
